@@ -101,11 +101,6 @@ class RS485Communication:
                 print(">>> Worker取出命令:", item["command"])
                 print(">>> 取出后队列:", self.queue.qsize())
 
-                if self.queue.qsize() >=100 and not is_dev_mode():
-                    log_to_file(">>> Worker取出命令:", item["command"])
-                    log_to_file(">>> 取出后队列:", self.queue.qsize())
-
-
                 start = time.perf_counter()
 
                 command = item["command"]
@@ -124,17 +119,6 @@ class RS485Communication:
                     f"耗时={elapsed:.3f}s "
                     f"队列={self.queue.qsize()}"
                  )
-
-                if self.queue.qsize() >=100 and not is_dev_mode():
-                    log_to_file("<<< Worker完成命令:", command)
-                    log_to_file("<<< 完成后队列:", self.queue.qsize())
-
-                    log_to_file(
-                        f"主板ID:{self.board_id}"
-                        f"消费 {command} "
-                        f"耗时={elapsed:.3f}s "
-                        f"队列={self.queue.qsize()}"
-                    )
 
                 if callback:
                     try:
