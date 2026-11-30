@@ -1176,3 +1176,17 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     flex: 1;
     min-width: 0;
 }
+
+.hotboard_container{
+    display: flex;
+    flex-flow: row nowrap;
+    padding-top:15px;
+}
+.hotboard_panel{
+    border-radius: 5px;
+    border:1px solid #ccc;
+    flex:1;
+}
+.hotboard_debug{
+    padding:10px;
+}

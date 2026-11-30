@@ -1368,6 +1368,29 @@ def handleSetZero():
         print("测试失败!")
         return jsonify({"status": "fail","message": f"提交数据测试失败！错误:{msg}"})       
 
+
+
+@app.route('/test_hotboard', methods=['POST'])
+@require_enabled
+def test_hotboard():
+    print("动作测试")
+    data = request.get_json()
+    cmd = data.get('cmd')
+    success = False
+    
+    """
+    success,msg = 
+    
+    if success :
+        print("测试成功!")
+        return jsonify({"status": "success","message": f"提交数据测试成功!"})
+    else:
+        print("测试失败!")
+        return jsonify({"status": "fail","message": f"提交数据测试失败！错误:{msg}"})       
+    """
+
+
+
 #启动flask后端服务器WEB UI
 def run_flask():
     app.run(

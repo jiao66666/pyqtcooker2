@@ -1586,6 +1586,28 @@ function go_sk_pos() {
         });
 }
 
+function test_hotboard(cmd) {
+        fetch('/test_hotboard', {
+            method: 'POST', 
+            headers: {
+                'Content-Type': 'application/json'  
+            },
+            body: JSON.stringify({
+                cmd:cmd
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+             addMessage(``+data.message);  // 将收到的消息保存并显示
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            addMessage("Error starting motor.");
+        });
+}
+
+
+
 function repeat_sk_action() {
         var repeat = document.getElementById("ice_sk_taskrepeat");
         if((isNaN(repeat.value) ||repeat.value<=0)){

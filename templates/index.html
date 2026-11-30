@@ -55,6 +55,7 @@
         <button class="active" onclick="showTab(7, this)">冰柜步进</button>
         <button onclick="showTab(8, this)">冰柜任务</button>
         <button onclick="showTab(9, this)">冰柜仓储</button>
+        <button onclick="showTab(12, this)">加热板测试</button>
         <button onclick="showTab(10, this)">研磨任务</button>
         <button onclick="showTab(11, this)">研磨仓储</button>
         <button onclick="showTab(1, this)">锅手控区</button>
@@ -867,6 +868,26 @@
 
     </div>
 
+    <div id="tab12" class="tab-content">
+       <div class="hotboard_container">
+          <div class="hotboard_panel">
+            <div class="actionpanel_con">
+                <div class="actionpanel_title">测试指令</div>
+                <div class="actionpanel_btnarea">
+                    <div class="actionpanel_btn" onclick="test_hotboard('fan_on')">风扇开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('fan_off')">风扇关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('relay_on')">继电器开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('relay_off')">继电器关</div>
+                </div>
+            </div>
+          </div>
+          <div class="hotboard_panel">
+              <div class="hotboard_debug">
+
+              </div>
+          </div>
+       </div>
+    </div>
     <div class="prompt">控制台消息</div>
     <div class="history_con">
         <div class="clear_row">
