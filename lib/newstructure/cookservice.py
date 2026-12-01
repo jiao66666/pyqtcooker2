@@ -64,6 +64,7 @@ class CookerService:
         )
 
         if not success:
+            print("电机资源被占用，任务无法启动")
             return False, "电机资源被占用，任务无法启动"
 
         try:
