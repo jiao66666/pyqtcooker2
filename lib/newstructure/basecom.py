@@ -41,7 +41,8 @@ class RS485Communication:
                 bytesize=serial.EIGHTBITS,
                 parity=serial.PARITY_NONE,
                 stopbits=serial.STOPBITS_ONE,
-                timeout=self.timeout
+                timeout=self.timeout,
+                write_timeout=1.0
             )
             print(f"串口{self.port}已成功打开")
             self.connected = True
@@ -162,10 +163,11 @@ class RS485Communication:
 
             print("主板返回消息>>>>>>")
             if getattr(self.protocol, "binary_mode", False):
-               res = self._read_binary_frame()
+               res = self.protocol.read_frame(self.serial_conn, timeout=self.timeout or 1.0)
+               print(res.hex(' ').upper() if res else "<空（超时）>")
             else:     
                res = self.serial_conn.readline().decode('utf-8').strip()
-            print(res)
+               print(res)
 
             print("解析消息>>>>>>>")
             print("当前队列数量:", self.queue.qsize())

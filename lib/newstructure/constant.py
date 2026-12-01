@@ -17,6 +17,7 @@ BOARDTYPE_FEEDER = 1     # 加料板
 BOARDTYPE_STEP = 2       # 锅步进板
 BOARDTYPE_SPIN = 3       # 旋转板
 BOARDTYPE_ICE  = 4       # 冰柜步进板
+BOARDTYPE_HEAT = 32      # 加热板子
 
 BOARD_NAME_MAP={
     "stepmotor":BOARDTYPE_STEP,
