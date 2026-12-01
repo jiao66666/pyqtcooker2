@@ -175,6 +175,7 @@ class CookerService:
 
         # 控制类动作不申请资源
         control_actions = (
+            "pot_runlong",
             "pot_pause",
             "pot_stop",
             "spin_stop",
