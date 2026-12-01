@@ -401,6 +401,7 @@ def trace_info(info):
             "info": bytes(info).hex(' ').upper(),
             "potid":0
         })
+        websocket_server.send(data)
         return
 
     parts = info.split(",")
