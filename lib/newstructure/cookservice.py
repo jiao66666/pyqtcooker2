@@ -201,6 +201,7 @@ class CookerService:
         )
 
         if not success:
+            print(f"电机资源被占用：{resource_id}")
             return False, f"电机资源被占用：{resource_id}"
 
         try:
