@@ -4,7 +4,7 @@ import queue
 from typing import Optional, List, Tuple, Callable, Any
 from lib.newstructure.constant import *
 from lib.newstructure.protocols import ProtocolFactory
-from lib.newstructure.tools import trace_info,is_dev_mode
+from lib.newstructure.tools import trace_send,trace_recv
 from lib.newstructure.logger import log_to_file
 import time
 
@@ -149,26 +149,29 @@ class RS485Communication:
 
             print(f"[RS485] 发送命令 -> 板号:{self.board_id},串口: {self.port}, 波特率: {self.baudrate}, 命令: {command}")
             print(f"发送指令{cmd_str}中....")
-
-            if getattr(self.protocol, "binary_mode", False):
+            is_binary_data = getattr(self.protocol, "binary_mode", False)
+            if is_binary_data:
                 self.serial_conn.write(cmd_str)
             else:
                 self.serial_conn.write(cmd_str.encode('utf-8'))
      
             self.serial_conn.flush()
 
-            trace_info(
-                cmd_str
-            )
+            trace_send(cmd_str)
 
             print("主板返回消息>>>>>>")
-            if getattr(self.protocol, "binary_mode", False):
-               res = self.protocol.read_frame(self.serial_conn, timeout=self.timeout or 1.0)
-               print(res.hex(' ').upper() if res else "<空（超时）>")
+            if is_binary_data:
+               valid,res = self.protocol.read_frame(self.serial_conn, timeout=self.timeout or 1.0)
+               print(res.hex(' ').upper() if valid else "<空（超时）>")
             else:     
+               valid = True
                res = self.serial_conn.readline().decode('utf-8').strip()
                print(res)
 
+            trace_recv(command,res,is_binary_data)    
+            if not valid:
+                return False, [f"返回数据格式不匹配"]
+       
             print("解析消息>>>>>>>")
             print("当前队列数量:", self.queue.qsize())
             success, resp_cmd, resp_result = self.protocol.parse_response(command, res)
@@ -179,6 +182,7 @@ class RS485Communication:
             if resp_cmd != command:
                 return False, [f"响应类型不匹配，期望: {command}，实际: {resp_cmd}"]
 
+           
             return True, resp_result
 
         except Exception as e:

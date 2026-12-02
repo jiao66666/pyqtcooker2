@@ -2030,12 +2030,12 @@ const commandApp = new Vue({
         commandHistory: []
     },
     methods: {
-        addCommand(cmd) {
+        addCommand(cmd,type) {
             const now = new Date().toLocaleTimeString();
 
             this.commandHistory.unshift({
                 timestamp: now,
-                message: cmd
+                message: (type == "send" ? "发送>>" : "接收<<") + cmd
             });
 
             if (this.commandHistory.length > 500) {
@@ -2690,8 +2690,10 @@ function setupWebSocket(url) {
             if(item.type=="potcordinate"||item.type=="icecordinate"){
                 app.updateMotorData(item.type,item.motor_id, item.position);
             }else if(item.type=="command"){
-                commandApp.addCommand(item.info);
+                commandApp.addCommand(item.info,"send");
                 updatePotCommand(item.potid,item.info)
+            }else if(item.type=="recv_info"){
+                commandApp.addCommand(item.info,"recv")
             }else if(item.type=="trajectory"){
                 trajectory.addPoint(
                     item.potid,

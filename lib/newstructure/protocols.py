@@ -340,25 +340,30 @@ class FeederProtocol(ProtocolBase):
         return True, response_command, params
 
     @classmethod
-    def read_frame(cls, ser, timeout: float = 1.0) -> bytes:
-        """WKLY: WKLY + 长度 + 地址 + 指令 + 数据 + XOR（沿用原实现）"""
+    def read_frame(cls, ser, timeout: float = 1.0) -> Tuple[bool, bytes]:
+        """WKLY: WKLY + 长度 + 地址 + 指令 + 数据 + XOR"""
 
-        header = ser.read(5)                          # ← self.serial_conn → ser
+        header = ser.read(5)
+
         if len(header) != 5:
-            return b""                                # ← 抛出改为返回空，交给上层统一判定
+            return False, header
 
         if header[:4] != cls.HEADER:
-            raise ValueError(f"无效帧头: {header.hex(' ').upper()}")
+            return False, header
 
         frame_length = header[4]
+
         if frame_length < 8:
-            raise ValueError(f"无效帧长度: {frame_length}")
+            return False, header
 
         tail = ser.read(frame_length - 5)
-        if len(tail) != frame_length - 5:
-            return b""
 
-        return header + tail
+        result = header + tail
+
+        if len(tail) != frame_length - 5:
+            return False, result
+
+        return True, result
 
     
 
@@ -649,22 +654,29 @@ class HeaterProtocol(ProtocolBase):
 
     # ------------------------------------------------------- 串口读帧（备用）
     @classmethod
-    def read_frame(cls, ser, timeout: float = 0.5) -> bytes:
-        old_timeout, ser.timeout = ser.timeout, 0.02      # ← 关键就这行
+    def read_frame(cls, ser, timeout: float = 0.5) ->  Tuple[bool, bytes]:
+        old_timeout, ser.timeout = ser.timeout, 0.02
+
         try:
             deadline = time.time() + timeout
             buf, tail = bytearray(), bytes([cls.FRAME_TAIL])
+
             while time.time() < deadline:
-                chunk = ser.read(64)          # 最多阻塞 20ms，不是 1s
+                chunk = ser.read(64)
+
                 if not chunk:
                     continue
+
                 buf += chunk
                 idx = buf.find(tail)
+
                 if idx >= 0:
-                    return bytes(buf[:idx + 1])
-            return b""
+                    return True, bytes(buf[:idx + 1])
+
+            return False, bytes(buf)
+
         finally:
-            ser.timeout = old_timeout      # 恢复，别影响别的协议
+            ser.timeout = old_timeout
 
 
 

@@ -374,6 +374,14 @@ BLACK_CMDS_LIST = {
     "YT+GETFB=1"    #加料电机轮询
 }
 
+
+RECV_BLOCK_LIST = {
+    "ALLRunStatus",
+    "GETALLFB",
+    "GETFB",
+    "RunStatus",
+    "ALLPulse"
+}
 # 两个锅各自维护自己的当前位置
 current_positions = {
 
@@ -390,7 +398,7 @@ current_positions = {
 }
 
 
-def trace_info(info):
+def trace_send(info):
 
        # 新锁控板二进制指令：只打印，不进入旧协议解析
     if isinstance(info, (bytes, bytearray)):
@@ -490,6 +498,20 @@ def trace_info(info):
         websocket_server.send(cordinfo)
 
     # print("ws:executing info", data)
+
+
+
+def trace_recv(command,info,is_binary = False):
+    if command in RECV_BLOCK_LIST:
+        #print("跳过命令接受返回到前台")
+        return
+    #print("返回的消息到前台:",info)
+    data = []
+    data.append({
+        "type": "recv_info",
+        "info": info.hex(' ').upper() if is_binary else info
+    })
+    websocket_server.send(data)
 
 
 def get_pot_id(motorid,board_id = BOARDTYPE_STEP):
