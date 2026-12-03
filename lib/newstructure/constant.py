@@ -187,11 +187,11 @@ ICE_STORAGE_MAP_SK = {
 
 #########锅位置配置############
 POT1_POS_OUTFOOD_FLIP  = 10  # 1号锅外倒菜位,翻转位
-POT1_POS_OUTFOOD_LEVEL = 4.1  # 1号锅外倒菜位，水平位
+POT1_POS_OUTFOOD_LEVEL = 4.17  # 1号锅外倒菜位，水平位
 POT1_POS_INFOOD_FLIP  = 4.5  # 1号锅内倒菜位,翻转位
-POT1_POS_INFOOD_LEVEL = 4.1  # 1号锅内倒菜位，水平位
-POT1_POS_WASHPOT_FLIP  = -10  # 1号锅洗锅位,翻转位
-POT1_POS_WASHPOT_LEVEL = 4.1  # 1号锅洗锅位，水平位
+POT1_POS_INFOOD_LEVEL = 4.17  # 1号锅内倒菜位，水平位     updated 2026.12.3
+POT1_POS_WASHPOT_FLIP  = -11.05  # 1号锅洗锅位,翻转位      updated 2026.12.3
+POT1_POS_WASHPOT_LEVEL = 4.17  # 1号锅洗锅位，水平位
 POT1_POS_FIREPOT_FLIP  = 0  # 1号锅烧菜位,翻转位
 POT1_POS_FIREPOT_LEVEL = 0  # 1号锅烧菜位，水平位
 POT1_POS_DROPFOOD_FLIP  = 20 # 号锅最终倒菜位置
