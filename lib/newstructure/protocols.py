@@ -680,6 +680,793 @@ class HeaterProtocol(ProtocolBase):
 
 
 
+
+class Heater2Protocol(ProtocolBase):
+    """
+    半桥电磁加热板 Modbus RTU 通讯协议。
+
+    串口参数：
+        波特率：9600
+        数据位：8
+        停止位：1
+        校验位：None
+
+    支持功能码：
+        0x03：读取寄存器
+        0x06：写入单个寄存器
+
+    build_command 返回 bytes。
+    """
+
+    binary_mode = True
+
+    DEFAULT_BOARD_ADDR = 0x01
+
+    FC_READ_REGISTER = 0x03
+    FC_WRITE_REGISTER = 0x06
+
+    # --------------------------------------------------
+    # 寄存器地址（均为十六进制）
+    # --------------------------------------------------
+
+    REG_POWER_SET = 0x1000
+
+    REG_POWER = 0x0000
+    REG_COIL_TEMP = 0x0001
+    REG_IGBT_TEMP = 0x0002
+    REG_FREQUENCY = 0x0008
+    REG_STATUS1 = 0x0009
+    REG_PAN_TEMP = 0x000D
+    REG_SINGLE_VOLTAGE = 0x000E
+    REG_THREE_PHASE_VOLTAGE = 0x0012
+    REG_ERROR = 0x0017
+    REG_STATUS2 = 0x0047
+
+    def __init__(self, board_addr: int = DEFAULT_BOARD_ADDR):
+        if not 1 <= board_addr <= 127:
+            raise ValueError("加热板地址范围为 1~127")
+
+        self.board_addr = board_addr
+
+    # --------------------------------------------------
+    # CRC16 MODBUS
+    # --------------------------------------------------
+
+    @staticmethod
+    def _crc16(data: bytes) -> int:
+        crc = 0xFFFF
+
+        for byte in data:
+            crc ^= byte
+
+            for _ in range(8):
+                if crc & 0x0001:
+                    crc = (crc >> 1) ^ 0xA001
+                else:
+                    crc >>= 1
+
+        return crc & 0xFFFF
+
+    @classmethod
+    def _append_crc(cls, data: bytes) -> bytes:
+        crc = cls._crc16(data)
+
+        return data + bytes([
+            crc & 0xFF,
+            (crc >> 8) & 0xFF
+        ])
+
+    @classmethod
+    def _check_crc(cls, data: bytes) -> bool:
+        if len(data) < 4:
+            return False
+
+        crc = cls._crc16(data[:-2])
+
+        return data[-2:] == bytes([
+            crc & 0xFF,
+            (crc >> 8) & 0xFF
+        ])
+
+    # --------------------------------------------------
+    # 参数转换
+    # --------------------------------------------------
+
+    @staticmethod
+    def _to_int(value) -> int:
+        if isinstance(value, int):
+            return value
+
+        text = str(value).strip()
+
+        try:
+            return int(text, 0)
+        except ValueError:
+            return int(text, 10)
+
+    @staticmethod
+    def _to_address(value) -> int:
+        """
+        寄存器地址按照文档使用十六进制。
+
+        例如：
+            "1000"   -> 0x1000
+            "0017"   -> 0x0017
+            "0x1000" -> 0x1000
+        """
+        if isinstance(value, int):
+            return value
+
+        return int(str(value).strip().lower().replace("0x", ""), 16)
+
+    @staticmethod
+    def _check_range(value, name):
+        if not 0 <= value <= 0xFFFF:
+            raise ValueError(f"{name} 必须在 0~65535 之间")
+
+    # --------------------------------------------------
+    # 组帧
+    # --------------------------------------------------
+
+    def build_command(
+        self,
+        command: str,
+        params: List[str] = None
+    ) -> bytes:
+
+        params = list(params or [])
+        name = (command or "").strip().upper()
+
+        # 设置功率百分比
+        if name in ("POWER", "SET_POWER"):
+
+            if len(params) != 1:
+                raise ValueError("POWER 需要一个参数：功率百分比")
+
+            value = self._to_int(params[0])
+
+            if not 0 <= value <= 100:
+                raise ValueError("功率百分比范围为 0~100")
+
+            address = self.REG_POWER_SET
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_WRITE_REGISTER,
+                (address >> 8) & 0xFF,
+                address & 0xFF,
+                (value >> 8) & 0xFF,
+                value & 0xFF
+            ])
+
+        # 读取实际功率
+        elif name == "READ_POWER":
+
+            address = self.REG_POWER
+            count = 1
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_READ_REGISTER,
+                (address >> 8) & 0xFF,
+                address & 0xFF,
+                (count >> 8) & 0xFF,
+                count & 0xFF
+            ])
+
+        # 通用读取寄存器
+        elif name == "READ":
+
+            if not 1 <= len(params) <= 2:
+                raise ValueError("READ 参数格式：[寄存器地址, 可选数量]")
+
+            address = self._to_address(params[0])
+            count = self._to_int(params[1]) if len(params) == 2 else 1
+
+            self._check_range(address, "寄存器地址")
+
+            if not 1 <= count <= 125:
+                raise ValueError("读取数量必须在 1~125 之间")
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_READ_REGISTER,
+                (address >> 8) & 0xFF,
+                address & 0xFF,
+                (count >> 8) & 0xFF,
+                count & 0xFF
+            ])
+
+        # 通用写入寄存器
+        elif name == "WRITE":
+
+            if len(params) != 2:
+                raise ValueError("WRITE 参数格式：[寄存器地址, 数值]")
+
+            address = self._to_address(params[0])
+            value = self._to_int(params[1])
+
+            self._check_range(address, "寄存器地址")
+            self._check_range(value, "参数值")
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_WRITE_REGISTER,
+                (address >> 8) & 0xFF,
+                address & 0xFF,
+                (value >> 8) & 0xFF,
+                value & 0xFF
+            ])
+
+        else:
+            raise ValueError(f"不支持的加热板指令: {command}")
+
+        result = self._append_crc(frame)
+
+        print(
+            f"构建加热板2命令: {name}, "
+            f"数据帧: {result.hex(' ').upper()}"
+        )
+
+        return result
+
+    # --------------------------------------------------
+    # 解析响应
+    # --------------------------------------------------
+
+    def parse_response(
+        self,
+        command: str,
+        response: Union[bytes, bytearray, str]
+    ) -> Tuple[bool, str, List[str]]:
+
+        name = (command or "").strip().upper()
+
+        if isinstance(response, str):
+            response = response.encode("latin-1")
+
+        frame = bytes(response or b"")
+
+        if len(frame) < 5:
+            return False, "INVALID", ["响应数据长度不足"]
+
+        if not self._check_crc(frame):
+            return False, "INVALID", ["CRC16校验失败"]
+
+        if frame[0] != self.board_addr:
+            return False, "INVALID", ["从机地址不匹配"]
+
+        function = frame[1]
+
+        # Modbus 异常响应
+        if function & 0x80:
+
+            error_code = frame[2]
+
+            return False, name, [
+                f"设备异常响应: 0x{error_code:02X}"
+            ]
+
+        if name in ("POWER", "SET_POWER", "WRITE"):
+            expected = self.FC_WRITE_REGISTER
+
+        elif name in ("READ", "READ_POWER"):
+            expected = self.FC_READ_REGISTER
+
+        else:
+            return False, "INVALID", ["未知指令"]
+
+        if function != expected:
+            return False, "INVALID", [
+                f"功能码不匹配: 0x{function:02X}"
+            ]
+
+        # 写寄存器：响应回显请求内容
+        if function == self.FC_WRITE_REGISTER:
+
+            if len(frame) != 8:
+                return False, "INVALID", ["写入响应长度错误"]
+
+            address = (frame[2] << 8) | frame[3]
+            value = (frame[4] << 8) | frame[5]
+
+            return True, name, [
+                str(address),
+                str(value)
+            ]
+
+        # 读取寄存器
+        if function == self.FC_READ_REGISTER:
+
+            if len(frame) < 7:
+                return False, "INVALID", ["读取响应长度错误"]
+
+            byte_count = frame[2]
+
+            if byte_count % 2 != 0:
+                return False, "INVALID", ["寄存器字节数错误"]
+
+            if len(frame) != byte_count + 5:
+                return False, "INVALID", ["读取响应长度不匹配"]
+
+            values = []
+
+            for i in range(3, 3 + byte_count, 2):
+                value = (frame[i] << 8) | frame[i + 1]
+                values.append(str(value))
+
+            return True, name, values
+
+        return False, "INVALID", []
+
+    # --------------------------------------------------
+    # 读取完整响应帧
+    # --------------------------------------------------
+
+    @classmethod
+    def read_frame(cls, ser, timeout: float = 1.0) -> Tuple[bool, bytes]:
+        """
+        Modbus RTU 响应帧读取。
+
+        03：根据 Byte Count 确定长度
+        06：固定 8 字节
+        异常响应：固定 5 字节
+        """
+
+        header = ser.read(2)
+
+        if len(header) != 2:
+            return False, header
+
+        function = header[1]
+
+        if function & 0x80:
+            remaining = 3
+
+        elif function == cls.FC_READ_REGISTER:
+
+            byte_count = ser.read(1)
+
+            if len(byte_count) != 1:
+                return False, header + byte_count
+
+            header += byte_count
+            remaining = byte_count[0] + 2
+
+        elif function == cls.FC_WRITE_REGISTER:
+            remaining = 6
+
+        else:
+            return False, header
+
+        tail = ser.read(remaining)
+        frame = header + tail
+
+        if len(tail) != remaining:
+            return False, frame
+
+        return True, frame
+
+
+
+
+
+
+
+class Heater3Protocol(ProtocolBase):
+    """
+    新款加热板 Modbus RTU 通讯协议。
+
+    串口参数：
+        波特率：9600
+        数据位：8
+        停止位：1
+        校验位：None
+
+    支持功能码：
+        0x01：读取单个位
+        0x03：读取寄存器
+        0x05：写单个位（开关机）
+        0x06：写单个寄存器
+
+    build_command 返回 bytes。
+    """
+
+    binary_mode = True
+
+    DEFAULT_BOARD_ADDR = 0x01
+
+    # 功能码
+    FC_READ_BIT = 0x01
+    FC_READ_REGISTER = 0x03
+    FC_WRITE_BIT = 0x05
+    FC_WRITE_REGISTER = 0x06
+
+    # 参数地址
+    REG_POWER = 0x0001
+    REG_TEMP1 = 0x0007
+    REG_TEMP2 = 0x0009
+    REG_TEMP3 = 0x000B
+    REG_TEMP4 = 0x000D
+
+    REG_PHASE_PROTECT = 0x0015
+    REG_WORK_TIME = 0x0016
+    REG_PASSWORD = 0x0017
+    REG_CUSTOM_PASSWORD = 0x0018
+
+    REG_START_CURRENT = 0x0019
+    REG_HOLD_CURRENT = 0x0020
+    REG_OVER_CURRENT = 0x0021
+
+    REG_FREQUENCY = 0x0037
+    REG_PHASE = 0x0038
+    REG_INPUT_CURRENT = 0x0039
+    REG_OUTPUT_CURRENT = 0x0040
+    REG_MACHINE_TEMP = 0x0041
+    REG_ERROR = 0x0042
+
+    REG_LOAD_TEMP1 = 0x0043
+    REG_LOAD_TEMP2 = 0x0044
+    REG_LOAD_TEMP3 = 0x0045
+    REG_LOAD_TEMP4 = 0x0046
+
+    REG_INPUT_VOLTAGE = 0x0047
+    REG_INPUT_POWER = 0x0048
+    REG_BUS_VOLTAGE = 0x0049
+
+    def __init__(self, board_addr: int = DEFAULT_BOARD_ADDR):
+        self.board_addr = board_addr & 0xFF
+
+    # --------------------------------------------------
+    # CRC16 MODBUS
+    # --------------------------------------------------
+
+    @staticmethod
+    def _crc16(data: bytes) -> int:
+        crc = 0xFFFF
+
+        for byte in data:
+            crc ^= byte
+
+            for _ in range(8):
+                if crc & 0x0001:
+                    crc = (crc >> 1) ^ 0xA001
+                else:
+                    crc >>= 1
+
+        return crc & 0xFFFF
+
+    @classmethod
+    def _append_crc(cls, data: bytes) -> bytes:
+        crc = cls._crc16(data)
+
+        # Modbus RTU：CRC低字节在前
+        return data + bytes([
+            crc & 0xFF,
+            (crc >> 8) & 0xFF
+        ])
+
+    @classmethod
+    def _check_crc(cls, data: bytes) -> bool:
+        if len(data) < 4:
+            return False
+
+        crc = cls._crc16(data[:-2])
+
+        return data[-2:] == bytes([
+            crc & 0xFF,
+            (crc >> 8) & 0xFF
+        ])
+
+    # --------------------------------------------------
+    # 参数转换
+    # --------------------------------------------------
+
+    @staticmethod
+    def _to_int(value) -> int:
+        if isinstance(value, int):
+            return value
+
+        text = str(value).strip()
+
+        try:
+            return int(text, 0)
+        except ValueError:
+            return int(text, 10)
+
+    @staticmethod
+    def _check_range(value, name):
+        if not 0 <= value <= 0xFFFF:
+            raise ValueError(f"{name} 必须在 0~65535 之间")
+
+    # --------------------------------------------------
+    # 组帧
+    # --------------------------------------------------
+
+    def build_command(
+        self,
+        command: str,
+        params: List[str] = None
+    ) -> bytes:
+
+        params = list(params or [])
+        name = (command or "").strip().upper()
+
+        # 开关机：功能码 05
+        if name in ("ON", "OFF", "START", "STOP"):
+
+            value = 1 if name in ("ON", "START") else 0
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_WRITE_BIT,
+                0x00, 0x01,
+                0x00, value
+            ])
+
+        # 功率设置：功能码 06
+        elif name == "POWER":
+
+            if len(params) != 1:
+                raise ValueError("POWER 需要一个参数：功率百分比")
+
+            value = self._to_int(params[0])
+
+            if not 20 <= value <= 100:
+                raise ValueError("功率范围为 20~100")
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_WRITE_REGISTER,
+                0x00, 0x01,
+                (value >> 8) & 0xFF,
+                value & 0xFF
+            ])
+
+        # 通用读取：功能码 03
+        elif name in ("READ", "READ_POWER"):
+
+            if name == "READ_POWER":
+                address, count = self.REG_POWER, 1
+            else:
+                if not 1 <= len(params) <= 2:
+                    raise ValueError("READ 参数格式：[地址, 可选数量]")
+
+                address = self._to_int(params[0])
+                count = self._to_int(params[1]) if len(params) == 2 else 1
+
+            self._check_range(address, "寄存器地址")
+
+            if not 1 <= count <= 125:
+                raise ValueError("读取数量必须在 1~125 之间")
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_READ_REGISTER,
+                (address >> 8) & 0xFF,
+                address & 0xFF,
+                (count >> 8) & 0xFF,
+                count & 0xFF
+            ])
+
+        # 读取单个位：功能码 01
+        elif name == "READ_BIT":
+
+            if not 1 <= len(params) <= 2:
+                raise ValueError("READ_BIT 参数格式：[地址, 可选数量]")
+
+            address = self._to_int(params[0])
+            count = self._to_int(params[1]) if len(params) == 2 else 1
+
+            self._check_range(address, "位地址")
+
+            if not 1 <= count <= 2000:
+                raise ValueError("读取位数量必须在 1~2000 之间")
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_READ_BIT,
+                (address >> 8) & 0xFF,
+                address & 0xFF,
+                (count >> 8) & 0xFF,
+                count & 0xFF
+            ])
+
+        # 通用写入：功能码 06
+        elif name == "WRITE":
+
+            if len(params) != 2:
+                raise ValueError("WRITE 参数格式：[地址, 数值]")
+
+            address = self._to_int(params[0])
+            value = self._to_int(params[1])
+
+            self._check_range(address, "寄存器地址")
+            self._check_range(value, "参数值")
+
+            frame = bytes([
+                self.board_addr,
+                self.FC_WRITE_REGISTER,
+                (address >> 8) & 0xFF,
+                address & 0xFF,
+                (value >> 8) & 0xFF,
+                value & 0xFF
+            ])
+
+        else:
+            raise ValueError(f"不支持的加热板指令: {command}")
+
+        result = self._append_crc(frame)
+
+        print(
+            f"构建加热板命令: {name}, "
+            f"数据帧: {result.hex(' ').upper()}"
+        )
+
+        return result
+
+    # --------------------------------------------------
+    # 解析响应
+    # --------------------------------------------------
+
+    def parse_response(
+        self,
+        command: str,
+        response: Union[bytes, bytearray, str]
+    ) -> Tuple[bool, str, List[str]]:
+
+        name = (command or "").strip().upper()
+
+        if isinstance(response, str):
+            response = response.encode("latin-1")
+
+        frame = bytes(response or b"")
+
+        if len(frame) < 5:
+            return False, "INVALID", ["响应数据长度不足"]
+
+        if not self._check_crc(frame):
+            return False, "INVALID", ["CRC16校验失败"]
+
+        if frame[0] != self.board_addr:
+            return False, "INVALID", ["仪表编号不匹配"]
+
+        function = frame[1]
+
+        # Modbus 异常响应
+        if function & 0x80:
+            error_code = frame[2] if len(frame) >= 5 else 0
+            return False, name, [
+                f"设备异常响应: 0x{error_code:02X}"
+            ]
+
+        # 检查功能码
+        expected_functions = {
+            "ON": self.FC_WRITE_BIT,
+            "OFF": self.FC_WRITE_BIT,
+            "START": self.FC_WRITE_BIT,
+            "STOP": self.FC_WRITE_BIT,
+            "POWER": self.FC_WRITE_REGISTER,
+            "WRITE": self.FC_WRITE_REGISTER,
+            "READ": self.FC_READ_REGISTER,
+            "READ_POWER": self.FC_READ_REGISTER,
+            "READ_BIT": self.FC_READ_BIT,
+        }
+
+        expected = expected_functions.get(name)
+
+        if expected is None or function != expected:
+            return False, "INVALID", [
+                f"功能码不匹配: 0x{function:02X}"
+            ]
+
+        # 写单个位 / 写寄存器：正常响应回显前6字节
+        if function in (self.FC_WRITE_BIT, self.FC_WRITE_REGISTER):
+
+            if len(frame) != 8:
+                return False, "INVALID", ["写入响应长度错误"]
+
+            address = (frame[2] << 8) | frame[3]
+            value = (frame[4] << 8) | frame[5]
+
+            return True, name, [
+                str(address),
+                str(value)
+            ]
+
+        # 读取寄存器
+        if function == self.FC_READ_REGISTER:
+
+            if len(frame) < 7:
+                return False, "INVALID", ["读取响应长度错误"]
+
+            byte_count = frame[2]
+
+            if byte_count % 2 != 0 or len(frame) != byte_count + 5:
+                return False, "INVALID", ["寄存器数据长度错误"]
+
+            values = []
+
+            for i in range(3, 3 + byte_count, 2):
+                value = (frame[i] << 8) | frame[i + 1]
+                values.append(str(value))
+
+            return True, name, values
+
+        # 读取位
+        if function == self.FC_READ_BIT:
+
+            if len(frame) < 6:
+                return False, "INVALID", ["位读取响应长度错误"]
+
+            byte_count = frame[2]
+
+            if len(frame) != byte_count + 5:
+                return False, "INVALID", ["位数据长度错误"]
+
+            bits = []
+
+            for byte in frame[3:3 + byte_count]:
+                for bit in range(8):
+                    bits.append(str((byte >> bit) & 1))
+
+            return True, name, bits
+
+        return False, "INVALID", []
+
+    # --------------------------------------------------
+    # 串口读帧
+    # --------------------------------------------------
+
+    @classmethod
+    def read_frame(cls, ser, timeout: float = 1.0) -> Tuple[bool, bytes]:
+        """
+        Modbus RTU 按功能码读取完整响应。
+
+        03 / 01：根据 Byte Count 确定长度
+        05 / 06：固定 8 字节
+        异常响应：固定 5 字节
+        """
+
+        header = ser.read(2)
+
+        if len(header) != 2:
+            return False, header
+
+        function = header[1]
+
+        if function & 0x80:
+            remaining = 3
+
+        elif function in (cls.FC_READ_REGISTER, cls.FC_READ_BIT):
+            byte_count = ser.read(1)
+
+            if len(byte_count) != 1:
+                return False, header + byte_count
+
+            remaining = byte_count[0] + 2
+
+            header += byte_count
+
+        elif function in (cls.FC_WRITE_BIT, cls.FC_WRITE_REGISTER):
+            remaining = 6
+
+        else:
+            return False, header
+
+        tail = ser.read(remaining)
+        frame = header + tail
+
+        if len(tail) != remaining:
+            return False, frame
+
+        return True, frame
+
+
+
+
+
+
 class ProtocolFactory:
     _registry = {}
 
