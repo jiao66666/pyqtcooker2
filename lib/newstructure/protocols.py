@@ -680,7 +680,7 @@ class HeaterProtocol(ProtocolBase):
 
 
 
-
+'''
 class Heater2Protocol(ProtocolBase):
     """
     半桥电磁加热板 Modbus RTU 通讯协议。
@@ -1462,7 +1462,7 @@ class Heater3Protocol(ProtocolBase):
 
         return True, frame
 
-
+'''
 
 
 
@@ -1487,11 +1487,7 @@ class ProtocolFactory:
         if not protocol_cls:
             raise ValueError(f"未知的协议类型: {board_id}")
 
-        if protocol_cls in (
-            HeaterProtocol,
-            Heater2Protocol,
-            Heater3Protocol
-        ):
+        if protocol_cls == HeaterProtocol:
             return protocol_cls(board_addr=board_id)
 
         return protocol_cls()
