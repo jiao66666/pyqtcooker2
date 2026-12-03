@@ -1487,7 +1487,11 @@ class ProtocolFactory:
         if not protocol_cls:
             raise ValueError(f"未知的协议类型: {board_id}")
 
-        if protocol_cls == HeaterProtocol:
+        if protocol_cls in (
+            HeaterProtocol,
+            Heater2Protocol,
+            Heater3Protocol
+        ):
             return protocol_cls(board_addr=board_id)
 
         return protocol_cls()
