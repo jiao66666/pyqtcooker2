@@ -1377,9 +1377,17 @@ def test_hotboard():
     data = request.get_json()
     cmd = data.get('cmd')
     success = False
-    
-    """
-    success,msg = 
+    if cmd == "fan_on":
+       success,msg = system["heatermotorsmanager"].fan_switch("on")
+    elif cmd == "fan_off":
+       success,msg = system["heatermotorsmanager"].fan_switch("off")    
+    elif cmd == "relay_on":
+       success,msg = system["heatermotorsmanager"].relay_switch("on") 
+    elif cmd == "relay_off":
+       success,msg = system["heatermotorsmanager"].relay_switch("off") 
+    else:
+       success = False
+       msg = "命令格式错误"
     
     if success :
         print("测试成功!")
@@ -1387,9 +1395,7 @@ def test_hotboard():
     else:
         print("测试失败!")
         return jsonify({"status": "fail","message": f"提交数据测试失败！错误:{msg}"})       
-    """
-
-
+    
 
 #启动flask后端服务器WEB UI
 def run_flask():

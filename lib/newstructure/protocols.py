@@ -700,6 +700,9 @@ class ProtocolFactory:
         if not protocol_cls:
             raise ValueError(f"未知的协议类型: {board_id}")
 
+        if protocol_cls == HeaterProtocol:
+            return protocol_cls(board_addr=board_id)
+
         return protocol_cls()
     
 ProtocolFactory.register(BOARDTYPE_FEEDER, FeederProtocol)
