@@ -114,7 +114,7 @@ class MotionPlanner:
         电机回零运动
         """
         pulses = RESET_PULSES 
-        speed = 360
+        speed = 90
         if motor.board_id == BOARDTYPE_STEP:
             if motor.motor_id in [POT1_MOVE_MOTOR,POT1_FLIP_MOTOR]:
                 direction = 1 
