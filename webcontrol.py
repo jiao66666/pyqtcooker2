@@ -1376,6 +1376,8 @@ def test_hotboard():
     print("动作测试")
     data = request.get_json()
     cmd = data.get('cmd')
+    power = data.get('power')
+    print(f"cmd is {cmd},power is {power} ")
     success = False
     if cmd == "fan_on":
        success,msg = system["heatermotorsmanager"].fan_switch("on")
@@ -1385,6 +1387,8 @@ def test_hotboard():
        success,msg = system["heatermotorsmanager"].relay_switch("on") 
     elif cmd == "relay_off":
        success,msg = system["heatermotorsmanager"].relay_switch("off") 
+    elif cmd == "heat":
+       success,msg = system["heatermotorsmanager"].heat(int(power)) 
     else:
        success = False
        msg = "命令格式错误"

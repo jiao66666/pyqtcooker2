@@ -1586,14 +1586,17 @@ function go_sk_pos() {
         });
 }
 
-function test_hotboard(cmd) {
+function test_hotboard(cmd,is_shutdown = 0) {
+        var heatpower=document.getElementById("heater_power")
+        var powerval = is_shutdown == 1 ? 0 :heatpower.value
         fetch('/test_hotboard', {
             method: 'POST', 
             headers: {
                 'Content-Type': 'application/json'  
             },
             body: JSON.stringify({
-                cmd:cmd
+                cmd:cmd,
+                power:powerval
             })
         })
         .then(response => response.json())
