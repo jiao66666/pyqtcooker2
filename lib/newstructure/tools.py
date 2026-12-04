@@ -1757,7 +1757,7 @@ def translate_step_command(command: str) -> str:
             motor_id = int(command.split(",")[2])
             return f"{ICE_MOTORID_NAME_MAP[motor_id]}轴回零"
 
-        return "未知指令"
+        return "默认指令"
 
     except (ValueError, IndexError):
         return "指令格式错误"
