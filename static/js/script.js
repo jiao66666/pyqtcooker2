@@ -2052,6 +2052,27 @@ const commandApp = new Vue({
 });
 
 
+const tempApp = new Vue({
+    el: "#temp_app",
+    delimiters: ['${', '}'],
+    data: {
+        max: 0,
+        min: 0,
+        avg: 0,
+        fix: 0
+    },
+    methods: {
+        updateTemp(data) {
+            this.max = data.max
+            this.min = data.min
+            this.avg = data.avg
+            this.fix = data.fix
+        }
+    }
+});
+
+
+
 const commandDebugApp = new Vue({
 
     el: "#command_debug",
@@ -2731,6 +2752,8 @@ function setupWebSocket(url) {
                 iceStorageApp.setAllIceStorage(item.info.states)
             }else if (item.type == "system_message"){
                 addMessage(item.info.message)
+            }else if (item.type == "temp_data"){
+                tempApp.updateTemp(item.info)
             }
         }
     };

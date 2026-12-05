@@ -242,7 +242,9 @@ def shutdown_system(system):
         system["websocket"].stop()     
 
     if "thermal_sensor" in system:
-        system["thermal_sensor"].stop()             
+        system["thermal_sensor"].stop()  
+        system["thermal_sensor"].stop_simulation()
+           
 
     # 3. 关闭所有 RS485 连接
     boards = system.get("boards", {})
@@ -374,6 +376,7 @@ def run_system(system):
     start_scan_cycle(system)
     system["motioncontroller"].start()
     system["websocket"].start()
+    system["thermal_sensor"].start_simulation()
 
 
 def start_scan_cycle(system):

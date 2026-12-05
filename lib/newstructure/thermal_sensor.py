@@ -171,3 +171,43 @@ class ThermalSensor:
             self.worker.join(timeout=2)
 
         print("温度传感器已停止")
+
+
+
+
+    def start_simulation(self):
+        """开启模拟温度数据发送"""
+
+        if getattr(self, '_sim_running', False):
+            return
+
+        self._sim_running = True
+
+        def simulate():
+            import random
+
+            while self._sim_running:
+                result = {
+                    "max": round(85 + random.uniform(-1.5, 1.5), 1),
+                    "min": round(32 + random.uniform(-1.0, 1.0), 1),
+                    "avg": round(55 + random.uniform(-1.0, 1.0), 1),
+                    "fix": round(60 + random.uniform(-1.5, 1.5), 1),
+                    "fps": 10.0,
+                    "width": 32,
+                    "height": 24,
+                }
+
+                if self.on_data:
+                    self.on_data(result)
+
+                time.sleep(0.1)
+        self._sim_worker = threading.Thread(
+            target=simulate,
+            daemon=True
+        )
+        self._sim_worker.start()
+
+    def stop_simulation(self):
+        """关闭模拟温度数据发送"""
+
+        self._sim_running = False

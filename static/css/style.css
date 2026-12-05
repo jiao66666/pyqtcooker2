@@ -1210,3 +1210,18 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 .mr10{
     margin-right:10px!important;
 }
+
+.temppanel{
+   display:flex;
+   flex-flow: row nowrap;
+   align-items: center;
+}
+.temptitle{
+    font-size:14px;
+    color:#000;
+}
+.tempgrid{
+    padding: 5px;
+    font-size:12px;
+    color:orange;
+}

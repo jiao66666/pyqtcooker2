@@ -52,6 +52,10 @@ def handle_thermal_data(data):
         f"AVG:{data['avg']} "
         f"FIX:{data['fix']}"
     )
+    websocket.send([{
+        "type": "temp_data",
+        "info": data
+    }])
 
 bus.subscribe(
     "ICE_RECOVERY_REQUIRED",
