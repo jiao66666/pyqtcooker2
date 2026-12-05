@@ -46,12 +46,14 @@ def handle_system_message(data):
     }])
 
 def handle_thermal_data(data):
+    """
     print(
         f"MAX:{data['max']} "
         f"MIN:{data['min']} "
         f"AVG:{data['avg']} "
         f"FIX:{data['fix']}"
     )
+    """
     websocket.send([{
         "type": "temp_data",
         "info": data
