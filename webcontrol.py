@@ -10,6 +10,7 @@ from lib.newstructure.system_runtime import system
 from lib.newstructure.runtime import runtime
 from lib.newstructure.monitor import start_memory_monitor
 from lib.newstructure.basecom import RS485Communication
+from lib.newstructure.web_event_handler import WebEventHandler
 
 
 #  2.0版本Flask Control WEB 后端服务控制程序
@@ -17,67 +18,14 @@ app = Flask(__name__)
 
 #  仅供测试连接存储 
 test_connections = {}
-
 #  全局window实例
 window = None
 
-
 bus = system["bus"]
 websocket = system["websocket"]
+web_event_handler = WebEventHandler(bus, websocket)
+web_event_handler.register()
 
-def handle_ice_recovery(data):
-
-    websocket.send([{
-        "type": "ice_recovery_required",
-        "info": data
-    }])
-
-
-def handle_ice_storage_update(data):
-    websocket.send([{
-        "type": "ice_storage_status_updated",
-        "info": data
-    }])
-
-def handle_system_message(data):
-    websocket.send([{
-        "type": "system_message",
-        "info": data
-    }])
-
-def handle_thermal_data(data):
-    """
-    print(
-        f"MAX:{data['max']} "
-        f"MIN:{data['min']} "
-        f"AVG:{data['avg']} "
-        f"FIX:{data['fix']}"
-    )
-    """
-    websocket.send([{
-        "type": "temp_data",
-        "info": data
-    }])
-
-bus.subscribe(
-    "ICE_RECOVERY_REQUIRED",
-    handle_ice_recovery
-)
-
-bus.subscribe(
-    "ICE_STORAGE_UPDATED",
-    handle_ice_storage_update
-)
-
-bus.subscribe(
-    "THERMAL_DATA",
-    handle_thermal_data
-)
-
-bus.subscribe(
-    "SYSTEM_MESSAGE",
-    handle_system_message
-)
 
 # 根据传入的命令行参数设置端口,方便测试和生产环境使用不同的端口
 if is_dev_mode():
