@@ -262,6 +262,7 @@ def initall():
         return jsonify({"status": "fail","message": msg})
         
 @app.route('/resetmotor', methods=['POST'])
+@require_enabled
 def resetmotor():
     print("运行电机重置")
     data = request.get_json()
@@ -281,6 +282,7 @@ def resetmotor():
         return jsonify({"status": "fail","message": f"复位电机任务提交失败!,电机：{motorid}，错误信息:{msg}"})
 
 @app.route('/resetmotorpot', methods=['POST'])
+@require_enabled
 def resetmotorpot():
     print("运行整体复位任务")
     data = request.get_json()
