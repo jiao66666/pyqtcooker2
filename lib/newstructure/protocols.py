@@ -1046,7 +1046,7 @@ class Heater2Protocol(ProtocolBase):
             return False, frame
 
         return True, frame
-
+'''
 
 
 
@@ -1463,7 +1463,7 @@ class Heater3Protocol(ProtocolBase):
 
         return True, frame
 
-'''
+
 
 
 
@@ -1488,7 +1488,7 @@ class ProtocolFactory:
         if not protocol_cls:
             raise ValueError(f"未知的协议类型: {board_id}")
 
-        if protocol_cls == HeaterProtocol:
+        if protocol_cls in (HeaterProtocol,Heater3Protocol):
             return protocol_cls(board_addr=board_id)
 
         return protocol_cls()
@@ -1498,3 +1498,4 @@ ProtocolFactory.register(BOARDTYPE_STEP, StepProtocol)
 ProtocolFactory.register(BOARDTYPE_SPIN, SpinerProtocol)    
 ProtocolFactory.register(BOARDTYPE_ICE, StepProtocol)    
 ProtocolFactory.register(BOARDTYPE_HEAT, HeaterProtocol)
+ProtocolFactory.register(BOARDTYPE_HEAT3, Heater3Protocol)

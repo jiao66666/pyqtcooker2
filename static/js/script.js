@@ -1609,6 +1609,28 @@ function test_hotboard(cmd,is_shutdown = 0) {
         });
 }
 
+function test_hotboard3(cmd) {
+        var heatpower=document.getElementById("heater3_power")
+        fetch('/test_hotboard3', {
+            method: 'POST', 
+            headers: {
+                'Content-Type': 'application/json'  
+            },
+            body: JSON.stringify({
+                cmd:cmd,
+                power:heatpower.value
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+             addMessage(``+data.message);  // 将收到的消息保存并显示
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            addMessage("Error starting motor.");
+        });
+}
+
 
 
 function repeat_sk_action() {

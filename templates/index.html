@@ -55,6 +55,7 @@
         <button class="active" onclick="showTab(1, this)">锅手控区</button>
         <button onclick="showTab(3, this)">锅旋转板</button>
         <button onclick="showTab(2, this)">锅步进板</button>
+        <button onclick="showTab(13, this)">加热板3测试</button>
         <button onclick="showTab(12, this)">加热板测试</button>
         <button onclick="showTab(7, this)">冰柜步进</button>
         <button onclick="showTab(8, this)">冰柜任务</button>
@@ -919,6 +920,40 @@
           </div>
        </div>
     </div>
+
+    <div id="tab13" class="tab-content">
+       <div class="hotboard_container">
+          <div class="hotboard_panel">
+            <div class="actionpanel_con">
+                <div class="actionpanel_title">测试指令</div>
+                <div class="actionpanel_btnarea">
+                    <div class="actionpanel_btn" onclick="test_hotboard3('on')">加热器-开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard3('off')">加热器-关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard3('read_power')">读功率</div>
+                </div>
+                <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
+                <div class="actionpanel_btnarea mt20">
+                    <div class="tastmotorid_select_row">
+                        <label for="heater3_power">功率:</label>
+                        <select id="heater3_power" name="heater3_power">
+                            <option value="20">20%</option>
+                            <option value="30">30%</option>
+                            <option value="40">40%</option>
+                            <option value="50">50%</option>
+                            <option value="60">60%</option>
+                            <option value="70">70%</option>
+                            <option value="80">80%</option>
+                            <option value="90">90%</option>
+                            <option value="100">100%</option>
+                        </select>
+                    </div>
+                    <div class="actionpanel_btn_small mr10" onclick="test_hotboard3('power')">发送功率</div>
+                </div>
+            </div>
+          </div>
+       </div>
+    </div>
+
     <div class="prompt">控制台消息</div>
     <div class="history_con">
         <div class="clear_row">

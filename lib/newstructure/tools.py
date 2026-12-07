@@ -339,6 +339,13 @@ def get_boardlist():
                 "baudrate":HEATER_BAUT_RATE,
                 "timeout":BOARD_TIMEOUT,
                 "board_id":BOARDTYPE_HEAT
+            },
+            {
+                "name":"heater3motor",
+                "port":DEV_HEATER3_PORT,
+                "baudrate":HEATER3_BAUT_RATE,
+                "timeout":BOARD_TIMEOUT,
+                "board_id":BOARDTYPE_HEAT3
             }
         ]
     else:
@@ -377,6 +384,13 @@ def get_boardlist():
                 "baudrate":HEATER_BAUT_RATE,
                 "timeout":BOARD_TIMEOUT,
                 "board_id":BOARDTYPE_HEAT
+            },
+            {
+                "name":"heater3motor",
+                "port":HEATER3_PORT,
+                "baudrate":HEATER3_BAUT_RATE,
+                "timeout":BOARD_TIMEOUT,
+                "board_id":BOARDTYPE_HEAT3
             }
         ]
 

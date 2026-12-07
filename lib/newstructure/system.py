@@ -25,6 +25,7 @@ from lib.newstructure.stepmotor_manager import StepMotorManager
 from lib.newstructure.feedermotor_manager import FeederMotorManager
 from lib.newstructure.spinmotor_manager import SpinMotorManager
 from lib.newstructure.heatermotor_manager import HeaterMotorManager
+from lib.newstructure.heater3motor_manager import Heater3MotorManager
 from lib.newstructure.resourcemanager import ResourceManager
 
 
@@ -102,6 +103,7 @@ def build_system():
         "spinmotorsmanager":motors_manager["spin"],
         "icemotorsmanager":motors_manager["ice"],
         "heatermotorsmanager":motors_manager["heater"],
+        "heater3motorsmanager":motors_manager["heater3"],
         "potmockmotor":potmockmotor,
         "icemockmotor":icemockmotor,
         "resource_manager":resource_manager,
@@ -337,7 +339,8 @@ def build_motors_manager(bus,boards,motors):
         "feeder":FeederMotorManager(boards["feedermotor"].board_id,motors["feedermotor"],boards["feedermotor"]),
         "spin":SpinMotorManager(boards["spinmotor"].board_id,motors["spinmotor"],boards["spinmotor"]),
         "ice":StepMotorManager(boards["icemotor"].board_id,motors["icemotor"],boards["icemotor"]),
-        "heater":HeaterMotorManager(boards["heatermotor"].board_id,{},boards["heatermotor"])
+        "heater":HeaterMotorManager(boards["heatermotor"].board_id,{},boards["heatermotor"]),
+        "heater3":Heater3MotorManager(boards["heater3motor"].board_id,{},boards["heater3motor"]),
         }
 
 #初始化轮询状态

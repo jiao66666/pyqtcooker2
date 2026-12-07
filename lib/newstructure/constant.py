@@ -13,11 +13,12 @@ TEST_TASK_TYPE = "test_sk_repeat"  #测试任务类型
 ICE_STORAGE_TYPE = "ice_storage"   #冰柜仓储存取类型
 ICE_STORAGE_SK_TYPE = "ice_storage_sk" #冰柜研磨存取类型
 ########电路板通用配置#########
-BOARDTYPE_FEEDER = 1     # 加料板
+BOARDTYPE_FEEDER = 11     # 加料板 暂时不能用，拔板子上的板号开关匹配
 BOARDTYPE_STEP = 22       # 锅步进板
 BOARDTYPE_SPIN = 33       # 旋转板
 BOARDTYPE_ICE  = 4       # 冰柜步进板
-BOARDTYPE_HEAT = 2      # 加热板子
+BOARDTYPE_HEAT = 2      # 加热板子（CANBUS)
+BOARDTYPE_HEAT3 = 1     # 加热板江信
 
 BOARD_NAME_MAP={
     "stepmotor":BOARDTYPE_STEP,
@@ -1039,18 +1040,21 @@ DEV_FEED_PORT = "COM3"
 DEV_SPIN_PORT = "COM4"
 DEV_ICE_PORT  = "COM5"
 DEV_HEATER_PORT = "COM100"
-
+DEV_HEATER3_PORT = "COM101"
 
 #生产环境端口波动率设置
 STEP_BAUT_RATE = 115200
 FEED_BAUT_RATE = 9600
 HEATER_BAUT_RATE = 115200
+HEATER3_BAUT_RATE = 9600
+
 STEP_PORT   = "COM6"
 FEED_PORT   = "COM7"
 SPIN_PORT   = "COM8"
 ICE_PORT    = "COM11"
 THERMAL_PORT = "COM19"
 HEATER_PORT = "COM9"
+HEATER3_PORT = "COM10"
 
 STATEMACHINE_INTERVAL = 0.05  #状态机主循环频率
 BOARD_TIMEOUT = 1.0  # 生产环境可修改为1.0
