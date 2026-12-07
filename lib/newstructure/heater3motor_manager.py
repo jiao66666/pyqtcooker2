@@ -66,4 +66,12 @@ class Heater3MotorManager:
         return True,f"提交读取当前温度成功"     
         
        
-    
+    def read_error(self):
+
+        self.com.execute_command_async(
+            "READ_ERROR", 
+            [],
+            priority = PRIORITY_CONTROL
+        )
+        return True,f"提交读取机内错误成功"     
+            

@@ -1377,7 +1377,9 @@ def test_hotboard3():
     elif cmd == "read_current":
        success,msg = system["heater3motorsmanager"].read_current() 
     elif cmd == "read_temp":
-       success,msg = system["heater3motorsmanager"].read_temp()               
+       success,msg = system["heater3motorsmanager"].read_temp()   
+    elif cmd == "read_error":
+       success,msg = system["heater3motorsmanager"].read_error()                    
     else:
        success = False
        msg = "命令格式错误"
