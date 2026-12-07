@@ -47,6 +47,23 @@ class Heater3MotorManager:
         return True,f"提交读取当前功率成功" 
 
 
+    def read_current(self):
+
+        self.com.execute_command_async(
+            "READ_CURRENT", 
+            [],
+            priority = PRIORITY_CONTROL
+        )
+        return True,f"提交读取当前电流成功" 
+
+    def read_temp(self):
+
+        self.com.execute_command_async(
+            "READ_TEMP", 
+            [],
+            priority = PRIORITY_CONTROL
+        )
+        return True,f"提交读取当前温度成功"     
         
        
     
