@@ -534,12 +534,67 @@ def trace_recv(command,info,is_binary = False):
         #print("跳过命令接受返回到前台")
         return
     #print("返回的消息到前台:",info)
+
+    description = _translate_heater3_response(command, info)
+ 
+    if is_binary:
+        rt_data = info.hex(' ').upper()
+        if description:
+            rt_data += f" ({description})"
+    else:
+        rt_data = info      
+
     data = []
     data.append({
         "type": "recv_info",
-        "info": info.hex(' ').upper() if is_binary else info
+        "info": rt_data
     })
     websocket_server.send(data)
+
+
+
+
+def _translate_heater3_response(command, info):
+    """翻译 Heater3Protocol 四种读取指令的返回数据"""
+    if command not in ("READ_POWER", "READ_CURRENT", "READ_TEMP", "READ_ERROR"):
+        return None
+
+    try:
+        # info 是原始字节数据
+        if not isinstance(info, bytes) or len(info) < 5:
+            return "返回数据格式异常"
+
+        # Modbus RTU 响应格式：
+        # [板号][功能码][数据字节数][数据...][CRC低][CRC高]
+        if info[1] & 0x80:
+            return f"设备返回异常，异常码：0x{info[2]:02X}"
+
+        if info[1] != 0x03:
+            return f"功能码异常：0x{info[1]:02X}"
+
+        byte_count = info[2]
+        if byte_count < 2 or len(info) < 3 + byte_count + 2:
+            return "寄存器数据长度异常"
+
+        value = int.from_bytes(info[3:5], byteorder="big")
+
+        if command == "READ_POWER":
+            return f"当前功率：{value}"
+
+        elif command == "READ_CURRENT":
+            return f"输入电流：{value / 100:.2f} A"
+
+        elif command == "READ_TEMP":
+            return f"机内温度：{value}"
+
+        elif command == "READ_ERROR":
+            return f"故障代码：{value}"
+
+    except Exception as e:
+        return f"数据翻译失败：{e}"
+
+    return None
+
 
 
 def get_pot_id(motorid,board_id = BOARDTYPE_STEP):
