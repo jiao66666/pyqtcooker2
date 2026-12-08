@@ -1225,3 +1225,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     font-size:12px;
     color:orange;
 }
+
+.w100{
+    width:100px!important;
+}
