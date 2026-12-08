@@ -579,21 +579,102 @@ def _translate_heater3_response(command, info):
         value = int.from_bytes(info[3:5], byteorder="big")
 
         if command == "READ_POWER":
-            return f"当前功率：{value}"
+            return f"当前功率：{value}%"
 
         elif command == "READ_CURRENT":
             return f"输入电流：{value / 100:.2f} A"
 
         elif command == "READ_TEMP":
-            return f"机内温度：{value}"
+            return f"机内温度：{value} ℃"
 
         elif command == "READ_ERROR":
-            return f"故障代码：{value}"
+            return _translate_heater3_error(value)
 
     except Exception as e:
         return f"数据翻译失败：{e}"
 
     return None
+
+
+def _translate_heater3_error(value):
+    """翻译 Heater3 控制器故障代码"""
+
+    error_map = {
+        1: {
+            "code": "E-01",
+            "description": "没电流",
+            "reason": "没接线圈、线圈断开，或者线圈电感量过大",
+            "solution": "检查线圈连接；如果线圈电感量过大，可调节 F-11 减小试试"
+        },
+        2: {
+            "code": "E-02",
+            "description": "瞬间过流",
+            "reason": "线圈短路、瞬间电流过大",
+            "solution": "检查线圈是否短路"
+        },
+        3: {
+            "code": "E-03",
+            "description": "IGBT 温度传感器开路",
+            "reason": "IGBT 传感器断开或没插好",
+            "solution": "检查 IGBT 温度传感器及其接线"
+        },
+        4: {
+            "code": "E-04",
+            "description": "IGBT 过温保护",
+            "reason": "散热器温度过高、风扇不转或堵塞",
+            "solution": "检查散热器温度、风扇运行情况及风道是否堵塞"
+        },
+        5: {
+            "code": "E-05",
+            "description": "检测负载温度传感器故障",
+            "reason": "指定功能才有",
+            "solution": "检查负载温度传感器"
+        },
+        6: {
+            "code": "E-06",
+            "description": "检测负载温度传感器故障",
+            "reason": "指定功能才有",
+            "solution": "检查负载温度传感器"
+        },
+        7: {
+            "code": "E-07",
+            "description": "线圈电流过大",
+            "reason": "输入或输出电流过大保护",
+            "solution": "检查输入电流、输出电流及线圈负载"
+        },
+        8: {
+            "code": "E-08",
+            "description": "工作频率过高",
+            "reason": "线圈电感量过小",
+            "solution": "检查线圈电感量"
+        }
+    }
+
+    # 支持直接传入 EnD
+    if str(value).strip().upper() == "END":
+        return (
+            "故障代码：EnD；"
+            "描述：定时工作日期结束；"
+            "处理：需在 F-17 功能输入密码方可解除"
+        )
+
+    try:
+        value = int(value)
+    except (ValueError, TypeError):
+        return f"未知故障代码：{value}"
+
+    error = error_map.get(value)
+
+    if not error:
+        return f"未知故障代码：{value}"
+
+    return (
+        f"故障代码：{error['code']}；"
+        f"描述：{error['description']}；"
+        f"原因：{error['reason']}；"
+        f"排查：{error['solution']}"
+    )
+
 
 
 
