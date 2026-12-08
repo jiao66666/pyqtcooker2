@@ -1,6 +1,6 @@
 from lib.newstructure.constant import *
 
-# 定义加热板设备
+# 定义加热板设备 江信加热板
 class Heater3MotorManager:
     def __init__(self, board_id,motors,rs485):
         self.motors = motors
