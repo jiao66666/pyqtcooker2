@@ -84,7 +84,7 @@ class FeederMotor:
             [str(self.board_id), str(self.motor_id)],
             priority=PRIORITY_CONTROL
         )
-        return True
+        return True,["提交成功"]
 
     def output_off(self):
         """关闭锁通道输出（0x89）。"""
@@ -111,7 +111,7 @@ class FeederMotor:
                 })
 
                 self._task_id = None
-        return True
+        return True,["提交成功"]
     
     def getfb(self) -> Tuple[bool, List[str]]:
         """读取指定通道的锁状态。"""
@@ -123,6 +123,6 @@ class FeederMotor:
 
         # 保留原有异步调用方式；这里只表示命令已提交，
         # 不代表锁状态查询已经成功。
-        return True, []
+        return True, ['提交成功']
 
 

@@ -20,6 +20,12 @@ BOARDTYPE_ICE  = 4       # 冰柜步进板
 BOARDTYPE_HEAT = 2      # 加热板子（CANBUS)
 BOARDTYPE_HEAT3 = 1     # 加热板江信
 
+
+POT1_FAN  = 9
+POT1_SUCK_SMOKE = 16
+POT2_SUCK_SMOKE = 8
+
+
 BOARD_NAME_MAP={
     "stepmotor":BOARDTYPE_STEP,
     "feedmotor":BOARDTYPE_FEEDER,
