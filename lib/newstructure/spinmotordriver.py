@@ -25,7 +25,7 @@ class SpinMotor:
             priority = PRIORITY_CONTROL
         )
         
-        return True 
+        return True,["提交执行成功"]  
 
  
     def longrun(self,direction,speed):
@@ -40,7 +40,7 @@ class SpinMotor:
             priority = PRIORITY_CONTROL
         )
        
-        return True 
+        return True,["提交执行成功"] 
 
 
     def run(self,direction,time,speed):
@@ -61,7 +61,7 @@ class SpinMotor:
             priority = PRIORITY_CONTROL
         )
         
-        return True 
+        return True,["提交执行成功"]  
 
 
 
@@ -77,7 +77,7 @@ class SpinMotor:
             priority = PRIORITY_CONTROL
         )
       
-        return True         
+        return True,["提交执行成功"]          
  
 
 
