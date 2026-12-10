@@ -178,7 +178,10 @@ class CookerService:
             "pot_runlong",
             "pot_pause",
             "pot_stop",
+            "spin_longrun",
             "spin_stop",
+            "spin_speed",
+            "spin_speedall",
             "feeder_longoff",
             "feeder_longon"
         )
