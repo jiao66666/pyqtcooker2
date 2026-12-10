@@ -163,6 +163,7 @@ def shutdown_device(system):
     system["icemotorsmanager"].stop_all_motors()
     system["spinmotorsmanager"].stop_all_motors()
     system["feedermotorsmanager"].stop_all_motors()
+    system["heater3motorsmanager"].switch("off")
 
     system["pots"][1].reset()
     system["pots"][2].reset()
@@ -207,6 +208,8 @@ def shutdown_system(system):
             system["spinmotorsmanager"].stop_all_motors()
         if "feedermotorsmanager" in system:   
             system["feedermotorsmanager"].stop_all_motors()
+        if "heater3motorsmanager" in system:
+            system["heater3motorsmanager"].switch("off")    
     except Exception as e:
         print(f"停止电机失败: {e}")
 

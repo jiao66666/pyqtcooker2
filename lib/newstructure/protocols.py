@@ -852,7 +852,7 @@ class Heater3Protocol(ProtocolBase):
             ])
 
         # 通用读取：功能码 03
-        elif name in ("READ", "READ_POWER", "READ_CURRENT", "READ_TEMP", "READ_ERROR"):
+        elif name in ("READ", "READ_POWER", "READ_CURRENT", "READ_TEMP", "READ_ERROR", "READ_FREQUENCY", "READ_OUTPUT_CURRENT"):
 
             if name == "READ_POWER":
                 address, count = self.REG_POWER, 1
@@ -861,7 +861,11 @@ class Heater3Protocol(ProtocolBase):
             elif name == "READ_TEMP":
                 address, count = self.REG_MACHINE_TEMP, 1
             elif name == "READ_ERROR":
-                address, count = self.REG_ERROR, 1                
+                address, count = self.REG_ERROR, 1      
+            elif name == "READ_FREQUENCY":
+                address, count = self.REG_FREQUENCY, 1
+            elif name == "READ_OUTPUT_CURRENT":
+                address, count = self.REG_OUTPUT_CURRENT, 1                          
 
             else:
                 if not 1 <= len(params) <= 2:
@@ -987,6 +991,8 @@ class Heater3Protocol(ProtocolBase):
             "READ_POWER": self.FC_READ_REGISTER,
             "READ_CURRENT": self.FC_READ_REGISTER,
             "READ_TEMP": self.FC_READ_REGISTER,
+            "READ_FREQUENCY": self.FC_READ_REGISTER,
+            "READ_OUTPUT_CURRENT": self.FC_READ_REGISTER,
             "READ_ERROR": self.FC_READ_REGISTER,
             "READ_BIT": self.FC_READ_BIT,
         }

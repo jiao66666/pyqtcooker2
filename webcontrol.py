@@ -1379,7 +1379,11 @@ def test_hotboard3():
     elif cmd == "read_temp":
        success,msg = system["heater3motorsmanager"].read_temp()   
     elif cmd == "read_error":
-       success,msg = system["heater3motorsmanager"].read_error()                    
+       success,msg = system["heater3motorsmanager"].read_error()  
+    elif cmd == "read_frequency":
+       success,msg = system["heater3motorsmanager"].read_frequency() 
+    elif cmd == "read_output_current":           
+       success,msg = system["heater3motorsmanager"].read_output_current()               
     else:
        success = False
        msg = "命令格式错误"

@@ -556,7 +556,7 @@ def trace_recv(command,info,is_binary = False):
 
 def _translate_heater3_response(command, info):
     """翻译 Heater3Protocol 四种读取指令的返回数据"""
-    if command not in ("READ_POWER", "READ_CURRENT", "READ_TEMP", "READ_ERROR"):
+    if command not in ("READ_POWER", "READ_CURRENT", "READ_TEMP", "READ_ERROR","READ_FREQUENCY","READ_OUTPUT_CURRENT"):
         return None
 
     try:
@@ -589,6 +589,13 @@ def _translate_heater3_response(command, info):
 
         elif command == "READ_ERROR":
             return _translate_heater3_error(value)
+
+        elif command == "READ_FREQUENCY":
+            return f"当前工作频率：{value / 100:.2f} KHz"
+
+        elif command == "READ_OUTPUT_CURRENT":
+            return f"输出电流：{value} A"
+        
 
     except Exception as e:
         return f"数据翻译失败：{e}"

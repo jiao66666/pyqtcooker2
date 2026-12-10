@@ -74,4 +74,20 @@ class Heater3MotorManager:
             priority = PRIORITY_CONTROL
         )
         return True,f"提交读取机内错误成功"     
-            
+
+
+    def read_output_current(self):            
+        self.com.execute_command_async(
+            "READ_OUTPUT_CURRENT", 
+            [],
+            priority = PRIORITY_CONTROL
+        )
+        return True,f"提交读取当前电流成功" 
+
+    def read_frequency(self):            
+        self.com.execute_command_async(
+            "READ_FREQUENCY", 
+            [],
+            priority = PRIORITY_CONTROL
+        )
+        return True,f"提交读取当前电流成功"     
