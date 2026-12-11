@@ -52,6 +52,11 @@ MOTOR_TYPE_BOARD_MAP = {
 POT1 = 1
 POT2 = 2
 
+########锅复位回弹量######
+POT_RESET_REBOUNCE = 0.5
+########锅复位精确速度######
+POT_V_RESET_SPEED = 180
+POT_H_RESET_SPEED = 90
 
 #######锅步进板配置######
 POT_BACKUP_MOTOR=  0  # 空位
@@ -63,6 +68,14 @@ POT2_FLIP_MOTOR =  3  # 2号锅翻转电机编号
 POT_MOTOR_LIST = [POT_BACKUP_MOTOR,POT1_MOVE_MOTOR,POT1_FLIP_MOTOR,POT2_MOVE_MOTOR,POT2_FLIP_MOTOR]
 
 ########冰柜步进配置#######
+
+STEP_MOTORID_NAME_MAP ={
+    POT1_MOVE_MOTOR:"x1",
+    POT1_FLIP_MOTOR:"y1",
+    POT2_MOVE_MOTOR:"x2",
+    POT2_FLIP_MOTOR:"y2"  
+}
+
 
 ICE_STEP_ALLOWED_ACTIONS  = ["go", "reset","go_delay","go_optional"]
 ICE_DC_ALLOWED_ACTIONS    = ["on", "off","off_fast"]
@@ -297,9 +310,23 @@ ACTION_PARAMS_KEYLIST = {
         ("h", "move_in_tofirefood","go"),
         ("v", "flip_in_tofirefood","go"),
     ],
-    "resetzero":[
+    "resetzero":[ 
        ("h","potmotor_reset_move","reset"),
-       ("v","potmotor_reset_flip","reset")
+       ("h","potmotor_reset_rebounce","go"),
+       ("h","potmotor_reset_move_finally","reset"),
+       ("v","potmotor_reset_flip","reset"),
+       ("v","potmotor_reset_rebounce","go"),
+       ("v","potmotor_reset_flip_finally","reset")
+    ],
+    "resetzero_h":[
+       ("h","potmotor_reset_move","reset"),
+       ("h","potmotor_reset_rebounce","go"),
+       ("h","potmotor_reset_move_finally","reset"),
+    ],
+    "resetzero_v":[
+       ("v","potmotor_reset_flip","reset"),
+       ("v","potmotor_reset_rebounce","go"),
+       ("v","potmotor_reset_flip_finally","reset")
     ],
     "take_fire_pour":[
         ("h", "move_in_tofirefood","go"),
@@ -992,7 +1019,20 @@ ACTION_PARAMS_CONFIG = {
     "icemotor_z_sksafe_pos":{
         "speed":3600,
         "target":ICE_SK_POS1_SHAKE_Z
-    }
+    },
+    "potmotor_reset_rebounce":{
+        "speed":360,
+        "target":POT_RESET_REBOUNCE
+    },
+    "potmotor_reset_move_finally":{
+        "speed":POT_H_RESET_SPEED,
+        "target":0
+    },
+    "potmotor_reset_flip_finally":{
+        "speed":POT_V_RESET_SPEED,
+        "target":0
+    },
+
 }
 
 

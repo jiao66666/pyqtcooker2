@@ -272,8 +272,12 @@ def resetmotor():
     success = False
     print("收到参数 :", motorid, direction,potnum)
 
-    action_param = "pot_reset"
-    success,msg =  system["cookservice"].run_potmotor_cmd(int(motorid),action_param,{})
+    if int(motorid) in [POT1_MOVE_MOTOR,POT2_MOVE_MOTOR]:
+       task_param = "resetzero_h"
+    else:
+       task_param = "resetzero_v"   
+
+    success,msg =  system["cookservice"].run_task(task_param,potnum)
     if success :
         print("测试复位成功!")
         return jsonify({"status": "success","message": f"复位电机任务提交成功!电机：{motorid}，方向：{direction}"})

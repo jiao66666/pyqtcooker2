@@ -457,9 +457,10 @@ def trace_send(info):
         motorid = int(parts[2])
         potid = get_pot_id(motorid,BOARDTYPE_SPIN)
     else:
+        motorid = 0
         potid = 0    
 
-    extra = translate_step_command(info)
+    extra = translate_step_command(info,board_id)
     data = []
     data.append({
         "type": "command",
@@ -1894,9 +1895,18 @@ def comb_multitask_one(tasks):
 
 
 
-def translate_step_command(command: str) -> str:
+def translate_step_command(command: str , boardid :int) -> str:
     try:
         command = command.strip().split("*")[0]
+        temp = command.split(",")
+        motorid = int(temp[2]) 
+
+        if boardid == BOARDTYPE_STEP:
+            axis_info = f"{STEP_MOTORID_NAME_MAP[motorid]}轴"
+        elif boardid == BOARDTYPE_ICE:
+            axis_info = f"{ICE_MOTORID_NAME_MAP[motorid]}轴"    
+        else:
+            axis_info = "未知轴"     
 
         if command.startswith("#RUN,"):
             parts = command.split(",")
@@ -1908,11 +1918,11 @@ def translate_step_command(command: str) -> str:
             position = round(-pulses / (128 * 200), 2)
             direction = "右移" if position > 0 else "左移"
 
-            return f"{ICE_MOTORID_NAME_MAP[motor_id]}轴{direction}{abs(position)}，速度{speed}"
+            return f"{axis_info}{direction}{abs(position)}，速度{speed}"
 
         elif command.startswith("#ORGRST,"):
             motor_id = int(command.split(",")[2])
-            return f"{ICE_MOTORID_NAME_MAP[motor_id]}轴回零"
+            return f"{axis_info}回零"
 
         return "默认指令"
 
