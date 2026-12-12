@@ -303,6 +303,7 @@ FLIP_EXITPOS2 = 4.0 #洗锅翻转退出位置
 # [1]:动作名，关联参数表映射 
 # [2]:"go","reset"关联具体电机动作 
 # [3]:阻塞时的动作
+# 关于回零动作备注: 同时考虑当前位置 在零位情况与 快速回零，慢速回零。（如果限位能正常读取则不必走go_optional这一步)
 ACTION_PARAMS_KEYLIST = {
     "takefood_fire": [
         ("v", "flip_out_togetfood","go"),
@@ -314,19 +315,23 @@ ACTION_PARAMS_KEYLIST = {
         ("v", "flip_in_tofirefood","go"),
     ],
     "resetzero":[ 
+       ("h","potmotor_reset_rebounce","go_optional"),
        ("h","potmotor_reset_move","reset"),
        ("h","potmotor_reset_rebounce","go"),
        ("h","potmotor_reset_move_finally","reset"),
+       ("v","potmotor_reset_rebounce","go_optional"),
        ("v","potmotor_reset_flip","reset"),
        ("v","potmotor_reset_rebounce","go"),
        ("v","potmotor_reset_flip_finally","reset")
     ],
     "resetzero_h":[
+       ("h","potmotor_reset_rebounce","go_optional"),
        ("h","potmotor_reset_move","reset"),
        ("h","potmotor_reset_rebounce","go"),
        ("h","potmotor_reset_move_finally","reset"),
     ],
     "resetzero_v":[
+       ("v","potmotor_reset_rebounce","go_optional"),
        ("v","potmotor_reset_flip","reset"),
        ("v","potmotor_reset_rebounce","go"),
        ("v","potmotor_reset_flip_finally","reset")

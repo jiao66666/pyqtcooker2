@@ -129,6 +129,13 @@ class PotStateMachine:
                                 f"Pot {self.pot_id}: "
                                 f"动作 {step['action']} 无需运动"
                             )
+                elif step["dotype"] == "go_optional":   
+                    print("exectuing<<<<<[go_optional]>>>>>>do type")
+                    success, msg, result = step["motor"].go_optional(step["params"]["target"],step["params"]["speed"]) 
+                    if success and result == "SKIP":
+                        print("无需运动，直接结束动作")
+                        print("处理电机完成》》》》》》》》》")
+                        self.handle_direct_done(step["motor"].motor_id,BOARDTYPE_STEP,self.running_task_id)
                 else:
                     self.state = "ERROR"
                     print(
@@ -326,6 +333,26 @@ class PotStateMachine:
             self.state = "DONE"                   #动作组完成，变更状态
 
 
+    def handle_direct_done(self,motor_id,board_id,task_id):
+
+        execution = runtime.set_done(
+            motor_id,
+            board_id=board_id
+        )
+
+        if execution is None:
+            print("runtime内容异常")
+            return
+  
+        self.bus.publish(
+            "POT_MOTOR_DONE",
+            {
+                "board_id": board_id,
+                "motor_id": motor_id,
+                "task_id": task_id,
+            }
+        )
+
     def on_estop(self, data=None):
         print(f"[Pot {self.pot_id}] ESTOP triggered!")
 
@@ -349,7 +376,6 @@ class PotStateMachine:
 
     def on_motor_error(self, data=None):
         self.state = "ERROR"    
-
 
     def destroy(self):
         self.bus.unsubscribe("POT_MOTOR_DONE", self.on_potmotor_done)

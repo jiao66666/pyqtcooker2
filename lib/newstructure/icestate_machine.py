@@ -228,7 +228,7 @@ class IceStateMachine:
                     if success and result == "SKIP":
                         print("无需运动，直接结束动作")
                         print("处理电机完成》》》》》》》》》")
-                        self.handle_direction_done(step["motor"].motor_id,BOARDTYPE_ICE,self.running_task_id)
+                        self.handle_direct_done(step["motor"].motor_id,BOARDTYPE_ICE,self.running_task_id)
                 else:
                     self.state = "ERROR"
                     print(
@@ -1194,7 +1194,7 @@ class IceStateMachine:
         self.bus.unsubscribe("MOTOR_ERROR", self.on_motor_error)  
 
 
-    def handle_direction_done(self,motor_id,board_id,task_id):
+    def handle_direct_done(self,motor_id,board_id,task_id):
 
         execution = runtime.set_done(
             motor_id,
