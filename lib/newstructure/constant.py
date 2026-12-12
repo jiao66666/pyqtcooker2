@@ -458,15 +458,15 @@ ACTION_PARAMS_KEYLIST = {
         ("z","icemotor_z_rebounce","go_optional"),
         ("z","icemotor_resetzero_fast","reset"),
         ("z","icemotor_z_rebounce","go"),
-        ("z","icemotor_resetzero_finally","reset")
+        ("z","icemotor_resetzero_finally","reset"),
         ("y","icemotor_y_rebounce","go_optional"),
         ("y","icemotor_resetzero","reset"),
         ("y","icemotor_y_rebounce","go"),
-        ("y","icemotor_resetzero_finally","reset")
+        ("y","icemotor_resetzero_finally","reset"),
         ("x","icemotor_x_rebounce","go_optional"),
         ("x","icemotor_resetzero","reset"),
         ("x","icemotor_x_rebounce","go"),
-        ("x","icemotor_resetzero_finally","reset")
+        ("x","icemotor_resetzero_finally","reset"),
         ("s","icemotor_s_rebounce","go_optional"),
         ("s","icemotor_s_gozero","go")
     ],
