@@ -715,8 +715,22 @@ def zeroIceMotor():
     print(f"motorid:{motorid}")
     success = False
 
-    action_param ="reset"
-    success,msg = system["iceservice"].run_icmotor_cmd(int(motorid),action_param,{})
+    motorid_val = int(motorid)
+    if motorid_val == ICE_MOTOR_X:
+        action_name = "ice_reset_task_x"
+    elif motorid_val == ICE_MOTOR_Y:
+        action_name = "ice_reset_task_y"
+    elif motorid_val == ICE_MOTOR_Z:
+        action_name = "ice_reset_task_z" 
+    elif motorid_val == ICE_MOTOR_SPIN:
+        action_name = "ice_reset_task_s" 
+    elif motorid_val == ICE_MOTOR_DOOR:
+        action_name = "ice_reset_task_d"
+    else:
+        print("测试失败!")
+        return jsonify({"status": "fail","message": f"提交数据测试失败！任务类型异常"})                    
+    
+    success,msg = system["iceservice"].run_task(action_name)
     
     if success :
         print("测试成功!")

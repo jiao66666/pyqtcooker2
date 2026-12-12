@@ -4,6 +4,7 @@ ORGSET_ICE_Z_REBOUNCE = 0.5
 ORGSET_ICE_X_REBOUNCE = 0.1
 ORGSET_ICE_Y_REBOUNCE = 0.1
 ORGSET_ICE_S_REBOUNCE = 0.05
+ORGSET_ICE_D_REBOUNCE = 0.1
 ORGSET_HOME_THRESHOLD = 0.5
 
 ORGSET_STEP_POT_MOVE_REBOUNCE = 0.1
@@ -455,15 +456,47 @@ ACTION_PARAMS_KEYLIST = {
     ],
     "ice_reset_task":[
         ("z","icemotor_z_rebounce","go_optional"),
-        ("z","icemotor_resetzero","reset"),
+        ("z","icemotor_resetzero_fast","reset"),
+        ("z","icemotor_z_rebounce","go"),
+        ("z","icemotor_resetzero_finally","reset")
         ("y","icemotor_y_rebounce","go_optional"),
         ("y","icemotor_resetzero","reset"),
+        ("y","icemotor_y_rebounce","go"),
+        ("y","icemotor_resetzero_finally","reset")
         ("x","icemotor_x_rebounce","go_optional"),
         ("x","icemotor_resetzero","reset"),
+        ("x","icemotor_x_rebounce","go"),
+        ("x","icemotor_resetzero_finally","reset")
         ("s","icemotor_s_rebounce","go_optional"),
         ("s","icemotor_s_gozero","go")
-        #("d","icemotor_resetzero","reset"),
-        #("d","icemotor_closedoor","go")
+    ],
+    "ice_reset_task_x":[
+        ("x","icemotor_x_rebounce","go_optional"),
+        ("x","icemotor_resetzero","reset"),
+        ("x","icemotor_x_rebounce","go"),
+        ("x","icemotor_resetzero_finally","reset")
+    ],
+    "ice_reset_task_y":[
+        ("y","icemotor_y_rebounce","go_optional"),
+        ("y","icemotor_resetzero","reset"),
+        ("y","icemotor_y_rebounce","go"),
+        ("y","icemotor_resetzero_finally","reset")
+    ],
+    "ice_reset_task_z":[
+        ("z","icemotor_z_rebounce","go_optional"),
+        ("z","icemotor_resetzero","reset"),
+        ("z","icemotor_z_rebounce","go"),
+        ("z","icemotor_resetzero_finally","reset")
+    ],
+    "ice_reset_task_s":[
+        ("s","icemotor_s_rebounce","go_optional"),
+        ("s","icemotor_s_gozero","go")
+    ],
+    "ice_reset_task_d":[
+        ("d","icemotor_d_rebounce","go_optional"),
+        ("d","icemotor_resetzero","reset"),
+        ("d","icemotor_d_rebounce","go"),
+        ("d","icemotor_resetzero_finally","reset")
     ],
     "ice_put_task":[
         ("parallel",[
@@ -932,6 +965,10 @@ ACTION_PARAMS_CONFIG = {
         "speed":360,
         "target":ORGSET_ICE_X_REBOUNCE
     },
+    "icemotor_d_rebounce":{
+        "speed":360,
+        "target":ORGSET_ICE_D_REBOUNCE
+    },
     "icemotor_x_getsafe_pos":{
         "speed":ICE_X_GET_SPEED,
         "target":ICE_X_GET_SAFEPOS
@@ -1040,7 +1077,14 @@ ACTION_PARAMS_CONFIG = {
         "speed":POT_V_RESET_SPEED,
         "target":0
     },
-
+    "icemotor_resetzero_finally":{
+        "speed":90,
+        "target":0
+    },
+    "icemotor_resetzero_fast":{
+        "speed":1080,
+        "target":0
+    }
 }
 
 
