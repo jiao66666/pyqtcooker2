@@ -1,8 +1,9 @@
 #原点回弹脉冲值
 ORGSET_REBOUNCE = 0
-ORGSET_Z_OFFSET = 0.5
-ORGSET_X_OFFSET = 0.1
-ORGSET_Y_OFFSET = 0.1
+ORGSET_ICE_Z_REBOUNCE = 0.5
+ORGSET_ICE_X_REBOUNCE = 0.1
+ORGSET_ICE_Y_REBOUNCE = 0.1
+ORGSET_ICE_S_REBOUNCE = 0.05
 ORGSET_HOME_THRESHOLD = 0.5
 
 #执行动作的任务类型
@@ -446,13 +447,13 @@ ACTION_PARAMS_KEYLIST = {
         ("d","icemotor_resetzero","reset")
     ],
     "ice_reset_task":[
-        ("z","icemotor_z_offset","go_optional"),
+        ("z","icemotor_z_rebounce","go_optional"),
         ("z","icemotor_resetzero","reset"),
-        ("y","icemotor_y_offset","go_optional"),
+        ("y","icemotor_y_rebounce","go_optional"),
         ("y","icemotor_resetzero","reset"),
-        ("x","icemotor_x_offset","go_optional"),
+        ("x","icemotor_x_rebounce","go_optional"),
         ("x","icemotor_resetzero","reset"),
-        ("s","icemotor_s_offset","go_optional"),
+        ("s","icemotor_s_rebounce","go_optional"),
         ("s","icemotor_s_gozero","go")
         #("d","icemotor_resetzero","reset"),
         #("d","icemotor_closedoor","go")
@@ -912,17 +913,17 @@ ACTION_PARAMS_CONFIG = {
         "speed":360,
         "target":5
     },
-    "icemotor_z_offset":{
+    "icemotor_z_rebounce":{
         "speed":720,
-        "target":ORGSET_Z_OFFSET
+        "target":ORGSET_ICE_Z_REBOUNCE
     },
-    "icemotor_y_offset":{
+    "icemotor_y_rebounce":{
         "speed":360,
-        "target":ORGSET_Y_OFFSET
+        "target":ORGSET_ICE_Y_REBOUNCE
     },
-    "icemotor_x_offset":{
+    "icemotor_x_rebounce":{
         "speed":360,
-        "target":ORGSET_X_OFFSET
+        "target":ORGSET_ICE_X_REBOUNCE
     },
     "icemotor_x_getsafe_pos":{
         "speed":ICE_X_GET_SPEED,
@@ -952,9 +953,9 @@ ACTION_PARAMS_CONFIG = {
         "speed":MAX_Z_SPEED,
         "target":ICE_Z_THROW_POS
     },
-    "icemotor_s_offset":{
+    "icemotor_s_rebounce":{
         "speed":ICE_SPIN_SPEED,
-        "target":0.05
+        "target":ORGSET_ICE_S_REBOUNCE
     },
     "icemotor_s_gozero":{
         "speed":ICE_SPIN_SPEED,
