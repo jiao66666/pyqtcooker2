@@ -926,25 +926,8 @@ def testIceMotorTaskRepeat():
 def zeroIceMotorAll():
     print("运行冰柜复位")
     data = request.get_json()
-
     success = False
     actionname = "ice_reset_task"
-
-    speedval = 360
-    if actionname not in ACTION_PARAMS_KEYLIST:
-        print("动作名异常!")
-        return jsonify({"status": "fail","message": f"运转失败!错误:动作名异常"})
-
-    apply_action_params_override_bymotortype(
-        actionname,
-        {
-            "x": {"speed": speedval},
-            "y": {"speed": speedval},
-            "z": {"speed": speedval*2},
-            "d": {"speed": speedval}
-        }
-    )
-
     success,msg =  system["iceservice"].run_task(actionname,1,{"task_type":RESET_TASK_TYPE})
     if success :
         print("电机单次运转成功!")
