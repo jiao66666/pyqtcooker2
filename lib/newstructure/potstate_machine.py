@@ -86,7 +86,11 @@ class PotStateMachine:
                     if "on_block" in step:
                         self.insert_steps(step["on_block"])
                     return
-                
+
+
+                self.state = "WAITING"
+                self.wait_start_time = time.time()
+
                 runtime.set_running(
                     board_id=BOARDTYPE_STEP,
                     motor_id=step["motor"].motor_id,
@@ -159,10 +163,21 @@ class PotStateMachine:
                 )
                 
                 step["motor"].run(step["params"]["direction"],step["params"]["duration"],step["params"]["speed"])
+                # 当前磁吸动作完成，更新 RuntimeContext
+                runtime.set_done(
+                    motor_id=step["motor"].motor_id,
+                    board_id=BOARDTYPE_SPIN
+                )
+
+                # 当前磁吸动作完成，推进下一步
+                self.go_next_step("on_step_spin_done")
+                if self.current_step >= len(self.steps):
+                    self.state = "DONE"
+                else:
+                    self.state = "RUNNING"
 
 
-            self.state = "WAITING"
-            self.wait_start_time = time.time()
+
    
         elif self.state == "WAITING":
             #print(f"{self.pot_id} machine state is WAITING")
