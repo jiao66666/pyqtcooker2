@@ -97,14 +97,14 @@ class MotionPlanner:
         circles = abs(delta)
 
         if circles < ORGSET_HOME_THRESHOLD:
-            print("将执行go_offset操作")
-            return True,"将执行go_offset操作",{
+            print("离原点接近将执行go_optional操作")
+            return True,"将执行go_optional操作",{
                 "circles": circles,
                 "speed": speed,
                 "direction": direction
             }
         else:
-            print("不执行go_offset操作，直接完成reset")
+            print("离原点远，不执行go_optioanl操作，直接完成")
             return True,"直接完成此动作",None
         
          
