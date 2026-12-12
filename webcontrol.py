@@ -730,7 +730,7 @@ def zeroIceMotor():
         print("测试失败!")
         return jsonify({"status": "fail","message": f"提交数据测试失败！任务类型异常"})                    
     
-    success,msg = system["iceservice"].run_task(action_name)
+    success,msg = system["iceservice"].run_task(action_name,1,{"task_type":RESET_TASK_TYPE})
     
     if success :
         print("测试成功!")
