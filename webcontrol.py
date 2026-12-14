@@ -1365,26 +1365,36 @@ def test_hotboard3():
     data = request.get_json()
     cmd = data.get('cmd')
     power = data.get('power')
-    print(f"cmd is {cmd},power is {power} ")
+    potnum = data.get('potnum')
+
+    print(f"cmd is {cmd},power is {power},potnum is {potnum} ")
+
+    if int(potnum)==1:
+        heaterModel = system["heater3motorsmanager"]
+    else:
+        heaterModel = None
+        print("测试失败!")
+        return jsonify({"status": "fail","message": f"暂未开放2号锅"})      
+
     success = False
     if cmd == "on":
-       success,msg = system["heater3motorsmanager"].switch("on")
+       success,msg = heaterModel.switch("on")
     elif cmd == "off":
-       success,msg = system["heater3motorsmanager"].switch("off")    
+       success,msg = heaterModel.switch("off")    
     elif cmd == "power":
-       success,msg = system["heater3motorsmanager"].power(int(power)) 
+       success,msg = heaterModel.power(int(power)) 
     elif cmd == "read_power":
-       success,msg = system["heater3motorsmanager"].read_power() 
+       success,msg = heaterModel.read_power() 
     elif cmd == "read_current":
-       success,msg = system["heater3motorsmanager"].read_current() 
+       success,msg = heaterModel.read_current() 
     elif cmd == "read_temp":
-       success,msg = system["heater3motorsmanager"].read_temp()   
+       success,msg = heaterModel.read_temp()   
     elif cmd == "read_error":
-       success,msg = system["heater3motorsmanager"].read_error()  
+       success,msg = heaterModel.read_error()  
     elif cmd == "read_frequency":
-       success,msg = system["heater3motorsmanager"].read_frequency() 
+       success,msg = heaterModel.read_frequency() 
     elif cmd == "read_output_current":           
-       success,msg = system["heater3motorsmanager"].read_output_current()               
+       success,msg = heaterModel.read_output_current()               
     else:
        success = False
        msg = "命令格式错误"
@@ -1403,19 +1413,44 @@ def test_hotboard3_func():
     print("动作测试")
     data = request.get_json()
     cmd = data.get('cmd')
+    potnum = data.get('potnum')
+
+    if int(potnum)==1:
+        if cmd == "pot_fan_on" or cmd == "pot_fan_off":
+            motorid = POT1_FAN
+        elif cmd == "pot_spin_on" or cmd == "pot_spin_off":
+            motorid = POT1_SPIN_MOTOR
+        elif cmd == "pot_smoke_on" or cmd == "pot_smoke_off":
+            motorid = POT1_SUCK_SMOKE
+        else:
+            motorid = None
+    else:
+        if cmd == "pot_fan_on" or cmd == "pot_fan_off":
+            motorid = None
+        elif cmd == "pot_spin_on" or cmd == "pot_spin_off":
+            motorid = POT2_SPIN_MOTOR
+        elif cmd == "pot_smoke_on" or cmd == "pot_smoke_off":
+            motorid = POT2_SUCK_SMOKE
+        else:
+            motorid = None  
+
+    if motorid == None:
+        print("测试失败!")
+        return jsonify({"status": "fail","message": f"暂未开放此功能"})      
+
     success = False
-    if cmd == "pot1_fan_on":
-       success,msg = system["motors"]["feedermotor"][POT1_FAN].output_on()
-    elif cmd == "pot1_fan_off":
-       success,msg = system["motors"]["feedermotor"][POT1_FAN].output_off()    
-    elif cmd == "pot1_spin_on":
-       success,msg = system["motors"]["spinmotor"][POT1_SPIN_MOTOR].longrun(1,1000) 
-    elif cmd == "pot1_spin_off":
-       success,msg = system["motors"]["spinmotor"][POT1_SPIN_MOTOR].stop()          
-    elif cmd == "pot1_smoke_on":
-       success,msg = system["motors"]["feedermotor"][POT1_SUCK_SMOKE].output_on() 
-    elif cmd == "pot1_smoke_off":
-       success,msg = system["motors"]["feedermotor"][POT1_SUCK_SMOKE].output_off()                   
+    if cmd == "pot_fan_on":
+       success,msg = system["motors"]["feedermotor"][motorid].output_on()
+    elif cmd == "pot_fan_off":
+       success,msg = system["motors"]["feedermotor"][motorid].output_off()    
+    elif cmd == "pot_spin_on":
+       success,msg = system["motors"]["spinmotor"][motorid].longrun(1,1000) 
+    elif cmd == "pot_spin_off":
+       success,msg = system["motors"]["spinmotor"][motorid].stop()          
+    elif cmd == "pot_smoke_on":
+       success,msg = system["motors"]["feedermotor"][motorid].output_on() 
+    elif cmd == "pot_smoke_off":
+       success,msg = system["motors"]["feedermotor"][motorid].output_off()                   
     else:
        success = False
        msg = "命令格式错误"

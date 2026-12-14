@@ -926,6 +926,15 @@
           <div class="hotboard_panel">
             <div class="actionpanel_con">
                 <div class="actionpanel_title">测试指令</div>
+                <div class="heaterpot_container">
+                    <label id="heaterpotnum" data-heaterpotnum="1">锅号:</label>
+                    <div class="heaterpot_circle" onclick="setHeaterPotnum(this,1)">
+                        1
+                    </div>
+                    <div class="heaterpot_circle" onclick="setHeaterPotnum(this,2)">
+                        2
+                    </div>
+                </div>
                 <div class="actionpanel_btnarea">
                     <div class="actionpanel_btn" onclick="test_hotboard3('on')">加热器-开</div>
                     <div class="actionpanel_btn" onclick="test_hotboard3('off')">加热器-关</div>
@@ -935,12 +944,12 @@
                     <div class="actionpanel_btn" onclick="test_hotboard3('read_output_current')">读输出电流</div>
                     <div class="actionpanel_btn" onclick="test_hotboard3('read_temp')">读机内温度</div>
                     <div class="actionpanel_btn" onclick="test_hotboard3('read_error')">读错误</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot1_fan_on')">锅1风扇-开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot1_fan_off')">锅1风扇-关</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot1_spin_on')">锅1旋转-开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot1_spin_off')">锅1旋转-关</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot1_smoke_on')">锅1油烟-开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot1_smoke_off')">锅1油烟-关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_fan_on')">线圈风扇-开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_fan_off')">线圈风扇-关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_spin_on')">锅旋转-开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_spin_off')">锅旋转-关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_smoke_on')">锅油烟-开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_smoke_off')">锅油烟-关</div>
                 </div>
                 <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
                 <div class="actionpanel_btnarea mt20">

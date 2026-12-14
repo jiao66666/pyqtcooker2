@@ -1611,6 +1611,8 @@ function test_hotboard(cmd,is_shutdown = 0) {
 
 function test_hotboard3(cmd) {
         var heatpower=document.getElementById("heater3_power")
+        var potnum = getSelectedValue("heaterpotnum")
+        console.log("heaterpotnum is :"+potnum)
         fetch('/test_hotboard3', {
             method: 'POST', 
             headers: {
@@ -1618,7 +1620,8 @@ function test_hotboard3(cmd) {
             },
             body: JSON.stringify({
                 cmd:cmd,
-                power:heatpower.value
+                power:heatpower.value,
+                potnum:potnum
             })
         })
         .then(response => response.json())
@@ -1633,13 +1636,16 @@ function test_hotboard3(cmd) {
 
 
 function test_hotboard3_func(cmd) {
+        var potnum = getSelectedValue("heaterpotnum")
+        console.log("heaterpotnum is :"+potnum)
         fetch('/test_hotboard3_func', {
             method: 'POST', 
             headers: {
                 'Content-Type': 'application/json'  
             },
             body: JSON.stringify({
-                cmd:cmd
+                cmd:cmd,
+                potnum:potnum
             })
         })
         .then(response => response.json())
@@ -1818,6 +1824,18 @@ function setPotnum(el,potnum){
 }
 
 
+function setHeaterPotnum(el,potnum){
+    const box = document.getElementById("heaterpotnum");
+    box.dataset.value = potnum;
+    console.log("setting heaterpotnum value"+potnum);
+
+    document.querySelectorAll('.heaterpot_circle').forEach(item => {
+        item.classList.remove('heaterpot_selected');
+    });
+
+    el.classList.add('heaterpot_selected');
+}
+
 function updateSpeed(speedval) {
      // 获取 select 元素
         fetch('/dynamicSpeed', {
@@ -1862,6 +1880,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const firsticename = document.querySelector('.ice_circle_name'); //  就是第一个
     if (firsticename) {
         setIceMotorName(firsticename, "0");
+    }
+
+    const heaterpotnum = document.querySelector('.heaterpot_circle'); //  就是第一个
+    if (heaterpotnum) {
+        setHeaterPotnum(heaterpotnum,firstel.innerText.trim());
     }
 
 
