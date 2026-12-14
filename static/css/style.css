@@ -1229,3 +1229,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 .w100{
     width:100px!important;
 }
+
+.upless_downmore{
+    padding-top:5px!important;
+    padding-bottom: 15px!important;
+}
