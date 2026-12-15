@@ -274,39 +274,47 @@ FEED_MOTOR_LIST = [
 ]
 
 
-#加料正常流速映射 
-FEEDER_MOTORID_RATIO_MAP ={
-    POT1_FLAVORMOTOR1:1,
-    POT1_FLAVORMOTOR2:1,
-    POT1_FLAVORMOTOR3:1,
-    POT1_FLAVORMOTOR4:1,
-    POT1_FLAVORMOTOR5:1,
-    POT1_FLAVORMOTOR6:1,
-    POT1_FLAVORMOTOR7:1,
-    POT1_FLAVORMOTOR8:1, 
-    POT2_FLAVORMOTOR9:1,
-    POT2_FLAVORMOTOR10:1,
-    POT2_FLAVORMOTOR11:1,
-    POT2_FLAVORMOTOR12:1,
-    POT2_FLAVORMOTOR13:1,
-    POT2_FLAVORMOTOR14:1,
-    POT2_FLAVORMOTOR15:1,
-    POT2_FLAVORMOTOR16:1
+# 蠕动泵与加料瓶映射
+FEEDER_MOTORID_CODIMENT_MAP = {
+    POT1_FLAVORMOTOR1: 'oil',
+    POT1_FLAVORMOTOR2: 'water',
+    POT1_FLAVORMOTOR3: 'soy',
+    POT1_FLAVORMOTOR4: 'vinegar',
+    POT1_FLAVORMOTOR5: 'flavor5',
+    POT1_FLAVORMOTOR6: 'flavor6',
+    POT1_FLAVORMOTOR7: 'flavor7',
+    POT1_FLAVORMOTOR8: 'flavor8',
+
+    POT2_FLAVORMOTOR9: 'flavor9',
+    POT2_FLAVORMOTOR10: 'flavor10',
+    POT2_FLAVORMOTOR11: 'flavor11',
+    POT2_FLAVORMOTOR12: 'flavor12',
+    POT2_FLAVORMOTOR13: 'flavor13',
+    POT2_FLAVORMOTOR14: 'flavor14',
+    POT2_FLAVORMOTOR15: 'flavor15',
+    POT2_FLAVORMOTOR16: 'flavor16',
 }
 
-CODIMENTS_RATIO_MAP = {
-    'oil': 1,
-    'water':1,
-    'soy':1,
-    'vinegar':1
-}
 
-#电机出路最少运行时间（初始化) 按照材料属性来吧，假定泵能力相同情况下运作  
-CODIMENTS_MIN_RESETTIME_MAP ={
-    'oil':1,
-    'water':1,
-    'soy':1,
-    'vinegar':1
+# min_reset: 最小装满管子时间
+# speed: 流速 ml/s
+CODIMENTS_MAP = {
+    'oil':      {'min_reset': 1, 'speed': 1},
+    'water':    {'min_reset': 1, 'speed': 1},
+    'soy':      {'min_reset': 1, 'speed': 1},
+    'vinegar':  {'min_reset': 1, 'speed': 1},
+    'flavor5':  {'min_reset': 1, 'speed': 1},
+    'flavor6':  {'min_reset': 1, 'speed': 1},
+    'flavor7':  {'min_reset': 1, 'speed': 1},
+    'flavor8':  {'min_reset': 1, 'speed': 1},
+    'flavor9':  {'min_reset': 1, 'speed': 1},
+    'flavor10': {'min_reset': 1, 'speed': 1},
+    'flavor11': {'min_reset': 1, 'speed': 1},
+    'flavor12': {'min_reset': 1, 'speed': 1},
+    'flavor13': {'min_reset': 1, 'speed': 1},
+    'flavor14': {'min_reset': 1, 'speed': 1},
+    'flavor15': {'min_reset': 1, 'speed': 1},
+    'flavor16': {'min_reset': 1, 'speed': 1},
 }
 
 ########DC旋转板配置######
