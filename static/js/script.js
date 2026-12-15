@@ -2159,7 +2159,7 @@ const feederinfo_App = new Vue({
     delimiters: ['${', '}'],
 
     data: {
-        seconds: "0.00",
+        seconds: "0.000",
         tag: "",
         records: [],
 
@@ -2176,7 +2176,7 @@ const feederinfo_App = new Vue({
             if (this.isRunning) return;
 
             this.tag = "";
-            this.seconds = "0.00";
+            this.seconds = "0.000";
             this.pendingRecord = false;
 
             this.startTime = Date.now();
@@ -2184,7 +2184,7 @@ const feederinfo_App = new Vue({
 
             this.timer = setInterval(() => {
                 const elapsed = (Date.now() - this.startTime) / 1000;
-                this.seconds = elapsed.toFixed(2);
+                this.seconds = elapsed.toFixed(3);
             }, 50);
         },
 
@@ -2196,7 +2196,7 @@ const feederinfo_App = new Vue({
             this.timer = null;
 
             const elapsed = (Date.now() - this.startTime) / 1000;
-            this.seconds = elapsed.toFixed(2);
+            this.seconds = elapsed.toFixed(3);
 
             this.startTime = 0;
             this.isRunning = false;

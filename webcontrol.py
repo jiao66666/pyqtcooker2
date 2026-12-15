@@ -133,7 +133,7 @@ def runFeederTask():
     success = False
     print("收到参数 :", pickupvol,motorid)
     #时间计算 = 总量/ 每秒多少ml
-    runtime = round(int(pickupvol) / FEEDER_MOTORID_RATIO_MAP[int(motorid)],2)
+    runtime = round(int(pickupvol) / FEEDER_MOTORID_RATIO_MAP[int(motorid)],3)
 
     success,msg =  system["cookservice"].run_tastemotor_cmd(int(motorid),"feeder_timeopen",{"overtime":int(int(runtime)*1000)})
     if success :
