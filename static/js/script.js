@@ -1586,17 +1586,29 @@ function go_sk_pos() {
         });
 }
 
-function test_hotboard(cmd,is_shutdown = 0) {
-        var heatpower=document.getElementById("heater_power")
-        var powerval = is_shutdown == 1 ? 0 :heatpower.value
-        fetch('/test_hotboard', {
+
+function runFeederTask() {
+        var tastMotorIDSelect = document.getElementById("tastmotorid");
+        if(tastMotorIDSelect.value == "" || isNaN(tastMotorIDSelect.value)){
+            addMessage("请选择加料瓶");
+            return;
+        }
+
+
+        var pickupVol = document.getElementById("tastpickupvol");
+        if(pickupVol.value == "" || isNaN(pickupVol.value) || parseInt(pickupVol.value)<=0){
+            addMessage("请输入要取的液体容量(ml)");
+            alert("请输入要取的液体容量!");
+            return;
+        }
+        fetch('/runFeederTask', {
             method: 'POST', 
             headers: {
                 'Content-Type': 'application/json'  
             },
             body: JSON.stringify({
-                cmd:cmd,
-                power:powerval
+                pickupvol:pickupVol.value,
+                motorid:tastMotorIDSelect.value
             })
         })
         .then(response => response.json())

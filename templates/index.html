@@ -308,7 +308,7 @@
     <div id="tab4" class="tab-content" >
         <div class="input_container">
             <div class="tastmotorid_select_row">
-                <label for="tastmotorid">电机号:</label>
+                <label for="tastmotorid">加料瓶:</label>
                 <select id="tastmotorid" name="tastmotorid">
                     <option value="1">1</option>
                     <option value="2">2</option>
@@ -328,6 +328,7 @@
                     <option value="16">16</option>
                 </select>
             </div>
+            <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
             <div class="input_circle">
                 <label for="tastmotorovertime" class="input_tag">持续时间:</label>
                 <input class="input-classic" type="number" id="tastmotorovertime" placeholder="请输入电机打开时间(秒)" value="10" />
@@ -359,7 +360,15 @@
                         下载
                     </button>
             </div>
-
+            <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
+            <div class="input_circle">
+                <label for="tastpickupvol" class="input_tag">取出:</label>
+                <input class="input-classic" type="number" id="tastpickupvol" placeholder="请输入要取的量" value="5" />
+                <label for="tastpickupvol" class="input_tag">ml</label>
+            </div>
+            <div class="function_container">
+                <button class="fullwidth" onclick="runFeederTask()">执行</button>
+            </div>
         </div>
     </div>
 

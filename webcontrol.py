@@ -122,6 +122,27 @@ def runtastmotor():
         return jsonify({"status": "fail","message": f"运转失败!错误:{msg}"})
 
 
+
+@app.route('/runFeederTask', methods=['POST'])
+@require_enabled
+def runFeederTask():
+    print("测试加料板运行")
+    data = request.get_json()
+    pickupvol = data.get('pickupvol')
+    motorid = data.get('motorid')
+    success = False
+    print("收到参数 :", pickupvol,motorid)
+    #时间计算 = 总量/ 每秒多少ml
+    runtime = round(int(pickupvol) / FEEDER_MOTORID_RATIO_MAP[int(motorid)],2)
+
+    success,msg =  system["cookservice"].run_tastemotor_cmd(int(motorid),"feeder_timeopen",{"overtime":int(int(runtime)*1000)})
+    if success :
+        print("测试加料板打开成功!")
+        return jsonify({"status": "success","message": f"打开{motorid}号电机运行成功"})
+    else:
+        print("测试加料板打开失败!")
+        return jsonify({"status": "fail","message": f"运转失败!错误:{msg}"})
+
 @app.route('/longTastMotor', methods=['POST'])
 @require_enabled
 def longTastMotor():
