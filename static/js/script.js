@@ -2140,6 +2140,52 @@ const heaterApp = new Vue({
 });
 
 
+const feederinfo_App = new Vue({
+    el: "#feederinfo_app",
+    delimiters: ['${', '}'],
+    data: {
+        seconds: "0.00",
+        timer: null,
+        startTime: 0
+    },
+    methods: {
+        // 持续打开：计时归零并开始计时
+        startFeederInfo() {
+            // 清除之前的计时器
+            if (this.timer) {
+                clearInterval(this.timer);
+                this.timer = null;
+            }
+
+            // 归零
+            this.seconds = "0.00";
+
+            // 记录开始时间
+            this.startTime = Date.now();
+
+            // 每50ms更新一次显示
+            this.timer = setInterval(() => {
+                const elapsed = (Date.now() - this.startTime) / 1000;
+                this.seconds = elapsed.toFixed(2);
+            }, 50);
+        },
+
+        // 持续关闭：停止计时并保留最终时间
+        endFeederInfo() {
+            if (this.timer) {
+                clearInterval(this.timer);
+                this.timer = null;
+            }
+
+            if (this.startTime) {
+                const elapsed = (Date.now() - this.startTime) / 1000;
+                this.seconds = elapsed.toFixed(2);
+                this.startTime = 0;
+            }
+        }
+    }
+});
+
 const commandDebugApp = new Vue({
 
     el: "#command_debug",

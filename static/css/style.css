@@ -1240,3 +1240,13 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     padding-top:5px!important;
     padding-bottom: 15px!important;
 }
+
+.sp10{
+    padding:10px;
+}
+
+.feeder_txt{
+    font-size:14px;
+    font-weight: 600;
+    color:darkolivegreen;
+}

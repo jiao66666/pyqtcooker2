@@ -335,9 +335,15 @@
             </div>
             <div class="function_container">
                 <button class="fullwidth" onclick="runTastMotor()">限时打开</button>
-                <button onclick="longTastMotor(1)">持续打开</button>
-                <button onclick="longTastMotor(0)">持续关闭</button>
+                <button onclick="longTastMotor(1); feederinfo_App.startFeederInfo()">持续打开</button>
+                <button onclick="longTastMotor(0); feederinfo_App.endFeederInfo()">持续关闭</button>
             </div>
+
+            <div class="temppanel sp10" id="feederinfo_app">
+                    <div class="temptitle">运行时间:</div>
+                    <div class="heatergrid feeder_txt">${ seconds }</div>
+            </div>
+
         </div>
     </div>
 
