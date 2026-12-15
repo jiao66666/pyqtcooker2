@@ -342,6 +342,22 @@
             <div class="temppanel sp10" id="feederinfo_app">
                     <div class="temptitle">运行时间:</div>
                     <div class="heatergrid feeder_txt">${ seconds }</div>
+                    <input
+                        type="text"
+                        v-model="tag"
+                        placeholder="输入本次运行标签"
+                        style="min-width:0; max-width:100px;box-sizing:border-box;"
+                    >
+
+                    <button
+                        onclick="feederinfo_App.saveRecord()"
+                        :disabled="isRunning || !pendingRecord"
+                    >
+                        保存
+                    </button>
+                    <button onclick="feederinfo_App.downloadRecords()" class="fr">
+                        下载
+                    </button>
             </div>
 
         </div>

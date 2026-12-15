@@ -1250,3 +1250,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     font-weight: 600;
     color:darkolivegreen;
 }
+
+.fr{
+    margin-left:auto;
+}

@@ -2140,51 +2140,112 @@ const heaterApp = new Vue({
 });
 
 
+
+
 const feederinfo_App = new Vue({
     el: "#feederinfo_app",
     delimiters: ['${', '}'],
+
     data: {
         seconds: "0.00",
+        tag: "",
+        records: [],
+
         timer: null,
-        startTime: 0
+        startTime: 0,
+        isRunning: false,
+        pendingRecord: false
     },
+
     methods: {
-        // 持续打开：计时归零并开始计时
+
+        // 开始计时
         startFeederInfo() {
-            // 清除之前的计时器
-            if (this.timer) {
-                clearInterval(this.timer);
-                this.timer = null;
-            }
+            if (this.isRunning) return;
 
-            // 归零
+            this.tag = "";
             this.seconds = "0.00";
+            this.pendingRecord = false;
 
-            // 记录开始时间
             this.startTime = Date.now();
+            this.isRunning = true;
 
-            // 每50ms更新一次显示
             this.timer = setInterval(() => {
                 const elapsed = (Date.now() - this.startTime) / 1000;
                 this.seconds = elapsed.toFixed(2);
             }, 50);
         },
 
-        // 持续关闭：停止计时并保留最终时间
+        // 停止计时
         endFeederInfo() {
-            if (this.timer) {
-                clearInterval(this.timer);
-                this.timer = null;
+            if (!this.isRunning) return;
+
+            clearInterval(this.timer);
+            this.timer = null;
+
+            const elapsed = (Date.now() - this.startTime) / 1000;
+            this.seconds = elapsed.toFixed(2);
+
+            this.startTime = 0;
+            this.isRunning = false;
+            this.pendingRecord = true;
+        },
+
+        // 手动保存记录
+        saveRecord() {
+            if (this.isRunning || !this.pendingRecord) return;
+
+            const tag = this.tag.trim();
+
+            if (!tag) {
+                alert("请输入运行标签！");
+                return;
             }
 
-            if (this.startTime) {
-                const elapsed = (Date.now() - this.startTime) / 1000;
-                this.seconds = elapsed.toFixed(2);
-                this.startTime = 0;
+            this.records.push({
+                time: this.seconds,
+                tag: tag
+            });
+
+            this.pendingRecord = false;
+            this.tag = "";
+
+            alert("记录保存成功！");
+        },
+
+        // 下载记录
+        downloadRecords() {
+            if (this.records.length === 0) {
+                alert("暂无已保存记录！");
+                return;
             }
+
+            let content = "time\ttag\n";
+
+            this.records.forEach(item => {
+                content += `${item.time}\t${item.tag}\n`;
+            });
+
+            const blob = new Blob(
+                ["\uFEFF" + content],
+                { type: "text/plain;charset=utf-8" }
+            );
+
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+
+            link.href = url;
+            link.download = "feeder_records.txt";
+
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
         }
     }
 });
+
 
 const commandDebugApp = new Vue({
 
