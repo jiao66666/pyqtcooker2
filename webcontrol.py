@@ -1334,43 +1334,12 @@ def test_hotboard():
     data = request.get_json()
     cmd = data.get('cmd')
     power = data.get('power')
-    print(f"cmd is {cmd},power is {power} ")
-    success = False
-    if cmd == "fan_on":
-       success,msg = system["heatermotorsmanager"].fan_switch("on")
-    elif cmd == "fan_off":
-       success,msg = system["heatermotorsmanager"].fan_switch("off")    
-    elif cmd == "relay_on":
-       success,msg = system["heatermotorsmanager"].relay_switch("on") 
-    elif cmd == "relay_off":
-       success,msg = system["heatermotorsmanager"].relay_switch("off") 
-    elif cmd == "heat":
-       success,msg = system["heatermotorsmanager"].heat(int(power)) 
-    else:
-       success = False
-       msg = "命令格式错误"
-    
-    if success :
-        print("测试成功!")
-        return jsonify({"status": "success","message": f"提交数据测试成功!"})
-    else:
-        print("测试失败!")
-        return jsonify({"status": "fail","message": f"提交数据测试失败！错误:{msg}"})       
-    
-
-@app.route('/test_hotboard3', methods=['POST'])
-@require_enabled
-def test_hotboard3():
-    print("动作测试")
-    data = request.get_json()
-    cmd = data.get('cmd')
-    power = data.get('power')
     potnum = data.get('potnum')
 
     print(f"cmd is {cmd},power is {power},potnum is {potnum} ")
 
     if int(potnum)==1:
-        heaterModel = system["heater3motorsmanager"]
+        heaterModel = system["heatermotorsmanager"]
     else:
         heaterModel = None
         print("测试失败!")
@@ -1407,9 +1376,9 @@ def test_hotboard3():
         return jsonify({"status": "fail","message": f"提交数据测试失败！错误:{msg}"})       
     
 
-@app.route('/test_hotboard3_func', methods=['POST'])
+@app.route('/test_hotboard_func', methods=['POST'])
 @require_enabled
-def test_hotboard3_func():
+def test_hotboard_func():
     print("动作测试")
     data = request.get_json()
     cmd = data.get('cmd')

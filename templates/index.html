@@ -53,11 +53,10 @@
     </div>
     <div class="tab-buttons">
         <button class="active" onclick="showTab(1, this)">锅手控区</button>
-        <button onclick="showTab(13, this)">加热板3测试</button>
+        <button onclick="showTab(13, this)">加热板测试</button>
         <button onclick="showTab(4, this)">加料电机板</button>
         <button onclick="showTab(3, this)">锅旋转板</button>
         <button onclick="showTab(2, this)">锅步进板</button>
-        <button onclick="showTab(12, this)">加热板测试</button>
         <button onclick="showTab(7, this)">冰柜步进</button>
         <button onclick="showTab(8, this)">冰柜任务</button>
         <button onclick="showTab(9, this)">冰柜仓储</button>
@@ -869,58 +868,6 @@
 
     </div>
 
-    <div id="tab12" class="tab-content">
-       <div class="hotboard_container">
-          <div class="hotboard_panel">
-            <div class="actionpanel_con">
-                <div class="actionpanel_title">测试指令</div>
-                <div class="actionpanel_btnarea">
-                    <div class="actionpanel_btn" onclick="test_hotboard('fan_on')">风扇开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard('fan_off')">风扇关</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard('relay_on')">继电器开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard('relay_off')">继电器关</div>
-                </div>
-                <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
-                <div class="actionpanel_btnarea mt20">
-                    <div class="tastmotorid_select_row">
-                        <label for="heater_power">功率:</label>
-                        <select id="heater_power" name="heater_power">
-                            <option value="1">500W</option>
-                            <option value="2">600W</option>
-                            <option value="3">800W</option>
-                            <option value="4">900W</option>
-                            <option value="5">1200W</option>
-                            <option value="6">1400W</option>
-                            <option value="7">1600W</option>
-                            <option value="8">1800W</option>
-                            <option value="9">1900W</option>
-                            <option value="10">2000W</option>
-                            <option value="11">2300W</option>
-                            <option value="12">2400W</option>
-                            <option value="13">2800W</option>
-                            <option value="14">3000W</option>
-                            <option value="15">3100W</option>
-                            <option value="16">3200W</option>
-                            <option value="17">3300W</option>
-                            <option value="18">3400W</option>
-                            <option value="19">3500W</option>
-                        </select>
-                    </div>
-                    <div class="actionpanel_btn_small mr10" onclick="test_hotboard('heat')">执行加热</div>
-                    <div class="actionpanel_btn_small" onclick="test_hotboard('heat',1)">关闭加热</div>
-                </div>
-                <div class="temppanel mt10" id="temp_app">
-                    <div class="temptitle">温度反馈:</div>
-                    <div class="tempgrid">最大:${ max }</div>
-                    <div class="tempgrid">最小:${ min }</div>
-                    <div class="tempgrid">平均:${ avg }</div>
-                    <div class="tempgrid">中心:${ fix }</div>
-                </div>
-            </div>
-          </div>
-       </div>
-    </div>
-
     <div id="tab13" class="tab-content">
        <div class="hotboard_container">
           <div class="hotboard_panel">
@@ -935,26 +882,26 @@
                     </div>
                 </div>
                 <div class="actionpanel_btnarea">
-                    <div class="actionpanel_btn" onclick="test_hotboard3('on')">加热器-开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3('off')">加热器-关</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3('read_power')">读当前功率</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3('read_frequency')">读工作频率</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3('read_current')">读输入电流</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3('read_output_current')">读输出电流</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3('read_temp')">读机内温度</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3('read_error')">读错误</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_fan_on')">线圈风扇-开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_fan_off')">线圈风扇-关</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_spin_on')">锅旋转-开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_spin_off')">锅旋转-关</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_smoke_on')">锅油烟-开</div>
-                    <div class="actionpanel_btn" onclick="test_hotboard3_func('pot_smoke_off')">锅油烟-关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('on')">加热器-开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('off')">加热器-关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('read_power')">读当前功率</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('read_frequency')">读工作频率</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('read_current')">读输入电流</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('read_output_current')">读输出电流</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('read_temp')">读机内温度</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard('read_error')">读错误</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard_func('pot_fan_on')">线圈风扇-开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard_func('pot_fan_off')">线圈风扇-关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard_func('pot_spin_on')">锅旋转-开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard_func('pot_spin_off')">锅旋转-关</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard_func('pot_smoke_on')">锅油烟-开</div>
+                    <div class="actionpanel_btn" onclick="test_hotboard_func('pot_smoke_off')">锅油烟-关</div>
                 </div>
                 <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
                 <div class="actionpanel_btnarea mt20">
                     <div class="tastmotorid_select_row">
-                        <label for="heater3_power">功率:</label>
-                        <select id="heater3_power" name="heater3_power" class="w100">
+                        <label for="heater_power">功率:</label>
+                        <select id="heater_power" name="heater_power" class="w100">
                             <option value="20">20%</option>
                             <option value="30">30%</option>
                             <option value="40">40%</option>
@@ -966,8 +913,8 @@
                             <option value="100">100%</option>
                         </select>
                     </div>
-                    <div class="actionpanel_btn_small mr10" onclick="test_hotboard3('power')">发送功率</div>
-                    <div class="actionpanel_btn_small" onclick="test_hotboard3('off')">关闭加热</div>
+                    <div class="actionpanel_btn_small mr10" onclick="test_hotboard('power')">发送功率</div>
+                    <div class="actionpanel_btn_small" onclick="test_hotboard('off')">关闭加热</div>
                 </div>
                 <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
                 <div class="temppanel mt10" id="heaterinfo_app">

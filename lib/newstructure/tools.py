@@ -339,13 +339,6 @@ def get_boardlist():
                 "baudrate":HEATER_BAUT_RATE,
                 "timeout":BOARD_TIMEOUT,
                 "board_id":BOARDTYPE_HEAT
-            },
-            {
-                "name":"heater3motor",
-                "port":DEV_HEATER3_PORT,
-                "baudrate":HEATER3_BAUT_RATE,
-                "timeout":BOARD_TIMEOUT,
-                "board_id":BOARDTYPE_HEAT3
             }
         ]
     else:
@@ -384,13 +377,6 @@ def get_boardlist():
                 "baudrate":HEATER_BAUT_RATE,
                 "timeout":BOARD_TIMEOUT,
                 "board_id":BOARDTYPE_HEAT
-            },
-            {
-                "name":"heater3motor",
-                "port":HEATER3_PORT,
-                "baudrate":HEATER3_BAUT_RATE,
-                "timeout":BOARD_TIMEOUT,
-                "board_id":BOARDTYPE_HEAT3
             }
         ]
 
@@ -536,7 +522,7 @@ def trace_recv(command,info,is_binary = False):
         return
     #print("返回的消息到前台:",info)
 
-    description = _translate_heater3_response(command, info)
+    description = _translate_heater_response(command, info)
  
     if is_binary:
         rt_data = info.hex(' ').upper()
@@ -555,8 +541,8 @@ def trace_recv(command,info,is_binary = False):
 
 
 
-def _translate_heater3_response(command, info):
-    """翻译 Heater3Protocol 四种读取指令的返回数据"""
+def _translate_heater_response(command, info):
+    """翻译 HeaterProtocol 四种读取指令的返回数据"""
     if command not in ("READ_POWER", "READ_CURRENT", "READ_TEMP", "READ_ERROR","READ_FREQUENCY","READ_OUTPUT_CURRENT"):
         return None
 
@@ -589,7 +575,7 @@ def _translate_heater3_response(command, info):
             return f"机内温度：{value} ℃"
 
         elif command == "READ_ERROR":
-            return _translate_heater3_error(value)
+            return _translate_heater_error(value)
 
         elif command == "READ_FREQUENCY":
             return f"当前工作频率：{value / 100:.2f} KHz"
@@ -604,8 +590,8 @@ def _translate_heater3_response(command, info):
     return None
 
 
-def _translate_heater3_error(value):
-    """翻译 Heater3 控制器故障代码"""
+def _translate_heater_error(value):
+    """翻译 Heater 控制器故障代码"""
 
     error_map = {
         1: {

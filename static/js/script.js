@@ -1609,11 +1609,11 @@ function test_hotboard(cmd,is_shutdown = 0) {
         });
 }
 
-function test_hotboard3(cmd) {
-        var heatpower=document.getElementById("heater3_power")
+function test_hotboard(cmd) {
+        var heatpower=document.getElementById("heater_power")
         var potnum = getSelectedValue("heaterpotnum")
         console.log("heaterpotnum is :"+potnum)
-        fetch('/test_hotboard3', {
+        fetch('/test_hotboard', {
             method: 'POST', 
             headers: {
                 'Content-Type': 'application/json'  
@@ -1635,10 +1635,10 @@ function test_hotboard3(cmd) {
 }
 
 
-function test_hotboard3_func(cmd) {
+function test_hotboard_func(cmd) {
         var potnum = getSelectedValue("heaterpotnum")
         console.log("heaterpotnum is :"+potnum)
-        fetch('/test_hotboard3_func', {
+        fetch('/test_hotboard_func', {
             method: 'POST', 
             headers: {
                 'Content-Type': 'application/json'  
@@ -2116,25 +2116,6 @@ const commandApp = new Vue({
     }
 });
 
-
-const tempApp = new Vue({
-    el: "#temp_app",
-    delimiters: ['${', '}'],
-    data: {
-        max: 0,
-        min: 0,
-        avg: 0,
-        fix: 0
-    },
-    methods: {
-        updateTemp(data) {
-            this.max = data.max
-            this.min = data.min
-            this.avg = data.avg
-            this.fix = data.fix
-        }
-    }
-});
 
 
 const heaterApp = new Vue({
@@ -2838,8 +2819,6 @@ function setupWebSocket(url) {
                 iceStorageApp.setAllIceStorage(item.info.states)
             }else if (item.type == "system_message"){
                 addMessage(item.info.message)
-            }else if (item.type == "temp_data"){
-                tempApp.updateTemp(item.info)
             }else if (item.type == "heaterinfo"){
                 heaterApp.updateHeaterInfo(item.info)
             }

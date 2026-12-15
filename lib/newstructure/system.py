@@ -25,7 +25,6 @@ from lib.newstructure.stepmotor_manager import StepMotorManager
 from lib.newstructure.feedermotor_manager import FeederMotorManager
 from lib.newstructure.spinmotor_manager import SpinMotorManager
 from lib.newstructure.heatermotor_manager import HeaterMotorManager
-from lib.newstructure.heater3motor_manager import Heater3MotorManager
 from lib.newstructure.heaterpollingservice import HeaterPollingService
 from lib.newstructure.resourcemanager import ResourceManager
 
@@ -74,7 +73,7 @@ def build_system():
     spinmotorpolling = SpinMotorPollingService(boards["spinmotor"],bus,motors["spinmotor"],websocket_server,SPIN_POLLING_INTERVAL)
     feedermotorpolling = FeederMotorPollingService(boards["feedermotor"],bus,motors["feedermotor"],websocket_server,FEEDER_POLLING_INTERVAL)
     icemotorpolling = StepMotorPollingService(boards["icemotor"],bus,motors["icemotor"],icemockmotor,websocket_server,ICE_POLLING_INTERVAL)
-    heaterpolling   = HeaterPollingService(boards["heater3motor"],websocket_server,HEATER_POLLING_INTERVAL)
+    heaterpolling   = HeaterPollingService(boards["heatermotor"],websocket_server,HEATER_POLLING_INTERVAL)
 
   
     system = {
@@ -106,7 +105,6 @@ def build_system():
         "spinmotorsmanager":motors_manager["spin"],
         "icemotorsmanager":motors_manager["ice"],
         "heatermotorsmanager":motors_manager["heater"],
-        "heater3motorsmanager":motors_manager["heater3"],
         "potmockmotor":potmockmotor,
         "icemockmotor":icemockmotor,
         "resource_manager":resource_manager,
@@ -166,7 +164,7 @@ def shutdown_device(system):
     system["icemotorsmanager"].stop_all_motors()
     system["spinmotorsmanager"].stop_all_motors()
     system["feedermotorsmanager"].stop_all_motors()
-    system["heater3motorsmanager"].switch("off")
+    system["heatermotorsmanager"].switch("off")
 
     system["pots"][1].reset()
     system["pots"][2].reset()
@@ -211,8 +209,8 @@ def shutdown_system(system):
             system["spinmotorsmanager"].stop_all_motors()
         if "feedermotorsmanager" in system:   
             system["feedermotorsmanager"].stop_all_motors()
-        if "heater3motorsmanager" in system:
-            system["heater3motorsmanager"].switch("off")    
+        if "heatermotorsmanager" in system:
+            system["heatermotorsmanager"].switch("off")    
     except Exception as e:
         print(f"停止电机失败: {e}")
 
@@ -348,8 +346,7 @@ def build_motors_manager(bus,boards,motors):
         "feeder":FeederMotorManager(boards["feedermotor"].board_id,motors["feedermotor"],boards["feedermotor"]),
         "spin":SpinMotorManager(boards["spinmotor"].board_id,motors["spinmotor"],boards["spinmotor"]),
         "ice":StepMotorManager(boards["icemotor"].board_id,motors["icemotor"],boards["icemotor"]),
-        "heater":HeaterMotorManager(boards["heatermotor"].board_id,{},boards["heatermotor"]),
-        "heater3":Heater3MotorManager(boards["heater3motor"].board_id,{},boards["heater3motor"]),
+        "heater":HeaterMotorManager(boards["heatermotor"].board_id,{},boards["heatermotor"])
         }
 
 #初始化轮询状态
