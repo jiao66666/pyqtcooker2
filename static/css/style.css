@@ -1226,6 +1226,12 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     color:orange;
 }
 
+.heatergrid{
+    padding: 5px;
+    font-size:12px;
+    color:#333;
+}
+
 .w100{
     width:100px!important;
 }

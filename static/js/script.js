@@ -2137,6 +2137,27 @@ const tempApp = new Vue({
 });
 
 
+const heaterApp = new Vue({
+    el: "#heaterinfo_app",
+    delimiters: ['${', '}'],
+    data: {
+        power: 0,
+        temp: 0,
+        input: 0,
+        output: 0,
+        error: 0
+    },
+    methods: {
+        updateHeaterInfo(data) {
+            this.power = data.power
+            this.temp = data.temp
+            this.input = data.input
+            this.output = data.output
+            this.error = data.error
+        }
+    }
+});
+
 
 const commandDebugApp = new Vue({
 
@@ -2819,6 +2840,8 @@ function setupWebSocket(url) {
                 addMessage(item.info.message)
             }else if (item.type == "temp_data"){
                 tempApp.updateTemp(item.info)
+            }else if (item.type == "heaterinfo"){
+                heaterApp.updateHeaterInfo(item.info)
             }
         }
     };

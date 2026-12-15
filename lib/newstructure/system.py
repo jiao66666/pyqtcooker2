@@ -26,6 +26,7 @@ from lib.newstructure.feedermotor_manager import FeederMotorManager
 from lib.newstructure.spinmotor_manager import SpinMotorManager
 from lib.newstructure.heatermotor_manager import HeaterMotorManager
 from lib.newstructure.heater3motor_manager import Heater3MotorManager
+from lib.newstructure.heaterpollingservice import HeaterPollingService
 from lib.newstructure.resourcemanager import ResourceManager
 
 
@@ -73,6 +74,7 @@ def build_system():
     spinmotorpolling = SpinMotorPollingService(boards["spinmotor"],bus,motors["spinmotor"],websocket_server,SPIN_POLLING_INTERVAL)
     feedermotorpolling = FeederMotorPollingService(boards["feedermotor"],bus,motors["feedermotor"],websocket_server,FEEDER_POLLING_INTERVAL)
     icemotorpolling = StepMotorPollingService(boards["icemotor"],bus,motors["icemotor"],icemockmotor,websocket_server,ICE_POLLING_INTERVAL)
+    heaterpolling   = HeaterPollingService(boards["heater3motor"],websocket_server,HEATER_POLLING_INTERVAL)
 
   
     system = {
@@ -94,6 +96,7 @@ def build_system():
         "spinmotorpolling":spinmotorpolling,
         "feedermotorpolling":feedermotorpolling,
         "icemotorpolling":icemotorpolling,
+        "heaterpolling":heaterpolling,
         "motioncontroller":motion_controller,
         "boards":boards,
         "websocket":websocket_server,
@@ -235,7 +238,10 @@ def shutdown_system(system):
         system["feedermotorpolling"].stop()      
 
     if "icemotorpolling"  in system:
-        system["icemotorpolling"].stop()      
+        system["icemotorpolling"].stop()  
+
+    if "heaterpolling" in system:
+        system["heaterpolling"].stop()        
 
     if "scancycle" in system:
         system["scancycle"].stop()
@@ -401,6 +407,10 @@ def start_scan_cycle(system):
         system["icemotorpolling"].start()
         scan_devices.append(system["ice"])
         print("冰柜板已联通")
+
+    # 每次调用都重新检测加热板
+    if system["heaterpolling"].is_active():
+        system["heaterpolling"].start()
 
     # 更新系统状态
     if not scan_devices:
