@@ -338,6 +338,14 @@
                 <button class="fullwidth" onclick="runTastMotor()">限时打开</button>
                 <button onclick="longTastMotor(1); feederinfo_App.startFeederInfo()">持续打开</button>
                 <button onclick="longTastMotor(0); feederinfo_App.endFeederInfo()">持续关闭</button>
+                <button onclick="longTastMotor_byid(1,1); feederinfo_App.startFeederInfo()">1号锅水-开</button>
+                <button onclick="longTastMotor_byid(10,1); feederinfo_App.startFeederInfo()">2号锅水-开</button>
+                <button onclick="longTastMotor_byid(1,0); feederinfo_App.endFeederInfo()">1号锅水-关</button>
+                <button onclick="longTastMotor_byid(10,0); feederinfo_App.endFeederInfo()">2号锅水-关</button>
+                <button onclick="longTastMotor_byid(2,1); feederinfo_App.startFeederInfo()">1号锅油-开</button>
+                <button onclick="longTastMotor_byid(11,1); feederinfo_App.startFeederInfo()">2号锅油-开</button>
+                <button onclick="longTastMotor_byid(2,0); feederinfo_App.endFeederInfo()">1号锅油-关</button>
+                <button onclick="longTastMotor_byid(11,0); feederinfo_App.endFeederInfo()">2号锅油-关</button>
             </div>
 
             <div class="temppanel sp10" id="feederinfo_app">
