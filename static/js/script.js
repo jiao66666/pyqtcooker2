@@ -375,14 +375,15 @@ function longTastMotor(status) {
         });
 }
 
-function longTastMotor_byid(motorid,status) {
-        fetch('/longTastMotor', {
+function longTastMotor_byid(potid,codiment,status) {
+        fetch('/longTastMotor_byid', {
             method: 'POST', 
             headers: {
                 'Content-Type': 'application/json'  
             },
             body: JSON.stringify({
-                 motorid: motorid,
+                 potid: potid,
+                 codiment:codiment,
                  status:  status
             })
         })

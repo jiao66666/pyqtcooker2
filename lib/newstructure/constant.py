@@ -234,87 +234,83 @@ POT_POS_SAFE_FLIP2 = 5.0  # 锅移动安全位,翻转位
 
 #######加料板配置###########
 
-POT1_FLAVORMOTOR1 = 1
-POT1_FLAVORMOTOR2 = 2
-POT1_FLAVORMOTOR3 = 3
-POT1_FLAVORMOTOR4 = 4
-POT1_FLAVORMOTOR5 = 5
-POT1_FLAVORMOTOR6 = 6
-POT1_FLAVORMOTOR7 = 7   #磁铁1
-POT1_FLAVORMOTOR8 = 8   #磁铁2
+FLAVORMOTOR1 = 1
+FLAVORMOTOR2 = 2
+FLAVORMOTOR3 = 3
+FLAVORMOTOR4 = 4
+FLAVORMOTOR5 = 5
+FLAVORMOTOR6 = 6
+FLAVORMOTOR7 = 7   
+FLAVORMOTOR8 = 8   
 
-POT2_FLAVORMOTOR9 = 9   #研磨机
-POT2_FLAVORMOTOR10 = 10 #空位
-POT2_FLAVORMOTOR11 = 11
-POT2_FLAVORMOTOR12 = 12
-POT2_FLAVORMOTOR13 = 13
-POT2_FLAVORMOTOR14 = 14
-POT2_FLAVORMOTOR15 = 15
-POT2_FLAVORMOTOR16 = 16
+FLAVORMOTOR9 = 9   
+FLAVORMOTOR10 = 10 
+FLAVORMOTOR11 = 11
+FLAVORMOTOR12 = 12
+FLAVORMOTOR13 = 13
+FLAVORMOTOR14 = 14
+FLAVORMOTOR15 = 15
+FLAVORMOTOR16 = 16
 
 
 
 FEED_MOTOR_LIST = [
-    POT1_FLAVORMOTOR1,
-    POT1_FLAVORMOTOR2,
-    POT1_FLAVORMOTOR3,
-    POT1_FLAVORMOTOR4,
-    POT1_FLAVORMOTOR5,
-    POT1_FLAVORMOTOR6,
-    POT1_FLAVORMOTOR7,  #磁铁1
-    POT1_FLAVORMOTOR8,  #磁铁2 
-    POT2_FLAVORMOTOR9,  #研磨电机
-    POT2_FLAVORMOTOR10,
-    POT2_FLAVORMOTOR11,
-    POT2_FLAVORMOTOR12,
-    POT2_FLAVORMOTOR13,
-    POT2_FLAVORMOTOR14,
-    POT2_FLAVORMOTOR15,
-    POT2_FLAVORMOTOR16
+    FLAVORMOTOR1,
+    FLAVORMOTOR2,
+    FLAVORMOTOR3,
+    FLAVORMOTOR4,
+    FLAVORMOTOR5,
+    FLAVORMOTOR6,
+    FLAVORMOTOR7,  
+    FLAVORMOTOR8,  
+    FLAVORMOTOR9,  
+    FLAVORMOTOR10,
+    FLAVORMOTOR11,
+    FLAVORMOTOR12,
+    FLAVORMOTOR13,
+    FLAVORMOTOR14,
+    FLAVORMOTOR15,
+    FLAVORMOTOR16
 ]
 
+POT1_FLAVOR_LIST = [FLAVORMOTOR1,FLAVORMOTOR2,FLAVORMOTOR4,FLAVORMOTOR15]
 
 # 蠕动泵与加料瓶映射
-FEEDER_MOTORID_CODIMENT_MAP = {
-    POT1_FLAVORMOTOR1: 'oil',
-    POT1_FLAVORMOTOR2: 'water',
-    POT1_FLAVORMOTOR3: 'soy',
-    POT1_FLAVORMOTOR4: 'vinegar',
-    POT1_FLAVORMOTOR5: 'flavor5',
-    POT1_FLAVORMOTOR6: 'flavor6',
-    POT1_FLAVORMOTOR7: 'flavor7',
-    POT1_FLAVORMOTOR8: 'flavor8',
-
-    POT2_FLAVORMOTOR9: 'flavor9',
-    POT2_FLAVORMOTOR10: 'flavor10',
-    POT2_FLAVORMOTOR11: 'flavor11',
-    POT2_FLAVORMOTOR12: 'flavor12',
-    POT2_FLAVORMOTOR13: 'flavor13',
-    POT2_FLAVORMOTOR14: 'flavor14',
-    POT2_FLAVORMOTOR15: 'flavor15',
-    POT2_FLAVORMOTOR16: 'flavor16',
-}
-
-
-# min_reset: 最小装满管子时间
 # speed: 流速 ml/s
+# key = (锅号,料瓶)
 CODIMENTS_MAP = {
-    'oil':      {'min_reset': 1, 'speed': 1},
-    'water':    {'min_reset': 1, 'speed': 1},
-    'soy':      {'min_reset': 1, 'speed': 1},
-    'vinegar':  {'min_reset': 1, 'speed': 1},
-    'flavor5':  {'min_reset': 1, 'speed': 1},
-    'flavor6':  {'min_reset': 1, 'speed': 1},
-    'flavor7':  {'min_reset': 1, 'speed': 1},
-    'flavor8':  {'min_reset': 1, 'speed': 1},
-    'flavor9':  {'min_reset': 1, 'speed': 1},
-    'flavor10': {'min_reset': 1, 'speed': 1},
-    'flavor11': {'min_reset': 1, 'speed': 1},
-    'flavor12': {'min_reset': 1, 'speed': 1},
-    'flavor13': {'min_reset': 1, 'speed': 1},
-    'flavor14': {'min_reset': 1, 'speed': 1},
-    'flavor15': {'min_reset': 1, 'speed': 1},
-    'flavor16': {'min_reset': 1, 'speed': 1},
+    (1, 'water'): {
+        'motor_id': FLAVORMOTOR1,
+        'speed': 1.492,
+    },
+    (1, 'oil'): {
+        'motor_id': FLAVORMOTOR2,
+        'speed': 0.321,
+    },
+    (1, 'soy'): {
+        'motor_id': FLAVORMOTOR4,
+        'speed': 1,
+    },
+    (1, 'wine'): {
+        'motor_id': FLAVORMOTOR15,
+        'speed': 1,
+    },
+    (2, 'water'): {
+        'motor_id': FLAVORMOTOR10,
+        'speed': 2.129,
+    },
+    (2, 'oil'): {
+        'motor_id': FLAVORMOTOR11,
+        'speed': 0.367,
+    },
+    (2, 'soy'): {
+        'motor_id': FLAVORMOTOR6,
+        'speed': 1,
+    },
+    (2, 'wine'): {
+        'motor_id': FLAVORMOTOR13,
+        'speed': 1,
+    }
 }
 
 ########DC旋转板配置######
@@ -1151,9 +1147,9 @@ ICE_MOTOR_RESOURCE_MAP = {
     "z": (BOARDTYPE_ICE, ICE_MOTOR_Z),
     "d": (BOARDTYPE_ICE, ICE_MOTOR_DOOR),
     "s": (BOARDTYPE_ICE, ICE_MOTOR_SPIN),
-    "ml":(BOARDTYPE_FEEDER, POT1_FLAVORMOTOR7),    #磁吸左侧
-    "mr":(BOARDTYPE_FEEDER, POT1_FLAVORMOTOR8),    #磁吸右侧
-    "sk":(BOARDTYPE_FEEDER, POT2_FLAVORMOTOR9)     #研磨摇动
+    "ml":(BOARDTYPE_FEEDER, FLAVORMOTOR7),    #磁吸左侧
+    "mr":(BOARDTYPE_FEEDER, FLAVORMOTOR8),    #磁吸右侧
+    "sk":(BOARDTYPE_FEEDER, FLAVORMOTOR9)     #研磨摇动
 }
 
 

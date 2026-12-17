@@ -168,6 +168,38 @@ def longTastMotor():
 
 
 
+@app.route('/longTastMotor_byid', methods=['POST'])
+@require_enabled
+def longTastMotor_byid():
+    print("测试加料板运行")
+    data = request.get_json()
+    potid = data.get('potid')
+    codiment = data.get('codiment')
+    status = data.get('status')
+    success = False
+    print("收到参数 :", potid,codiment,status)
+    motorObj = CODIMENTS_MAP.get((int(potid),codiment),None)
+    if not motorObj:
+        print("测试加料板打开失败!")
+        return jsonify({"status": "fail","message": f"无法获取motorid"})
+   
+    motorid = motorObj['motor_id']
+    if int(status) == 1:
+       hint = "打开"
+       success,msg =  system["cookservice"].run_tastemotor_cmd(int(motorid),"feeder_longon",{})
+    else:
+       hint = "关闭"
+       success,msg =  system["cookservice"].run_tastemotor_cmd(int(motorid),"feeder_longoff",{})
+
+    if success :
+        print(f"测试加料板{hint}成功!")
+        return jsonify({"status": "success","message": f"持续长运行打开{motorid}号电机{hint}成功"})
+    else:
+        print("测试加料板打开失败!")
+        return jsonify({"status": "fail","message": f"运转失败!错误:{msg}"})
+
+
+
     
 @app.route('/runlong', methods=['POST'])
 @require_enabled

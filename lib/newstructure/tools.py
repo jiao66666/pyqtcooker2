@@ -685,7 +685,7 @@ def get_pot_id(motorid,board_id = BOARDTYPE_STEP):
         else:
             return POT2  
     elif board_id == BOARDTYPE_FEEDER:
-        if motorid in [POT1_FLAVORMOTOR1,POT1_FLAVORMOTOR2,POT1_FLAVORMOTOR3,POT1_FLAVORMOTOR4,POT1_FLAVORMOTOR5,POT1_FLAVORMOTOR6,POT1_FLAVORMOTOR7,POT1_FLAVORMOTOR8]:
+        if motorid in POT1_FLAVOR_LIST:
             return POT1
         else:
             return POT2       
