@@ -135,6 +135,14 @@ def parse_all_motor_pulses(response: str):
     return pulse_data
 
 
+def get_codiment_speed(motor_id):
+    for config in CODIMENTS_MAP.values():
+        if config['motor_id'] == motor_id:
+            return config['speed']
+
+    return None
+
+
 def circles_to_pulses(circles, step_angle = 1.8, microsteps = MICRO_STEP):
     # 每圈的步数 = 360 / 步距角
     steps_per_revolution = 360 / step_angle

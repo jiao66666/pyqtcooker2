@@ -1608,12 +1608,17 @@ function go_sk_pos() {
 
 
 function runFeederTask() {
-        var tastMotorIDSelect = document.getElementById("tastmotorid");
-        if(tastMotorIDSelect.value == "" || isNaN(tastMotorIDSelect.value)){
-            addMessage("请选择加料瓶");
+        var feederpotnum = document.getElementById("feederpotnum");
+        if(feederpotnum.value == "" || isNaN(feederpotnum.value)){
+            addMessage("请选择锅号");
             return;
         }
 
+        var codiment = document.getElementById("codiment");
+        if(codiment.value == ""){
+            addMessage("请选择料瓶");
+            return;
+        }
 
         var pickupVol = document.getElementById("tastpickupvol");
         if(pickupVol.value == "" || isNaN(pickupVol.value) || parseInt(pickupVol.value)<=0){
@@ -1628,7 +1633,8 @@ function runFeederTask() {
             },
             body: JSON.stringify({
                 pickupvol:pickupVol.value,
-                motorid:tastMotorIDSelect.value
+                potnum:feederpotnum.value,
+                codiment:codiment.value
             })
         })
         .then(response => response.json())

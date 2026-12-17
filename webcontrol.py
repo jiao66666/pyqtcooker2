@@ -2,7 +2,7 @@
 from functools import wraps
 from flask import Flask, render_template, jsonify,request
 from lib.newstructure.constant import *
-from lib.newstructure.tools import calculate_task_parallel_speeds,is_dev_mode,apply_action_params_override,apply_action_params_override_bymotortype,get_pot_pos,build_dc_action,getTestDCMsg,validate_board_command,get_step_from_task,calculate_parallel_speeds
+from lib.newstructure.tools import get_codiment_speed,calculate_task_parallel_speeds,is_dev_mode,apply_action_params_override,apply_action_params_override_bymotortype,get_pot_pos,build_dc_action,getTestDCMsg,validate_board_command,get_step_from_task,calculate_parallel_speeds
 import webview
 import threading
 from lib.newstructure.system import run_system,init_system,shutdown_system,set_system_dirty,recovery_system,shutdown_device,start_system_state,stop_system_state,set_system_state,start_scan_cycle
@@ -129,11 +129,19 @@ def runFeederTask():
     print("测试加料板运行")
     data = request.get_json()
     pickupvol = data.get('pickupvol')
-    motorid = data.get('motorid')
+    potid = data.get('potnum')
+    codiment = data.get('codiment')
     success = False
-    print("收到参数 :", pickupvol,motorid)
+    print("收到参数 :", pickupvol,potid,codiment)
+    motorObj = CODIMENTS_MAP.get((int(potid),codiment),None)
+    if not motorObj:
+        print("测试加料板打开失败!")
+        return jsonify({"status": "fail","message": f"无法获取motorid"})
+    
+    motorid = motorObj['motor_id']
+    speed = get_codiment_speed(int(motorid))
     #时间计算 = 总量/ 每秒多少ml
-    runtime = round(int(pickupvol) / CODIMENTS_MAP[FEEDER_MOTORID_CODIMENT_MAP[int(motorid)]]['speed'],3)
+    runtime = round(int(pickupvol) / speed,3)
 
     success,msg =  system["cookservice"].run_tastemotor_cmd(int(motorid),"feeder_timeopen",{"overtime":int(int(runtime)*1000)})
     if success :
