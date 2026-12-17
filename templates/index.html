@@ -338,24 +338,7 @@
                 <button class="fullwidth" onclick="runTastMotor()">限时打开</button>
                 <button onclick="longTastMotor(1); feederinfo_App.startFeederInfo()">持续打开</button>
                 <button onclick="longTastMotor(0); feederinfo_App.endFeederInfo()">持续关闭</button>
-                <button onclick="longTastMotor_byid(1,'water',1); feederinfo_App.startFeederInfo()">1号锅水-开</button>
-                <button onclick="longTastMotor_byid(2,'water',1); feederinfo_App.startFeederInfo()">2号锅水-开</button>
-                <button onclick="longTastMotor_byid(1,'water',0); feederinfo_App.endFeederInfo()">1号锅水-关</button>
-                <button onclick="longTastMotor_byid(2,'water',0); feederinfo_App.endFeederInfo()">2号锅水-关</button>
-                <button onclick="longTastMotor_byid(1,'oil',1); feederinfo_App.startFeederInfo()">1号锅油-开</button>
-                <button onclick="longTastMotor_byid(2,'oil',1); feederinfo_App.startFeederInfo()">2号锅油-开</button>
-                <button onclick="longTastMotor_byid(1,'oil',0); feederinfo_App.endFeederInfo()">1号锅油-关</button>
-                <button onclick="longTastMotor_byid(2,'oil',0); feederinfo_App.endFeederInfo()">2号锅油-关</button>
-                <button onclick="longTastMotor_byid(1,'soy',1); feederinfo_App.startFeederInfo()">1号锅酱油-开</button>
-                <button onclick="longTastMotor_byid(2,'soy',1); feederinfo_App.startFeederInfo()">2号锅酱油-开</button>
-                <button onclick="longTastMotor_byid(1,'soy',0); feederinfo_App.endFeederInfo()">1号锅酱油-关</button>
-                <button onclick="longTastMotor_byid(2,'soy',0); feederinfo_App.endFeederInfo()">2号锅酱油-关</button>
-                <button onclick="longTastMotor_byid(1,'wine',1); feederinfo_App.startFeederInfo()">1号锅酒-开</button>
-                <button onclick="longTastMotor_byid(2,'wine',1); feederinfo_App.startFeederInfo()">2号锅酒-开</button>
-                <button onclick="longTastMotor_byid(1,'wine',0); feederinfo_App.endFeederInfo()">1号锅酒-关</button>
-                <button onclick="longTastMotor_byid(2,'wine',0); feederinfo_App.endFeederInfo()">2号锅酒-关</button>
             </div>
-
             <div class="temppanel sp10" id="feederinfo_app">
                     <div class="temptitle">运行时间:</div>
                     <div class="heatergrid feeder_txt">${ seconds }</div>
@@ -375,6 +358,25 @@
                     <button onclick="feederinfo_App.downloadRecords()" class="fr">
                         下载
                     </button>
+            </div>
+            <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
+            <div class="function_container">
+                <button onclick="longTastMotor_byid(1,'water',1); feederinfo_App.startFeederInfo()">1号锅水-开</button>
+                <button onclick="longTastMotor_byid(2,'water',1); feederinfo_App.startFeederInfo()">2号锅水-开</button>
+                <button onclick="longTastMotor_byid(1,'water',0); feederinfo_App.endFeederInfo()">1号锅水-关</button>
+                <button onclick="longTastMotor_byid(2,'water',0); feederinfo_App.endFeederInfo()">2号锅水-关</button>
+                <button onclick="longTastMotor_byid(1,'oil',1); feederinfo_App.startFeederInfo()">1号锅油-开</button>
+                <button onclick="longTastMotor_byid(2,'oil',1); feederinfo_App.startFeederInfo()">2号锅油-开</button>
+                <button onclick="longTastMotor_byid(1,'oil',0); feederinfo_App.endFeederInfo()">1号锅油-关</button>
+                <button onclick="longTastMotor_byid(2,'oil',0); feederinfo_App.endFeederInfo()">2号锅油-关</button>
+                <button onclick="longTastMotor_byid(1,'soy',1); feederinfo_App.startFeederInfo()">1号锅酱油-开</button>
+                <button onclick="longTastMotor_byid(2,'soy',1); feederinfo_App.startFeederInfo()">2号锅酱油-开</button>
+                <button onclick="longTastMotor_byid(1,'soy',0); feederinfo_App.endFeederInfo()">1号锅酱油-关</button>
+                <button onclick="longTastMotor_byid(2,'soy',0); feederinfo_App.endFeederInfo()">2号锅酱油-关</button>
+                <button onclick="longTastMotor_byid(1,'wine',1); feederinfo_App.startFeederInfo()">1号锅酒-开</button>
+                <button onclick="longTastMotor_byid(2,'wine',1); feederinfo_App.startFeederInfo()">2号锅酒-开</button>
+                <button onclick="longTastMotor_byid(1,'wine',0); feederinfo_App.endFeederInfo()">1号锅酒-关</button>
+                <button onclick="longTastMotor_byid(2,'wine',0); feederinfo_App.endFeederInfo()">2号锅酒-关</button>
             </div>
             <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
             <div class="tastmotorid_select_row">
