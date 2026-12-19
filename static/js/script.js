@@ -1608,14 +1608,14 @@ function go_sk_pos() {
 
 
 function runFeederTask() {
-        var feederpotnum = document.getElementById("feederpotnum");
-        if(feederpotnum.value == "" || isNaN(feederpotnum.value)){
+        var feederpotnum = getSelectedValue("feederpotnum");
+        if(feederpotnum == "" || isNaN(feederpotnum)){
             addMessage("请选择锅号");
             return;
         }
 
-        var codiment = document.getElementById("codiment");
-        if(codiment.value == ""){
+        var codiment = getSelectedValue("codiment");
+        if(codiment == ""){
             addMessage("请选择料瓶");
             return;
         }
@@ -1626,6 +1626,8 @@ function runFeederTask() {
             alert("请输入要取的液体容量!");
             return;
         }
+
+        console.log('current params is :',pickupVol.value,feederpotnum,codiment)
         fetch('/runFeederTask', {
             method: 'POST', 
             headers: {
@@ -1633,8 +1635,8 @@ function runFeederTask() {
             },
             body: JSON.stringify({
                 pickupvol:pickupVol.value,
-                potnum:feederpotnum.value,
-                codiment:codiment.value
+                potnum:feederpotnum,
+                codiment:codiment
             })
         })
         .then(response => response.json())
@@ -1858,9 +1860,31 @@ function setPotnum(el,potnum){
     });
 
     el.classList.add('potnum_selected');
-    //updateSpeed(parseInt(speedvalue))
 }
 
+function setFdPotnum(el,potnum){
+    const box = document.getElementById("feederpotnum");
+    box.dataset.value = potnum;
+    console.log("setting potnum value"+potnum);
+
+    document.querySelectorAll('.fd_potnum_circle').forEach(item => {
+        item.classList.remove('fd_potnum_selected');
+    });
+
+    el.classList.add('fd_potnum_selected');
+}
+
+function setCodiment(el,codiment){
+    const box = document.getElementById("codiment");
+    box.dataset.value = codiment;
+    console.log("setting codimentvalue value"+codiment);
+
+    document.querySelectorAll('.codiment_circle').forEach(item => {
+        item.classList.remove('codiment_selected');
+    });
+
+    el.classList.add('codiment_selected');
+}
 
 function setHeaterPotnum(el,potnum){
     const box = document.getElementById("heaterpotnum");
@@ -1922,8 +1946,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const heaterpotnum = document.querySelector('.heaterpot_circle'); //  就是第一个
     if (heaterpotnum) {
-        setHeaterPotnum(heaterpotnum,firstel.innerText.trim());
+        setHeaterPotnum(heaterpotnum,heaterpotnum.innerText.trim());
     }
+
+    const fdpotnum = document.querySelector('.fd_potnum_circle'); //  就是第一个
+    if (fdpotnum) {
+        setFdPotnum(fdpotnum,fdpotnum.innerText.trim());
+    }
+
+    const codiment = document.querySelector('.codiment_circle'); //  就是第一个
+    if (codiment) {
+        setCodiment(codiment,'water');
+    }
+
 
 
 });

@@ -378,22 +378,35 @@
                 <button onclick="longTastMotor_byid(2,'wine',0); feederinfo_App.endFeederInfo()">2号锅酒-关</button>
             </div>
             <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
-            <div class="tastmotorid_select_row">
-                <label for="feederpotnum">锅号:</label>
-                <select id="feederpotnum" name="feederpotnum">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                </select>
+            <div class="flex_row">
+                <div class="fd_potnum_containter">
+                    <label id="feederpotnum" data-potnum="1">锅号:</label>
+                    <div class="fd_potnum_circle" onclick="setFdPotnum(this,1)">
+                        1
+                    </div>
+                    <div class="fd_potnum_circle" onclick="setFdPotnum(this,2)">
+                        2
+                    </div>
+                </div>
             </div>
-            <div class="tastmotorid_select_row">
-                <label for="codiment">料瓶:</label>
-                <select id="codiment" name="codiment">
-                    <option value="water">水</option>
-                    <option value="oil">油</option>
-                    <option value="soy">酱油</option>
-                    <option value="wine">酒</option>
-                </select>
+            <div class="flex_row">
+                <div class="codiment_containter">
+                    <label id="codiment" data-codiment="water">料瓶:</label>
+                    <div class="codiment_circle" onclick="setCodiment(this,'water')">
+                        水
+                    </div>
+                    <div class="codiment_circle" onclick="setCodiment(this,'oil')">
+                        油
+                    </div>
+                    <div class="codiment_circle" onclick="setCodiment(this,'soy')">
+                        酱
+                    </div>
+                     <div class="codiment_circle" onclick="setCodiment(this,'wine')">
+                        酒
+                    </div>
+                </div>
             </div>
+
             <div class="input_circle">
                 <label for="tastpickupvol" class="input_tag">取出:</label>
                 <input class="input-classic" type="number" id="tastpickupvol" placeholder="请输入要取的量" value="10" />

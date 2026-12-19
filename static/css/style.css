@@ -165,7 +165,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     border-radius:5px;
 }
 
-.speed_container, .potnum_containter, .ice_container, .ice_storage_container, .heaterpot_container{
+.speed_container, .potnum_containter, .ice_container, .ice_storage_container, .heaterpot_container,.fd_potnum_containter, .codiment_containter{
     display:flex;
     flex-flow:row nowrap;
     align-items: center;
@@ -176,7 +176,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 .jl{
    justify-content: start!important;
 }
-.speed_circle, .potnum_circle, .ice_circle, .ice_circle_name, .icestorage_circle, .heaterpot_circle{
+.speed_circle, .potnum_circle, .fd_potnum_circle, .ice_circle, .ice_circle_name, .icestorage_circle, .heaterpot_circle, .codiment_circle{
     width:25px;
     height:25px;
     display:flex;
@@ -188,7 +188,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     margin:0 5px;
 }
 
-.speed_selected, .potnum_selected, .ice_selected, .ice_name_selected, .icestorage_selected, .heaterpot_selected{
+.speed_selected, .potnum_selected, .fd_potnum_selected, .codiment_selected, .ice_selected, .ice_name_selected, .icestorage_selected, .heaterpot_selected{
     background-color:#4B4F56!important;
     color:#fff!important;
 }
@@ -378,12 +378,19 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 }
 
 
-
+    .flex_row {
+        margin: 5px 10px;
+        font-family: Arial, sans-serif;
+        display:flex;
+        flex-flow:  row nowrap;
+        align-items: center;
+    }
 
     .tastmotorid_select_row {
         margin: 5px 10px;
         font-family: Arial, sans-serif;
     }
+
 
     .tastmotorid_select_row label {
         font-size: 14px;
