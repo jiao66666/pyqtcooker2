@@ -1922,10 +1922,10 @@ function updateSpeed(speedval) {
 
 //初始化速度 
 document.addEventListener("DOMContentLoaded", () => {
-    const first = document.querySelector('.speed_circle'); //  就是第一个
+    const fifth = document.querySelectorAll('.speed_circle')[4];
     
-    if (first) {
-        setSpeed(first, first.innerText.trim());
+    if (fifth) {
+        setSpeed(fifth, fifth.innerText.trim());
     }
 
     const firstel = document.querySelector('.potnum_circle'); //  就是第一个
