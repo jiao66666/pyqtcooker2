@@ -17,11 +17,11 @@ TEST_TASK_TYPE = "test_sk_repeat"  #测试任务类型
 ICE_STORAGE_TYPE = "ice_storage"   #冰柜仓储存取类型
 ICE_STORAGE_SK_TYPE = "ice_storage_sk" #冰柜研磨存取类型
 ########电路板通用配置#########
-BOARDTYPE_FEEDER = 11     # 加料板 暂时不能用，拔板子上的板号开关匹配
+BOARDTYPE_FEEDER = 11     # 加料板 
 BOARDTYPE_STEP = 22       # 锅步进板
 BOARDTYPE_SPIN = 33       # 旋转板
-BOARDTYPE_ICE  = 4       # 冰柜步进板
-BOARDTYPE_HEAT = 1     # 加热板江信
+BOARDTYPE_ICE  = 4        # 冰柜步进板
+BOARDTYPE_HEAT = 1        # 加热板1 江信
 
 
 POT1_FAN  = 9
