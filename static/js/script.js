@@ -2213,6 +2213,24 @@ const heaterApp = new Vue({
 });
 
 
+const thermalApp = new Vue({
+    el: "#thermalinfo_app",
+    delimiters: ['${', '}'],
+    data: {
+        max: 0,
+        min: 0,
+        avg: 0,
+        fix: 0
+    },
+    methods: {
+        updateThermalInfo(data) {
+            this.max = data.max
+            this.min = data.min
+            this.avg = data.avg
+            this.fix = data.fix
+        }
+    }
+});
 
 
 const feederinfo_App = new Vue({
@@ -3001,6 +3019,8 @@ function setupWebSocket(url) {
                 addMessage(item.info.message)
             }else if (item.type == "heaterinfo"){
                 heaterApp.updateHeaterInfo(item.info)
+            }else if (item.type == "thermal_data"){
+                thermalApp.updateThermalInfo(item.info)
             }
         }
     };

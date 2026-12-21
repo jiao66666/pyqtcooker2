@@ -44,7 +44,7 @@ class WebEventHandler:
 
     def handle_thermal_data(self, data):
         self.websocket.send([{
-            "type": "temp_data",
+            "type": "thermal_data",
             "info": data
         }])
 
