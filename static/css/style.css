@@ -1261,3 +1261,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 .fr{
     margin-left:auto;
 }
+
+.nopad{
+    padding-top:0px!important;
+}
