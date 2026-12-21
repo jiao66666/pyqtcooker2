@@ -385,10 +385,12 @@ def run_system(system):
     start_scan_cycle(system)
     system["motioncontroller"].start()
     system["websocket"].start()
-    
+
     ###热成像开发模式与生产环境切换 
-    system["thermal_sensor"].start_simulation()
-    ###start_thermal_sensor(system)
+    if tools.is_dev_mode():
+        system["thermal_sensor"].start_simulation()
+    else:
+        start_thermal_sensor(system)
 
 
 def start_scan_cycle(system):
