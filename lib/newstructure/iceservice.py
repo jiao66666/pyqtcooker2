@@ -166,7 +166,7 @@ class IceService:
             return False, f"unknown action: {action}"
 
         # 1. 判断动作是否需要申请资源
-        need_resource = action not in ("pause", "stop","runlong")
+        need_resource = action not in ("pause", "stop","runlong","goinout")
 
         resource_id = (board_id, motor_id)
         action_id = f"action:ice:{uuid.uuid4().hex}"
