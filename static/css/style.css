@@ -177,8 +177,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
    justify-content: start!important;
 }
 .speed_circle, .potnum_circle, .fd_potnum_circle, .ice_circle, .ice_circle_name, .icestorage_circle, .heaterpot_circle, .codiment_circle{
-    width:25px;
-    height:25px;
+    width:30px;
+    height:30px;
     display:flex;
     flex-flow:row nowrap;
     align-items: center;
