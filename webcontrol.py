@@ -1388,6 +1388,44 @@ def handleSetZero():
 
 
 
+
+@app.route('/testIceTrack', methods=['POST'])
+@require_enabled
+def testIceTrack():
+    print("动作测试")
+    data = request.get_json()
+    motorid = data.get('motorid')
+    repeat = data.get('repeat')
+    target = data.get('target')
+    speed = data.get('speed')
+    success = False
+
+    print(f"所有参数:{motorid},{repeat},{target},{speed}")
+
+    repeatfinal=int(repeat)
+    actionnamefinal=f"test_track_{ICE_MOTORID_NAME_MAP[int(motorid)]}"
+
+    if actionnamefinal not in ACTION_PARAMS_KEYLIST:
+            print("动作名异常!")
+            return jsonify({"status": "fail","message": f"运转失败!错误:动作名异常,当前动作名{actionnamefinal}"})
+
+    apply_action_params_override(
+        actionnamefinal,
+        {
+            "go_track_end": {"target":int(target),"speed":int(speed)},
+            "go_track_start": {"target":0,"speed":int(speed)},
+        }
+    )
+  
+    success,msg =  system["iceservice"].run_task(actionnamefinal,repeatfinal,{"task_type":TEST_TASK_TYPE})
+    
+    if success :
+        print("测试成功!")
+        return jsonify({"status": "success","message": f"提交数据测试成功!"})
+    else:
+        print("测试失败!")
+        return jsonify({"status": "fail","message": f"提交数据测试失败！错误:{msg}"})  
+
 @app.route('/test_hotboard', methods=['POST'])
 @require_enabled
 def test_hotboard():

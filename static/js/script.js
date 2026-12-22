@@ -1490,6 +1490,68 @@ function handleSetZero(motorid) {
 }
 
 
+function handleSetZero_BySelected() {
+        var motorid = getSelectedValue("icemotor_name");
+        fetch('/handleSetZero', {
+            method: 'POST', 
+            headers: {
+                'Content-Type': 'application/json'  
+            },
+            body: JSON.stringify({
+                motorid:motorid
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+             addMessage(``+data.message);  // 将收到的消息保存并显示
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            addMessage("Error starting motor.");
+        });
+}
+
+
+function testIceTrack() {
+        var motorid = getSelectedValue("icemotor_name");
+        var repeat = document.getElementById("circleice_valrepeat");
+        var target = document.getElementById("testrepeat_target");
+
+        var speed = document.getElementById("circleice_speedconstant");
+        console.log("选中圈数值是:", speed.value);
+
+        if(speed.value == "" || isNaN(speed.value)){
+            alert("请输入有效的绝对位置值！");
+            return;
+        }
+
+        if(speed.value>3600 || speed.value<=0){
+            alert("绝对位置值不合法！");
+            return;
+        }
+
+        fetch('/testIceTrack', {
+            method: 'POST', 
+            headers: {
+                'Content-Type': 'application/json'  
+            },
+            body: JSON.stringify({
+                motorid:motorid,
+                repeat:repeat.value,
+                target:target.value,
+                speed:speed.value
+            })
+        })
+        .then(response => response.json())
+        .then(data => {
+             addMessage(``+data.message);  // 将收到的消息保存并显示
+        })
+        .catch(error => {
+            console.error('Error:', error);
+            addMessage("Error starting motor.");
+        });
+}
+
 function testIceMotorTask(actionname) {
           // 获取 select 元素
         fetch('/testIceMotorTask', {

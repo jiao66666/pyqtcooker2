@@ -492,6 +492,26 @@ ACTION_PARAMS_KEYLIST = {
         ("d","icemotor_moveout","go"),
         ("d","icemotor_resetzero","reset")
     ],
+    "test_track_x":[
+        ("x","go_track_end","go"),
+        ("x","go_track_start","go")
+    ],
+    "test_track_y":[
+        ("y","go_track_end","go"),
+        ("y","go_track_start","go")
+    ],
+    "test_track_z":[
+        ("z","go_track_end","go"),
+        ("z","go_track_start","go")
+    ],
+    "test_track_d":[
+        ("d","go_track_end","go"),
+        ("d","go_track_start","go")
+    ],
+    "test_track_s":[
+        ("s","go_track_end","go"),
+        ("s","go_track_start","go")
+    ],
     "ice_reset_task":[
         ("z","icemotor_z_rebounce","go_optional"),
         ("z","icemotor_resetzero_fast","reset"),
@@ -1121,6 +1141,14 @@ ACTION_PARAMS_CONFIG = {
     },
     "icemotor_resetzero_fast":{
         "speed":1080,
+        "target":0
+    },
+    "go_track_end":{
+        "speed":360,
+        "target":0
+    },
+    "go_track_start":{
+        "speed":360,
         "target":0
     }
 }

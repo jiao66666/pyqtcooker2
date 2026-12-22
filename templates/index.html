@@ -79,9 +79,10 @@
         <button class="active" onclick="showTab(1, this)">锅手控区</button>
         <button onclick="showTab(13, this)">加热板测试</button>
         <button onclick="showTab(4, this)">加料电机板</button>
+        <button onclick="showTab(7, this)">冰柜步进</button>
         <button onclick="showTab(3, this)">锅旋转板</button>
         <button onclick="showTab(2, this)">锅步进板</button>
-        <button onclick="showTab(7, this)">冰柜步进</button>
+      
         <button onclick="showTab(8, this)">冰柜任务</button>
         <button onclick="showTab(9, this)">冰柜仓储</button>
         <button onclick="showTab(10, this)">研磨任务</button>
@@ -709,6 +710,13 @@
             <div class="ice_btn" onclick="testIceMotorTaskRepeat('icemotor_repeat_cycle')">执行重复动作</div>
             <div class="ice_btn" onclick="handleSetZero(4)">磁铁旋转手动归零</div>
         </div>
+        <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
+        <div class="new_input_circle">
+            <label for="testrepeat_target" class="input_tag">目标值:</label>
+            <input class="input-classic w60" type="number" id="testrepeat_target" placeholder="请输入重复目标" value= "1"/>
+        </div>
+        <div class="ice_btn" onclick="handleSetZero_BySelected()">手动设零</div>
+        <div class="ice_btn" onclick="testIceTrack()">重复运行</div>
     </div> 
 
 
