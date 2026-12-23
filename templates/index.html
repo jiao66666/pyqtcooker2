@@ -4,13 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>极傲炒菜机-实时控制端系统</title>
-    <!-- 引入外部 CSS 文件 -->
-    <script src="{{ url_for('static', filename='js/vue.js') }}"></script>
-
+   
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/tab.css') }}">
 </head>
 <body>
+<div id="app">
     <div class="topfixed_con">
         <div class="connect_outframe">  
         <div class="webview-only">
@@ -47,7 +46,50 @@
             </div>
         </div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
-        <div class="fb_display" id="motor_status_1"></div>
+        <div class="fb_display" id="motor_status_1">
+           <div class= "fb_display_col_container">
+             <div class= "fb_display_col">
+                <div class="fb_display_row">
+                    <label>1号锅翻转电机:</label>
+                    <div>${ pot.motor.motor1_flip }</div>
+                </div>
+                <div class="fb_display_row">
+                    <label>1号锅水平电机:</label>
+                    <div>${ pot.motor.motor1_level }</div>
+                </div>
+                <div class="fb_display_row">
+                    <label>冰柜x电机:</label>
+                    <div>${ pot.motor.icemotor_x }</div>
+                </div>
+                <div class="fb_display_row">
+                    <label>冰柜z电机:</label>
+                    <div>${ pot.motor.icemotor_z }</div>
+                </div>
+                <div class="fb_display_row">
+                    <label>磁铁旋钮:</label>
+                    <div>${ pot.motor.icemotor_spin }</div>
+                </div>
+             </div>
+            <div class= "fb_display_col">
+                <div class="fb_display_row">
+                    <label>2号锅翻转电机:</label>
+                    <div>${ pot.motor.motor2_flip }</div>
+                </div>
+                <div class="fb_display_row">
+                    <label>2号锅水平电机:</label>
+                    <div>${ pot.motor.motor2_level }</div>
+                </div>
+                <div class="fb_display_row">
+                    <label>冰柜y电机:</label>
+                    <div>${ pot.motor.icemotor_y }</div>
+                </div>
+                <div class="fb_display_row">
+                    <label>冰柜门电机:</label>
+                    <div>${ pot.motor.icemotor_door }</div>
+                </div>
+            </div>    
+           </div>
+        </div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
         <div class="speed_container nopad">
             <label id="speed" data-speed="1">电机速度:</label>
@@ -337,47 +379,47 @@
             </div>
             <div class="function_container">
                 <button class="fullwidth" onclick="runTastMotor()">限时打开</button>
-                <button onclick="longTastMotor(1); feederinfo_App.startFeederInfo()">持续打开</button>
-                <button onclick="longTastMotor(0); feederinfo_App.endFeederInfo()">持续关闭</button>
+                <button onclick="longTastMotor(1); app.startFeederInfo()">持续打开</button>
+                <button onclick="longTastMotor(0); app.endFeederInfo()">持续关闭</button>
             </div>
             <div class="temppanel sp10" id="feederinfo_app">
                     <div class="temptitle">运行时间:</div>
-                    <div class="heatergrid feeder_txt">${ seconds }</div>
+                    <div class="heatergrid feeder_txt">${ flavor.seconds }</div>
                     <input
                         type="text"
-                        v-model="tag"
+                        v-model="flavor.tag"
                         placeholder="输入本次运行标签"
                         style="min-width:0; max-width:100px;box-sizing:border-box;margin-right:5px;"
                     >
 
                     <button
-                        onclick="feederinfo_App.saveRecord()"
-                        :disabled="isRunning || !pendingRecord"
+                        onclick="app.saveRecord()"
+                        :disabled="flavor.isRunning || !flavor.pendingRecord"
                     >
                         保存
                     </button>
-                    <button onclick="feederinfo_App.downloadRecords()" class="fr">
+                    <button onclick="app.downloadRecords()" class="fr">
                         下载
                     </button>
             </div>
             <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
             <div class="function_container">
-                <button onclick="longTastMotor_byid(1,'water',1); feederinfo_App.startFeederInfo()">1号锅水-开</button>
-                <button onclick="longTastMotor_byid(2,'water',1); feederinfo_App.startFeederInfo()">2号锅水-开</button>
-                <button onclick="longTastMotor_byid(1,'water',0); feederinfo_App.endFeederInfo()">1号锅水-关</button>
-                <button onclick="longTastMotor_byid(2,'water',0); feederinfo_App.endFeederInfo()">2号锅水-关</button>
-                <button onclick="longTastMotor_byid(1,'oil',1); feederinfo_App.startFeederInfo()">1号锅油-开</button>
-                <button onclick="longTastMotor_byid(2,'oil',1); feederinfo_App.startFeederInfo()">2号锅油-开</button>
-                <button onclick="longTastMotor_byid(1,'oil',0); feederinfo_App.endFeederInfo()">1号锅油-关</button>
-                <button onclick="longTastMotor_byid(2,'oil',0); feederinfo_App.endFeederInfo()">2号锅油-关</button>
-                <button onclick="longTastMotor_byid(1,'soy',1); feederinfo_App.startFeederInfo()">1号锅酱油-开</button>
-                <button onclick="longTastMotor_byid(2,'soy',1); feederinfo_App.startFeederInfo()">2号锅酱油-开</button>
-                <button onclick="longTastMotor_byid(1,'soy',0); feederinfo_App.endFeederInfo()">1号锅酱油-关</button>
-                <button onclick="longTastMotor_byid(2,'soy',0); feederinfo_App.endFeederInfo()">2号锅酱油-关</button>
-                <button onclick="longTastMotor_byid(1,'wine',1); feederinfo_App.startFeederInfo()">1号锅酒-开</button>
-                <button onclick="longTastMotor_byid(2,'wine',1); feederinfo_App.startFeederInfo()">2号锅酒-开</button>
-                <button onclick="longTastMotor_byid(1,'wine',0); feederinfo_App.endFeederInfo()">1号锅酒-关</button>
-                <button onclick="longTastMotor_byid(2,'wine',0); feederinfo_App.endFeederInfo()">2号锅酒-关</button>
+                <button onclick="longTastMotor_byid(1,'water',1); app.startFeederInfo()">1号锅水-开</button>
+                <button onclick="longTastMotor_byid(2,'water',1); app.startFeederInfo()">2号锅水-开</button>
+                <button onclick="longTastMotor_byid(1,'water',0); app.endFeederInfo()">1号锅水-关</button>
+                <button onclick="longTastMotor_byid(2,'water',0); app.endFeederInfo()">2号锅水-关</button>
+                <button onclick="longTastMotor_byid(1,'oil',1); app.startFeederInfo()">1号锅油-开</button>
+                <button onclick="longTastMotor_byid(2,'oil',1); app.startFeederInfo()">2号锅油-开</button>
+                <button onclick="longTastMotor_byid(1,'oil',0); app.endFeederInfo()">1号锅油-关</button>
+                <button onclick="longTastMotor_byid(2,'oil',0); app.endFeederInfo()">2号锅油-关</button>
+                <button onclick="longTastMotor_byid(1,'soy',1); app.startFeederInfo()">1号锅酱油-开</button>
+                <button onclick="longTastMotor_byid(2,'soy',1); app.startFeederInfo()">2号锅酱油-开</button>
+                <button onclick="longTastMotor_byid(1,'soy',0); app.endFeederInfo()">1号锅酱油-关</button>
+                <button onclick="longTastMotor_byid(2,'soy',0); app.endFeederInfo()">2号锅酱油-关</button>
+                <button onclick="longTastMotor_byid(1,'wine',1); app.startFeederInfo()">1号锅酒-开</button>
+                <button onclick="longTastMotor_byid(2,'wine',1); app.startFeederInfo()">2号锅酒-开</button>
+                <button onclick="longTastMotor_byid(1,'wine',0); app.endFeederInfo()">1号锅酒-关</button>
+                <button onclick="longTastMotor_byid(2,'wine',0); app.endFeederInfo()">2号锅酒-关</button>
             </div>
             <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
             <div class="flex_row">
@@ -447,7 +489,7 @@
                         <input
                             type="text"
                             class="command-input"
-                            v-model="commandInput"
+                            v-model="command.commandDebug.commandInput"
                             placeholder="请输入所选主板指令..."
                             @keyup.enter="sendCommand"
                         >
@@ -519,7 +561,7 @@
                 右侧：通信历史
                 ========================= -->
             <div class="command-right">
-                <div class="clear_btn testdata_btn" onclick="onClearTestCmd()">
+                <div class="clear_btn testdata_btn" onclick="app.clearHistory()">
                     清空指令框
                 </div>
 
@@ -527,7 +569,7 @@
 
                     <!-- 没有记录 -->
                     <div
-                        v-if="communicationHistory.length === 0"
+                        v-if="command.commandDebug.communicationHistory.length === 0"
                         class="command-empty"
                     >
                         暂无通信记录
@@ -536,7 +578,7 @@
 
                     <!-- 通信记录 -->
                     <div
-                        v-for="item in communicationHistory"
+                        v-for="item in command.commandDebug.communicationHistory"
                         :key="item.id"
                         class="communication-item"
                     >
@@ -831,7 +873,7 @@
                     <!-- 左侧：13-24号 -->
                     <div class="storage-group">
                         <div
-                            v-for="item in iceStorageLeft"
+                            v-for="item in ice.storage.iceStorageLeft"
                             :key="item.id"
                             class="storage-item"
                             :class="[
@@ -847,7 +889,7 @@
                     <!-- 右侧：1-12号 -->
                     <div class="storage-group">
                         <div
-                            v-for="item in iceStorageRight"
+                            v-for="item in ice.storage.iceStorageRight"
                             :key="item.id"
                             class="storage-item"
                             :class="[
@@ -933,7 +975,7 @@
                     <!-- 1-4 号 -->
                     <div class="storage-group-sk">
                         <div
-                            v-for="item in iceStorageSK"
+                            v-for="item in ice.storageSK.iceStorageSK"
                             :key="item.id"
                             class="storage-item"
                             :class="[
@@ -1005,19 +1047,19 @@
                 <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
                 <div class="temppanel mt10" id="heaterinfo_app">
                     <div class="temptitle">信息反馈:</div>
-                    <div class="heatergrid">功率:${ power }</div>
-                    <div class="heatergrid">温度:${ temp }</div>
-                    <div class="heatergrid">输入:${ input }</div>
-                    <div class="heatergrid">输出:${ output }</div>
-                    <div class="heatergrid">错误:${ error }</div>
+                    <div class="heatergrid">功率:${ pot.heater.power }</div>
+                    <div class="heatergrid">温度:${ pot.heater.temp }</div>
+                    <div class="heatergrid">输入:${ pot.heater.input }</div>
+                    <div class="heatergrid">输出:${ pot.heater.output }</div>
+                    <div class="heatergrid">错误:${ pot.heater.error }</div>
                 </div>
 
                 <div class="temppanel mt10" id="thermalinfo_app">
                     <div class="temptitle">温度反馈:</div>
-                    <div class="heatergrid">最大:${ max }</div>
-                    <div class="heatergrid">最小:${ min }</div>
-                    <div class="heatergrid">平均:${ avg }</div>
-                    <div class="heatergrid">中心点:${ fix }</div>
+                    <div class="heatergrid">最大:${ pot.thermal.max }</div>
+                    <div class="heatergrid">最小:${ pot.thermal.min }</div>
+                    <div class="heatergrid">平均:${ pot.thermal.avg }</div>
+                    <div class="heatergrid">中心点:${ pot.thermal.fix }</div>
                 </div>
             </div>
           </div>
@@ -1027,10 +1069,10 @@
     <div class="prompt">控制台消息</div>
     <div class="history_con">
         <div class="clear_row">
-             <div class="clear_btn" onclick="clearHistory('status')">
+             <div class="clear_btn" onclick="clearStatusHistory()">
                   清空
              </div>
-             <div class="clear_btn" onclick="clearHistory('command')">
+             <div class="clear_btn" onclick="app.clearHistory()">
                   清空
              </div>
         </div>
@@ -1039,7 +1081,7 @@
             <div id="command_history" class="status-history">
                 <div
                     class="message"
-                    v-for="(msg, index) in commandHistory"
+                    v-for="(msg, index) in command.commandHistory.commandHistory"
                     :key="index"
                 >
                     <div class="timestamp">
@@ -1085,72 +1127,31 @@
                     onclick="confirmDisconnect()">
                     确认关闭
                 </button>
-
             </div>
-
-
         </div>
-
     </div>
-
-
     <div id="toastMessage" class="toast-message"></div>
+</div>
+    <!-- 1. 普通 JS 函数 -->
+    <script src="{{ url_for('static', filename='js/functions/script.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/functions/trajectory.js') }}"></script>
 
+    <!-- 2. Vue -->
+    <script src="{{ url_for('static', filename='js/lib/vue.js') }}"></script>
 
-      <!-- Vue 模板 -->
-    <script type="text/x-template" id="motor-status-template">
-        <div class="fb_display">
-            <!--<div class="fb_toprow">
-                <span class="fb_realtime">实时反馈位置：</span>
-                <div class="fb_machinetime">  ${ time_ellapse }</div>
-            </div>-->
-           
-           <div class= "fb_display_col_container">
-             <div class= "fb_display_col">
-                <div class="fb_display_row">
-                    <label>1号锅翻转电机:</label>
-                    <div>${ motor1_flip }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>1号锅水平电机:</label>
-                    <div>${ motor1_level }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>冰柜x电机:</label>
-                    <div>${ icemotor_x }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>冰柜z电机:</label>
-                    <div>${ icemotor_z }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>磁铁旋钮:</label>
-                    <div>${ icemotor_spin }</div>
-                </div>
-             </div>
-            <div class= "fb_display_col">
-                <div class="fb_display_row">
-                    <label>2号锅翻转电机:</label>
-                    <div>${ motor2_flip }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>2号锅水平电机:</label>
-                    <div>${ motor2_level }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>冰柜y电机:</label>
-                    <div>${ icemotor_y }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>冰柜门电机:</label>
-                    <div>${ icemotor_door }</div>
-                </div>
-            </div>    
-           </div>
-        </div>
-    </script>
-    <!-- 引入外部 JS 文件 -->
-    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/trajectory.js') }}"></script>
+    <!-- 3. Vue 业务模块 -->
+    <script src="{{ url_for('static', filename='js/modules/command_module.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/flavor_module.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/ice_module.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/modules/pot_module.js') }}"></script>
+
+    <!-- 4. 创建唯一 Vue 根实例 -->
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+
+    <!-- WebSocket -->
+    <script src="{{ url_for('static', filename='js/services/websocket.js') }}"></script>
+
+    <!-- 页面初始化 -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>
