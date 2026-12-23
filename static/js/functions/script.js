@@ -2241,15 +2241,23 @@ window.addEventListener('pywebviewready', function () {
 
 
 //针对webview的滚动修复
-document.querySelectorAll('.tab-buttons').forEach(container => {
+// 针对 WebView 的 Tab 横向拖动滚动修复
+(function () {
+
     let isDown = false;
     let startX = 0;
     let startScrollLeft = 0;
+    let currentContainer = null;
 
-    container.addEventListener('mousedown', event => {
-        if (event.button !== 0) return;
+    document.addEventListener('mousedown', event => {
+
+        const container = event.target.closest('.tab-buttons');
+
+        if (!container || event.button !== 0) return;
 
         isDown = true;
+        currentContainer = container;
+
         startX = event.clientX;
         startScrollLeft = container.scrollLeft;
 
@@ -2257,20 +2265,21 @@ document.querySelectorAll('.tab-buttons').forEach(container => {
     });
 
     document.addEventListener('mousemove', event => {
-        if (!isDown) return;
+
+        if (!isDown || !currentContainer) return;
 
         const distance = event.clientX - startX;
-        container.scrollLeft = startScrollLeft - distance;
+
+        currentContainer.scrollLeft =
+            startScrollLeft - distance;
     });
 
     document.addEventListener('mouseup', () => {
         isDown = false;
+        currentContainer = null;
     });
 
-    container.addEventListener('mouseleave', () => {
-        // 不在这里取消拖动，允许鼠标拖出容器后继续滚动
-    });
-});
+})();
 
 
 // 初始化当前激活的 Tab
