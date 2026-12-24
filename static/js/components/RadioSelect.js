@@ -19,21 +19,14 @@ export const RadioSelect = {
     emits: ['update:modelValue'],
 
     template: `
-        <div class="radio-select">
+        <div class="radio_select">
             <div
                 v-for="(title, index) in titles"
                 :key="index"
-                class="radio-option"
-                :class="{ active: modelValue === values[index] }"
+                class="radio_option"
+                :class="{ radio_selected: modelValue === values[index] }"
                 @click="select(values[index])"
             >
-                <span class="radio-circle">
-                    <span
-                        v-if="modelValue === values[index]"
-                        class="radio-dot"
-                    ></span>
-                </span>
-
                 <span>\${ title }</span>
             </div>
         </div>
