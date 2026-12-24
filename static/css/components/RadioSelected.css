@@ -4,6 +4,10 @@
     align-items: center;
     gap: 10px;
 }
+.radio_hint{
+    font-size:14px;
+    color:#333;
+}
 
 .radio_option {
     width:30px;

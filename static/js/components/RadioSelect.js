@@ -3,6 +3,11 @@ export const RadioSelect = {
     name: 'radio-select',
 
     props: {
+        hint:{
+            type:String,
+            required:false,
+            default:null
+        },
         titles: {
             type: Array,
             required: true
@@ -20,6 +25,9 @@ export const RadioSelect = {
 
     template: `
         <div class="radio_select">
+            <div v-if="hint!=null" class="radio_hint">
+               \${hint}:
+            </div>
             <div
                 v-for="(title, index) in titles"
                 :key="index"
