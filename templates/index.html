@@ -5,8 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
     <title>极傲炒菜机-实时控制端系统</title>
    
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/tab.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/main.css') }}">
 </head>
 <body>
 <div id="app">
@@ -92,7 +91,7 @@
         </div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
         <div class="speed_container nopad">
-            <label id="speed" data-speed="1">电机速度:</label>
+           <!-- <label id="speed" data-speed="1">电机速度:</label>
             <div class="speed_circle" onclick="setSpeed(this,30)">
                 30
             </div>
@@ -113,7 +112,12 @@
             </div>
             <div class="speed_circle" onclick="setSpeed(this,1800)">
                 1800
-            </div>
+            </div>-->
+            <radio-select
+                :titles="['30', '60', '90','180','360','720','1800']"
+                :values="[30, 60, 90,180,360,720,1800]"
+                v-model="common.selectedSpeed"
+            />
         </div>
         </div>  
     </div>

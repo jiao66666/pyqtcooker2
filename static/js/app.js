@@ -1,6 +1,8 @@
 import { createApp } from 'vue';
+import { RadioSelect } from './components/RadioSelect.js'
 
 export function createRootApp({
+    commonModule,
     commandModule,
     flavorModule,
     iceModule,
@@ -14,7 +16,8 @@ export function createRootApp({
                 pot: potModule.data,
                 flavor: flavorModule.data,
                 command: commandModule.data,
-                ice: iceModule.data
+                ice: iceModule.data,
+                common:commonModule.data
             };
         },
 
@@ -29,7 +32,16 @@ export function createRootApp({
 
     vueApp.config.compilerOptions.delimiters = ['${', '}'];
 
-    // 关键：获取真正的 Vue 组件实例代理
+
+    // 注册组件
+    const components = [
+         RadioSelect
+    ];
+
+    components.forEach(component => {
+        vueApp.component(component.name, component);
+    });
+
     const vm = vueApp.mount('#app');
 
     return vm;

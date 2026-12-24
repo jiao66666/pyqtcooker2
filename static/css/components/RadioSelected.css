@@ -1,0 +1,40 @@
+
+.radio-select {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    user-select: none;
+}
+
+.radio-circle {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #999;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+.radio-option.active .radio-circle {
+    border-color: #409eff;
+}
+
+.radio-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #409eff;
+}
+
+.radio-option.active {
+    color: #409eff;
+}
