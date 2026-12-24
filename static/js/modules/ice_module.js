@@ -40,7 +40,9 @@ export const iceModule = {
             })),
 
             selectedStorageId: null
-        }
+        },
+
+        selectedMotorid : 0
 
     },
 

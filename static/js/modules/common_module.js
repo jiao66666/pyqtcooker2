@@ -1,5 +1,5 @@
 export const commonModule = {
     data: {
-        selectedSpeed: 1
+        selectedSpeed: 360
     }
 };

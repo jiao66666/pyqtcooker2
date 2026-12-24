@@ -91,28 +91,6 @@
         </div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
         <div class="speed_container nopad">
-           <!-- <label id="speed" data-speed="1">电机速度:</label>
-            <div class="speed_circle" onclick="setSpeed(this,30)">
-                30
-            </div>
-            <div class="speed_circle" onclick="setSpeed(this,60)">
-                60
-            </div>
-            <div class="speed_circle" onclick="setSpeed(this,90)">
-                90
-            </div>
-            <div class="speed_circle" onclick="setSpeed(this,180)">
-                180
-            </div>
-            <div class="speed_circle" onclick="setSpeed(this,360)">
-                360
-            </div>
-            <div class="speed_circle" onclick="setSpeed(this,720)">
-                720
-            </div>
-            <div class="speed_circle" onclick="setSpeed(this,1800)">
-                1800
-            </div>-->
             <radio-select
                 :titles="['30', '60', '90','180','360','720','1800']"
                 :values="[30, 60, 90,180,360,720,1800]"
@@ -231,13 +209,11 @@
                                 <div class="new_input_container">
                                     <div class="tastmotorid_select_row">
                                         <div class="potnum_containter">
-                                            <label id="potnum" data-potnum="1">锅号:</label>
-                                            <div class="potnum_circle" onclick="setPotnum(this,1)">
-                                                1
-                                            </div>
-                                            <div class="potnum_circle" onclick="setPotnum(this,2)">
-                                                2
-                                            </div>
+                                            <radio-select
+                                                :titles="['1', '2']"
+                                                :values="[1,2]"
+                                                v-model="pot.selectedPotnum"
+                                            />
                                         </div>
                                     </div>
                                     <hr style="border: 1px solid #ccc; width: 95%; margin: 2px auto;">
@@ -428,30 +404,20 @@
             <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
             <div class="flex_row">
                 <div class="fd_potnum_containter">
-                    <label id="feederpotnum" data-potnum="1">锅号:</label>
-                    <div class="fd_potnum_circle" onclick="setFdPotnum(this,1)">
-                        1
-                    </div>
-                    <div class="fd_potnum_circle" onclick="setFdPotnum(this,2)">
-                        2
-                    </div>
+                    <radio-select
+                        :titles="['1', '2']"
+                        :values="[1,2]"
+                        v-model="pot.selectedPotnum"
+                    />
                 </div>
             </div>
             <div class="flex_row">
                 <div class="codiment_containter">
-                    <label id="codiment" data-codiment="water">料瓶:</label>
-                    <div class="codiment_circle" onclick="setCodiment(this,'water')">
-                        水
-                    </div>
-                    <div class="codiment_circle" onclick="setCodiment(this,'oil')">
-                        油
-                    </div>
-                    <div class="codiment_circle" onclick="setCodiment(this,'soy')">
-                        酱油
-                    </div>
-                     <div class="codiment_circle" onclick="setCodiment(this,'wine')">
-                        酒
-                    </div>
+                    <radio-select
+                        :titles="['水', '油','酱油','酒']"
+                        :values="['water','oil','soy','wine']"
+                        v-model="pot.selectedCodiment"
+                    />
                 </div>
             </div>
 
@@ -689,25 +655,12 @@
     </div>
 
     <div id="tab7" class="tab-content">
-
-
         <div class="ice_container ">
-            <label id="icemotor_name" data-motorid="0">电机:</label>
-            <div class="ice_circle_name" onclick="setIceMotorName(this,0)">
-                X
-            </div>
-            <div class="ice_circle_name" onclick="setIceMotorName(this,2)">
-                Y
-            </div>
-            <div class="ice_circle_name" onclick="setIceMotorName(this,3)">
-                Z
-            </div>
-            <div class="ice_circle_name" onclick="setIceMotorName(this,1)">
-                门
-            </div>
-            <div class="ice_circle_name" onclick="setIceMotorName(this,4)">
-                转
-            </div>
+            <radio-select
+                :titles="['X', 'Y', 'Z','门','转']"
+                :values="[0,2,3,1,4]"
+                v-model="ice.selectedMotorid"
+            />
         </div>
         <div class="ice_container outlined pad5 mt5">   
             <div class="ice_container_col br">
@@ -1005,13 +958,11 @@
           <div class="hotboard_panel">
             <div class="actionpanel_con">
                 <div class="heaterpot_container upless_downmore">
-                    <label id="heaterpotnum" data-heaterpotnum="1">锅号:</label>
-                    <div class="heaterpot_circle" onclick="setHeaterPotnum(this,1)">
-                        1
-                    </div>
-                    <div class="heaterpot_circle" onclick="setHeaterPotnum(this,2)">
-                        2
-                    </div>
+                    <radio-select
+                        :titles="['1', '2']"
+                        :values="[1,2]"
+                        v-model="pot.selectedPotnum"
+                    />
                 </div>
                 <div class="actionpanel_btnarea">
                     <div class="actionpanel_btn" onclick="test_hotboard('on')">加热器-开</div>

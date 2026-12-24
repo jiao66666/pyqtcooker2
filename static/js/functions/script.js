@@ -415,7 +415,7 @@ function startMotor(potnum,directionstr) {
 
 
        // 获取 select 元素
-        var speed = getSelectedValue("speed");
+        var speed = window.app.common.selectedSpeed;
         //console.log("选中速度值是:", speed);
         var motorObj = getMotorInfo(potnum,directionstr);
         if(motorObj == null){
@@ -495,13 +495,13 @@ function pauseMotor(potnum,directionstr) {
 
 function runMotorabs(directionstr) {
       
-        var potnum = getSelectedValue("potnum");
+        var potnum = window.app.pot.selectedPotnum;
         if(potnum == "" || isNaN(potnum)){
             addMessage("请选择锅号");
             return;
         }
 
-       var speed = getSelectedValue("speed");
+       var speed = window.app.common.selectedSpeed;
        // console.log("选中速度值是:", speed);
        // 获取 select 元素
         var circle = document.getElementById("circlevalabs");
@@ -553,7 +553,7 @@ function resetMotor(potnum,directionstr) {
             console.log("获取电机信息失败");
             return;
         }
-        var speed = getSelectedValue("speed");
+        var speed = window.app.common.selectedSpeed;
         fetch('/resetmotor', {
             method: 'POST', 
             headers: {
@@ -810,13 +810,13 @@ function testMultiTaskabs2() {
 
 function goPos(postype) {
 
-        var potnum = getSelectedValue("potnum");
+        var potnum = window.app.pot.selectedPotnum;
         if(potnum == "" || isNaN(potnum)){
             addMessage("请选择锅号");
             return;
         }
 
-        var speed = getSelectedValue("speed");
+        var speed = window.app.common.selectedSpeed;
        // console.log("选中速度值是:", speed);
      // 获取 select 元素
         fetch('/gopos', {
@@ -963,11 +963,11 @@ function testaction(pot,action) {
 
 function resetIceMotor(positive) {
           // 获取 select 元素
-        var motorid = getSelectedValue("icemotor_name");
+        var motorid = window.app.ice.selectedMotorid;
         console.log("motorid",motorid)
 
          // 获取 select 元素
-        var speed = getSelectedValue("speed");
+        var speed = window.app.common.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("获取参数positive:"+positive+"motorid:"+motorid)
         fetch('/resetIceMotor', {
@@ -998,7 +998,7 @@ function resetoldIceMotor(positive) {
         console.log("motorid",motorid)
 
          // 获取 select 元素
-        var speed = getSelectedValue("speed");
+        var speed = window.app.common.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("获取参数positive:"+positive+"motorid:"+motorid)
         fetch('/resetzeroPotmotor', {
@@ -1025,11 +1025,11 @@ function resetoldIceMotor(positive) {
 
 function runlongIceMotor(positive) {
           // 获取 select 元素
-        var motorid = getSelectedValue("icemotor_name");
+        var motorid = window.app.ice.selectedMotorid;
         console.log("motorid",motorid)
 
          // 获取 select 元素
-        var speed = getSelectedValue("speed");
+        var speed = window.app.common.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("获取参数positive:"+positive+"motorid:"+motorid)
 
@@ -1074,9 +1074,9 @@ function runlongIceMotor(positive) {
 function goInOutIceMotor(directionstr) {
 
          // 获取 select 元素
-        var motorid = getSelectedValue("icemotor_name");
+        var motorid =window.app.ice.selectedMotorid;
 
-        var speed = getSelectedValue("speed");
+        var speed = window.app.common.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("motorid:"+motorid)
 
@@ -1123,7 +1123,7 @@ function runlongoldIceMotor(direction) {
         var motorid = '0';
         console.log("motorid",motorid)
          // 获取 select 元素
-        var speed = getSelectedValue("speed");
+        var speed = window.app.common.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("direction:"+direction+"motorid:"+motorid)
         fetch('/runlong', {
@@ -1176,7 +1176,7 @@ function pauseoldIceMotor() {
 
 function zeroIceMotor() {
           // 获取 select 元素
-        var motorid = getSelectedValue("icemotor_name");
+        var motorid = window.app.ice.selectedMotorid;
 
         fetch('/zeroIceMotor', {
             method: 'POST', 
@@ -1490,7 +1490,7 @@ function handleSetZero(motorid) {
 
 
 function handleSetZero_BySelected() {
-        var motorid = getSelectedValue("icemotor_name");
+        var motorid = window.app.ice.selectedMotorid;
         fetch('/handleSetZero', {
             method: 'POST', 
             headers: {
@@ -1512,7 +1512,7 @@ function handleSetZero_BySelected() {
 
 
 function testIceTrack() {
-        var motorid = getSelectedValue("icemotor_name");
+        var motorid = window.app.ice.selectedMotorid;
         var repeat = document.getElementById("circleice_valrepeat");
         var target = document.getElementById("testrepeat_target");
 
@@ -1575,8 +1575,8 @@ function testIceMotorTask(actionname) {
 
 function testIceMotorTaskRepeat(actionname) {
           // 获取 select 元素
-        var motorid = getSelectedValue("icemotor_name");
-        var speed = getSelectedValue("speed");
+        var motorid = window.app.ice.selectedMotorid;
+        var speed = window.app.common.selectedSpeed;
         var speedconstant = document.getElementById("circleice_speedconstant");
         var repeat = document.getElementById("circleice_valrepeat");
         var circle = document.getElementById("circleice_valabs");
@@ -1623,7 +1623,7 @@ function testIceMotorTaskRepeat(actionname) {
 
 
 function pauseIceMotor() {
-        var motorid = getSelectedValue("icemotor_name");
+        var motorid = window.app.ice.selectedMotorid;
         console.log("motorid",motorid)
 
         fetch('/pauseIceMotor', {
@@ -1669,13 +1669,13 @@ function go_sk_pos() {
 
 
 function runFeederTask() {
-        var feederpotnum = getSelectedValue("feederpotnum");
+        var feederpotnum = window.app.pot.selectedPotnum;
         if(feederpotnum == "" || isNaN(feederpotnum)){
             addMessage("请选择锅号");
             return;
         }
 
-        var codiment = getSelectedValue("codiment");
+        var codiment = window.app.pot.selectedCodiment;
         if(codiment == ""){
             addMessage("请选择料瓶");
             return;
@@ -1712,7 +1712,7 @@ function runFeederTask() {
 
 function test_hotboard(cmd) {
         var heatpower=document.getElementById("heater_power")
-        var potnum = getSelectedValue("heaterpotnum")
+        var potnum = window.app.pot.selectedPotnum
         console.log("heaterpotnum is :"+potnum)
         fetch('/test_hotboard', {
             method: 'POST', 
@@ -1737,7 +1737,7 @@ function test_hotboard(cmd) {
 
 
 function test_hotboard_func(cmd) {
-        var potnum = getSelectedValue("heaterpotnum")
+        var potnum = window.app.pot.selectedPotnum
         console.log("heaterpotnum is :"+potnum)
         fetch('/test_hotboard_func', {
             method: 'POST', 
@@ -1792,7 +1792,7 @@ function repeat_sk_action() {
 
 
 function pauseIceMotorByid() {
-        var motorid = getSelectedValue("icemotor_name");
+        var motorid = window.app.ice.selectedMotorid;
 
         fetch('/pauseIceMotor', {
             method: 'POST', 
@@ -1817,10 +1817,10 @@ function pauseIceMotorByid() {
 
 function runIceMotor() {
       
-       var motorid = getSelectedValue("icemotor_name");
+       var motorid = window.app.ice.selectedMotorid;
        console.log("current motorid is:"+motorid)
 
-       var speed = getSelectedValue("speed");
+       var speed = window.app.common.selectedSpeed;
 
         var circle = document.getElementById("circleice_valabs");
         console.log("选中圈数值是:", circle.value);
@@ -1859,106 +1859,6 @@ function runIceMotor() {
 
 
 
-
-function getSelectedValue(name) {
-    const box = document.getElementById(name);
-    console.log("getSelectedValue ,reading value is:"+box.dataset.value)
-    return box.dataset.value;
-}
-
-function setSpeed(el,speedvalue){
-    const box = document.getElementById("speed");
-    box.dataset.value = speedvalue;
-    console.log("setting speed value"+speedvalue);
-
-    document.querySelectorAll('.speed_circle').forEach(item => {
-        item.classList.remove('speed_selected');
-    });
-
-    el.classList.add('speed_selected');
-    //updateSpeed(parseInt(speedvalue))
-}
-
-
-function setIceMotor(el,value){
-    const box = document.getElementById("icemotor");
-    box.dataset.value = value;
-    console.log("setting icemotor value:"+value);
-    console.log("原始值:", JSON.stringify(value));
-    console.log("数据值:", JSON.stringify(box.dataset.value));
-
-    document.querySelectorAll('.ice_circle').forEach(item => {
-        item.classList.remove('ice_selected');
-    });
-
-    el.classList.add('ice_selected');
-    //updateSpeed(parseInt(speedvalue))
-}
-
-
-function setIceMotorName(el,value){
-    const box = document.getElementById("icemotor_name");
-    box.dataset.value = value;
-    console.log("setting icemotor value:"+value);
-    console.log("原始值:", JSON.stringify(value));
-    console.log("数据值:", JSON.stringify(box.dataset.value));
-
-    document.querySelectorAll('.ice_circle_name').forEach(item => {
-        item.classList.remove('ice_name_selected');
-    });
-
-    el.classList.add('ice_name_selected');
-    //updateSpeed(parseInt(speedvalue))
-}
-
-function setPotnum(el,potnum){
-    const box = document.getElementById("potnum");
-    box.dataset.value = potnum;
-    console.log("setting potnum value"+potnum);
-
-    document.querySelectorAll('.potnum_circle').forEach(item => {
-        item.classList.remove('potnum_selected');
-    });
-
-    el.classList.add('potnum_selected');
-}
-
-function setFdPotnum(el,potnum){
-    const box = document.getElementById("feederpotnum");
-    box.dataset.value = potnum;
-    console.log("setting potnum value"+potnum);
-
-    document.querySelectorAll('.fd_potnum_circle').forEach(item => {
-        item.classList.remove('fd_potnum_selected');
-    });
-
-    el.classList.add('fd_potnum_selected');
-}
-
-function setCodiment(el,codiment){
-    const box = document.getElementById("codiment");
-    box.dataset.value = codiment;
-    console.log("setting codimentvalue value"+codiment);
-
-    document.querySelectorAll('.codiment_circle').forEach(item => {
-        item.classList.remove('codiment_selected');
-    });
-
-    el.classList.add('codiment_selected');
-}
-
-function setHeaterPotnum(el,potnum){
-    const box = document.getElementById("heaterpotnum");
-    box.dataset.value = potnum;
-    console.log("setting heaterpotnum value"+potnum);
-
-    document.querySelectorAll('.heaterpot_circle').forEach(item => {
-        item.classList.remove('heaterpot_selected');
-    });
-
-    el.classList.add('heaterpot_selected');
-}
-
 function updateSpeed(speedval) {
      // 获取 select 元素
         fetch('/dynamicSpeed', {
@@ -1981,48 +1881,6 @@ function updateSpeed(speedval) {
 }
 
 
-//初始化速度 
-document.addEventListener("DOMContentLoaded", () => {
-    const fifth = document.querySelectorAll('.speed_circle')[4];
-    
-    if (fifth) {
-        setSpeed(fifth, fifth.innerText.trim());
-    }
-
-    const firstel = document.querySelector('.potnum_circle'); //  就是第一个
-
-    if (firstel) {
-        setPotnum(firstel, firstel.innerText.trim());
-    }
-
-    const firstice = document.querySelector('.ice_circle'); //  就是第一个
-    if (firstice) {
-        setIceMotor(firstice, firstice.innerText.trim());
-    }
-
-    const firsticename = document.querySelector('.ice_circle_name'); //  就是第一个
-    if (firsticename) {
-        setIceMotorName(firsticename, "0");
-    }
-
-    const heaterpotnum = document.querySelector('.heaterpot_circle'); //  就是第一个
-    if (heaterpotnum) {
-        setHeaterPotnum(heaterpotnum,heaterpotnum.innerText.trim());
-    }
-
-    const fdpotnum = document.querySelector('.fd_potnum_circle'); //  就是第一个
-    if (fdpotnum) {
-        setFdPotnum(fdpotnum,fdpotnum.innerText.trim());
-    }
-
-    const codiment = document.querySelector('.codiment_circle'); //  就是第一个
-    if (codiment) {
-        setCodiment(codiment,'water');
-    }
-
-
-
-});
 //转换为具体电机和方向
 function getMotorInfo(potnum, directionstr){
      if(potnum == 1){

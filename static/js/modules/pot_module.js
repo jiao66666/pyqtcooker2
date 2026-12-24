@@ -35,7 +35,10 @@ export const potModule = {
             machineTimer: null,
             machineStartTime: null,
             machineStarted: false
-        }
+        },
+
+        selectedPotnum:1,
+        selectedCodiment:'water'
     },
 
     methods: {

@@ -176,25 +176,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 .jl{
    justify-content: start!important;
 }
-.speed_circle, .potnum_circle, .fd_potnum_circle, .ice_circle, .ice_circle_name, .icestorage_circle, .heaterpot_circle, .codiment_circle{
-    width:30px;
-    height:30px;
-    display:flex;
-    flex-flow:row nowrap;
-    align-items: center;
-    justify-content: center;
-    background-color: #EFEFEF;
-    border-radius:50%;
-    margin:0 5px;
-    font-size:12px;
-}
 
-.speed_selected, .potnum_selected, .fd_potnum_selected, .codiment_selected, .ice_selected, .ice_name_selected, .icestorage_selected, .heaterpot_selected{
-    background-color:#4B4F56!important;
-    color:#fff!important;
-    font-size:12px;
-    font-weight:600;
-}
 
 .function_container{
     display:flex;
