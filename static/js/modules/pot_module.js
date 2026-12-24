@@ -1,4 +1,4 @@
-const potModule = {
+export const potModule = {
     data: {
         heater: {
             power: 0,

@@ -1135,23 +1135,17 @@
     <!-- 1. 普通 JS 函数 -->
     <script src="{{ url_for('static', filename='js/functions/script.js') }}"></script>
     <script src="{{ url_for('static', filename='js/functions/trajectory.js') }}"></script>
-
-    <!-- 2. Vue -->
-    <script src="{{ url_for('static', filename='js/lib/vue.js') }}"></script>
-
-    <!-- 3. Vue 业务模块 -->
-    <script src="{{ url_for('static', filename='js/modules/command_module.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/modules/flavor_module.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/modules/ice_module.js') }}"></script>
-    <script src="{{ url_for('static', filename='js/modules/pot_module.js') }}"></script>
-
-    <!-- 4. 创建唯一 Vue 根实例 -->
-    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
-
-    <!-- WebSocket -->
-    <script src="{{ url_for('static', filename='js/services/websocket.js') }}"></script>
-
-    <!-- 页面初始化 -->
-    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <!-- 2. Vue 3：通过 importmap 提供模块映射 -->
+    <script type="importmap">
+    {
+        "imports": {
+            "vue": "{{ url_for('static', filename='js/lib/vue3.dev.js') }}"
+        }
+    }
+    </script>
+    <!-- 3. 创建唯一 Vue 根实例 -->
+    <script type="module" src="{{ url_for('static', filename='js/app.js') }}"></script>
+    <!-- 4. 页面初始化 -->
+    <script type="module" src="{{ url_for('static', filename='js/main.js') }}"></script>
 </body>
 </html>

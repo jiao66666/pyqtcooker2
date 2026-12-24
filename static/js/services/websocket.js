@@ -1,9 +1,8 @@
-// WebSocket 实例
 let ws;
 
-
 // WebSocket 初始化
-function setupWebSocket(url) {
+function setupWebSocket(url, app) {
+
     ws = new WebSocket(url);
 
     ws.onopen = () => {
@@ -68,10 +67,11 @@ function setupWebSocket(url) {
 }
 
 
-// 点击按钮启动 WebSocket 连接
-function startWebSocket() {
+// 对外公开
+export function startWebSocket(app) {
+
     if (!ws || ws.readyState === WebSocket.CLOSED) {
-        setupWebSocket('ws://192.168.31.188:8765');  // 如果 WebSocket 没有连接，才启动连接
+        setupWebSocket('ws://192.168.31.188:8765', app);
         console.log('WebSocket connection established');
     } else {
         console.log('WebSocket is already connected.');

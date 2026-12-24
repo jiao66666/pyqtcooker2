@@ -1,4 +1,4 @@
-const flavorModule = {
+export const flavorModule = {
 
     data: {
         seconds: "0.000",

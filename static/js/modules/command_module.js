@@ -1,5 +1,5 @@
 
-const commandModule = {
+export const commandModule = {
 
     data: {
 

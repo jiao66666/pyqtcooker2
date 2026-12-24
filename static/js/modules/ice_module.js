@@ -1,5 +1,5 @@
 
-const iceModule = {
+export const iceModule = {
 
     data: {
 
