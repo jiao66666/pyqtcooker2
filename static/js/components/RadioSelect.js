@@ -41,30 +41,8 @@ export const RadioSelect = {
 
     methods: {
         select(value) {
-            console.log("current value is:"+value)
+            console.log("current selected value:"+value)
             this.$emit('update:modelValue', value);
-        },
-
-        validateOptions() {
-            if (this.titles.length !== this.values.length) {
-                console.error(
-                    'radio-select：titles 和 values 数量必须一致'
-                );
-            }
         }
-    },
-
-    watch: {
-        titles() {
-            this.validateOptions();
-        },
-
-        values() {
-            this.validateOptions();
-        }
-    },
-
-    created() {
-        this.validateOptions();
     }
 };
