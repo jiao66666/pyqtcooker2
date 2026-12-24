@@ -15,6 +15,9 @@ const app = createRootApp({
     potModule
 });
 
+// 暴露给 HTML 内联事件使用
+window.app = app;
+
 window.addEventListener('load', () => {
     startWebSocket(app);
     initCommandPanel();
