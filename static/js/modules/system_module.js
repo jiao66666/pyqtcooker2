@@ -1,3 +1,4 @@
+let toastTimer = null;
 export const systemModule = {
     data: {
         selectedSpeed: 360,
