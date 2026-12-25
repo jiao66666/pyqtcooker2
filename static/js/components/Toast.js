@@ -26,7 +26,7 @@ export const Toast = {
                 { show: visible }
             ]"
         >
-            {{ message }}
+            \${ message }
         </div>
     `
 };
