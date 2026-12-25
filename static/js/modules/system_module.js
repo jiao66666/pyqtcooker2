@@ -33,7 +33,7 @@ export const systemModule = {
                     );
                 }
 
-                this.addMessage(data.message);
+                this.addMessage(data.message,2000,'success');
 
             } catch (error) {
                 console.error('Error:', error);
@@ -63,7 +63,7 @@ export const systemModule = {
                 //this.clearTrajectory();
             }
 
-            this.addMessage(data.message);
+            this.addMessage(data.message,2000,'success');
         },
 
         updateConnectStatus(title, type) {

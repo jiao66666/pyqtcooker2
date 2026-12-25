@@ -30,24 +30,24 @@
 
 /* 普通提示 */
 .toast-info {
-    background: #333;
-    color: #fff;
+    background: #333!important;
+    color: #fff!important;
 }
 
 /* 成功 */
 .toast-success {
-    background: #28a745;
-    color: #fff;
+    background: #28a745!important;
+    color: #fff!important;
 }
 
 /* 警告 */
 .toast-warning {
-    background: #ffc107;
-    color: #000;
+    background: #ffc107!important;
+    color: #000!important;
 }
 
 /* 错误 */
 .toast-error {
-    background: #dc3545;
-    color: #fff;
+    background: #dc3545!important;
+    color: #fff!important;
 }
