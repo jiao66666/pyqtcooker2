@@ -8,7 +8,7 @@
 }
 
 /* 默认 */
-.status-tag-default {
+.status-tag-default, .connect_status {
     background: #e5e7eb;
     color: #555;
 }

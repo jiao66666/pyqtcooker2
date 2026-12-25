@@ -29,10 +29,10 @@ function setupWebSocket(url, app) {
 
             } else if (item.type == "system_state") {
                 if (item.started) {
-                    updateConnectStatus("已使能", "connect_status_connected");
+                    app.updateConnectStatus("已使能", "connect_status_connected");
                     app.startMachineTime(item.start_time);
                 } else {
-                    updateConnectStatus("未使能", "connect_status");
+                    app.updateConnectStatus("未使能", "connect_status");
                     app.resetMachineTime();
                 }
 
@@ -40,13 +40,13 @@ function setupWebSocket(url, app) {
                 app.addReceive(item.msg);
 
             } else if (item.type == "ice_recovery_required") {
-                addMessage(item.info.message);
+                app.addMessage(item.info.message);
 
             } else if (item.type == "ice_storage_status_updated") {
                 app.setAllIceStorage(item.info.states);
 
             } else if (item.type == "system_message") {
-                addMessage(item.info.message);
+                app.addMessage(item.info.message);
 
             } else if (item.type == "heaterinfo") {
                 app.updateHeaterInfo(item.info);
