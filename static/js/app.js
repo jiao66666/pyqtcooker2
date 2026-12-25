@@ -1,5 +1,6 @@
 import { createApp } from 'vue';
 import { RadioSelect } from './components/RadioSelect.js'
+import { FeedbackDisplay } from './components/FeedbackDisplay.js';
 
 export function createRootApp({
     commonModule,
@@ -35,7 +36,8 @@ export function createRootApp({
 
     // 注册组件
     const components = [
-         RadioSelect
+         RadioSelect,
+         FeedbackDisplay
     ];
 
     components.forEach(component => {

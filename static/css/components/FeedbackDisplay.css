@@ -1,0 +1,16 @@
+ .fb_display{
+        display:flex;
+        flex-flow: column nowrap;
+        padding:0 5px;
+}
+
+.fb_display_row{
+    display:flex;
+    flex-flow:row nowrap;
+    align-items: center;
+    font-size:12px;
+}
+
+.fb_display_row label{
+    font-size:12px;
+}

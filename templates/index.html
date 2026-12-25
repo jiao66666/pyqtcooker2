@@ -45,59 +45,14 @@
             </div>
         </div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
-        <div class="fb_display" id="motor_status_1">
-           <div class= "fb_display_col_container">
-             <div class= "fb_display_col">
-                <div class="fb_display_row">
-                    <label>1号锅翻转电机:</label>
-                    <div>${ pot.motor.motor1_flip }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>1号锅水平电机:</label>
-                    <div>${ pot.motor.motor1_level }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>冰柜x电机:</label>
-                    <div>${ pot.motor.icemotor_x }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>冰柜z电机:</label>
-                    <div>${ pot.motor.icemotor_z }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>磁铁旋钮:</label>
-                    <div>${ pot.motor.icemotor_spin }</div>
-                </div>
-             </div>
-            <div class= "fb_display_col">
-                <div class="fb_display_row">
-                    <label>2号锅翻转电机:</label>
-                    <div>${ pot.motor.motor2_flip }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>2号锅水平电机:</label>
-                    <div>${ pot.motor.motor2_level }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>冰柜y电机:</label>
-                    <div>${ pot.motor.icemotor_y }</div>
-                </div>
-                <div class="fb_display_row">
-                    <label>冰柜门电机:</label>
-                    <div>${ pot.motor.icemotor_door }</div>
-                </div>
-            </div>    
-           </div>
-        </div>
+        <feedback-display :motor="pot.motor"></feedback-display>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
-        <div class="speed_container nopad">
-            <radio-select
-                :hint="'速度'"
-                :titles="['30', '60', '90','180','360','720','1800']"
-                :values="[30, 60, 90,180,360,720,1800]"
-                v-model="common.selectedSpeed"
-            />
-        </div>
+        <radio-select
+            :hint="'速度'"
+            :titles="['30', '60', '90','180','360','720','1800']"
+            :values="[30, 60, 90,180,360,720,1800]"
+            v-model="common.selectedSpeed"
+        />
         </div>  
     </div>
     <div class="tab-buttons">
