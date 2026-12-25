@@ -44,29 +44,39 @@ export const systemModule = {
 
         async disconnect() {
 
-            const response = await fetch('/disconnect', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify({})
-            });
-
-            const data = await response.json();
-
-            if (data.status === 'success') {
-
-                this.updateConnectStatus(
-                    '未使能',
-                    'connect_status'
-                );
-
-                //this.clearTrajectory();
+            // 二次确认
+            if (!confirm('确定要断开炒菜机连接吗？')) {
+                return;
             }
 
-            this.addMessage(data.message,2000,'success');
-        },
+            try {
+                const response = await fetch('/disconnect', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({})
+                });
 
+                const data = await response.json();
+
+                if (data.status === 'success') {
+
+                    this.updateConnectStatus(
+                        '未使能',
+                        'connect_status'
+                    );
+
+                    // this.clearTrajectory();
+                }
+
+                this.addMessage(data.message, 2000, 'success');
+
+            } catch (error) {
+                console.error('Disconnect error:', error);
+                this.addMessage('断开连接失败', 2000, 'error');
+            }
+        },
 
         // 停止所有电机
         async stopAll() {
