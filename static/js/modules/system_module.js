@@ -76,7 +76,6 @@ export const systemModule = {
                         'Content-Type': 'application/json'
                     },
                     body: JSON.stringify({
-                        boardtype: '1'  // 五轴板
                     })
                 });
 
@@ -94,7 +93,7 @@ export const systemModule = {
                 this.addMessage('Error starting motor.');
             }
         },
-        
+
         updateConnectStatus(title, type) {
             this.system.connectStatus.title = title;
             this.system.connectStatus.type = type;

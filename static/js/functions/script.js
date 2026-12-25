@@ -105,33 +105,6 @@ function updateConnectStatus(msg, newClass) {
 }
 
 
-//连接炒菜机串口
-function connect() {
-        fetch('/connect', {
-            method: 'POST', 
-            headers: {
-                'Content-Type': 'application/json'  
-            },
-            body: JSON.stringify({
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-            if(data.status === "success"){
-                updateConnectStatus("已使能","connect_status_connected");
-            }
-            addMessage(`${data.message}`);  // 将收到的消息保存并显示
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            addMessage("抛出异常");
-        });
-}
-
-//断开连接炒菜机串口
-function disconnect() {
-        showDisconnectConfirm();
-}
 
 
 //打开串口
@@ -225,88 +198,7 @@ function sendCom() {
 }
 
 
-function showDisconnectConfirm(){
 
-    document.getElementById(
-        "disconnectConfirm"
-    ).style.display="flex";
-
-}
-
-
-function hideDisconnectConfirm(){
-
-    document.getElementById(
-        "disconnectConfirm"
-    ).style.display="none";
-
-}
-
-
-
-function confirmDisconnect(){
-
-
-    hideDisconnectConfirm();
-
-
-    fetch('/disconnect', {
-
-        method:'POST',
-
-        headers:{
-            'Content-Type':'application/json'
-        },
-
-        body:JSON.stringify({
-
-        })
-
-    })
-
-
-    .then(response=>response.json())
-
-
-    .then(data=>{
-
-
-        if(data.status==="success"){
-
-            updateConnectStatus(
-                "未使能",
-                "connect_status"
-            );
-            clearTrajectory()
-        }
-
-
-        addMessage(
-            `${data.message}`
-        );
-
-
-    })
-
-
-    .catch(error=>{
-
-
-        console.error(
-            'Error:',
-            error
-        );
-
-
-        addMessage(
-            "Error disconnect motor."
-        );
-
-
-    });
-
-
-}
 
 
 function runTastMotor() {
@@ -653,31 +545,6 @@ function resetMotorPot(potnum) {
         });
 }
 
-
-
-
-
-function stopall() {
-     // 获取 select 元素
-        fetch('/stopall', {
-            method: 'POST', 
-            headers: {
-                'Content-Type': 'application/json'  
-            },
-            body: JSON.stringify({
-                boardtype: '1',  // 五轴板
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-              updateConnectStatus("未使能","connect_status");
-              addMessage(`${data.message}`);  // 将收到的消息保存并显示
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            addMessage("Error starting motor.");
-        });
-}
 
 
 function testMultiTaskabs() {
