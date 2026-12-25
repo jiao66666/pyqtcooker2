@@ -1,0 +1,32 @@
+.status-tag {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+}
+
+/* 默认 */
+.status-tag-default {
+    background: #e5e7eb;
+    color: #555;
+}
+
+/* 正常 */
+.status-tag-success, .connect_status_connected {
+    background: #d1fae5;
+    color: #047857;
+}
+
+/* 警告 */
+.status-tag-warning {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* 错误 */
+.status-tag-danger {
+    background: #fee2e2;
+    color: #dc2626;
+}

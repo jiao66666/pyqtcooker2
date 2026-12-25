@@ -2,6 +2,8 @@ import { createApp } from 'vue';
 import { RadioSelect } from './components/RadioSelect.js'
 import { FeedbackDisplay } from './components/FeedbackDisplay.js';
 import { JiaoButton } from './components/JiaoButton.js';
+import { StatusTag } from './components/StatusTag.js';
+import { Toast } from './components/Toast.js';
 
 export function createRootApp({
     systemModule,
@@ -27,7 +29,8 @@ export function createRootApp({
             ...potModule.methods,
             ...flavorModule.methods,
             ...commandModule.methods,
-            ...iceModule.methods
+            ...iceModule.methods,
+            ...systemModule.methods
         }
 
     });
@@ -39,7 +42,9 @@ export function createRootApp({
     const components = [
          RadioSelect,
          FeedbackDisplay,
-         JiaoButton
+         JiaoButton,
+         StatusTag,
+         Toast
     ];
 
     components.forEach(component => {

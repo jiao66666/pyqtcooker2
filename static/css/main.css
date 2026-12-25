@@ -1,4 +1,8 @@
 @import './components/RadioSelected.css';
 @import './components/FeedbackDisplay.css';
+@import './components/JiaoButton.css';
+@import './components/StatusTag.css';
+@import './components/Toast.css';
+
 @import './others/style.css';
 @import './others/tab.css';
