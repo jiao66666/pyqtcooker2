@@ -66,6 +66,35 @@ export const systemModule = {
             this.addMessage(data.message,2000,'success');
         },
 
+
+        // 停止所有电机
+        async stopAll() {
+            try {
+                const response = await fetch('/stopall', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        boardtype: '1'  // 五轴板
+                    })
+                });
+
+                const data = await response.json();
+
+                this.updateConnectStatus(
+                    '未使能',
+                    'connect_status'
+                );
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage('Error starting motor.');
+            }
+        },
+        
         updateConnectStatus(title, type) {
             this.system.connectStatus.title = title;
             this.system.connectStatus.type = type;
