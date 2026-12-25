@@ -415,7 +415,7 @@ function startMotor(potnum,directionstr) {
 
 
        // 获取 select 元素
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
         //console.log("选中速度值是:", speed);
         var motorObj = getMotorInfo(potnum,directionstr);
         if(motorObj == null){
@@ -501,7 +501,7 @@ function runMotorabs(directionstr) {
             return;
         }
 
-       var speed = window.app.common.selectedSpeed;
+       var speed = window.app.system.selectedSpeed;
        // console.log("选中速度值是:", speed);
        // 获取 select 元素
         var circle = document.getElementById("circlevalabs");
@@ -553,7 +553,7 @@ function resetMotor(potnum,directionstr) {
             console.log("获取电机信息失败");
             return;
         }
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
         fetch('/resetmotor', {
             method: 'POST', 
             headers: {
@@ -816,7 +816,7 @@ function goPos(postype) {
             return;
         }
 
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
        // console.log("选中速度值是:", speed);
      // 获取 select 元素
         fetch('/gopos', {
@@ -967,7 +967,7 @@ function resetIceMotor(positive) {
         console.log("motorid",motorid)
 
          // 获取 select 元素
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("获取参数positive:"+positive+"motorid:"+motorid)
         fetch('/resetIceMotor', {
@@ -998,7 +998,7 @@ function resetoldIceMotor(positive) {
         console.log("motorid",motorid)
 
          // 获取 select 元素
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("获取参数positive:"+positive+"motorid:"+motorid)
         fetch('/resetzeroPotmotor', {
@@ -1029,7 +1029,7 @@ function runlongIceMotor(positive) {
         console.log("motorid",motorid)
 
          // 获取 select 元素
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("获取参数positive:"+positive+"motorid:"+motorid)
 
@@ -1076,7 +1076,7 @@ function goInOutIceMotor(directionstr) {
          // 获取 select 元素
         var motorid =window.app.ice.selectedMotorid;
 
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("motorid:"+motorid)
 
@@ -1123,7 +1123,7 @@ function runlongoldIceMotor(direction) {
         var motorid = '0';
         console.log("motorid",motorid)
          // 获取 select 元素
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
         console.log("选中速度值是:", speed);
         console.log("direction:"+direction+"motorid:"+motorid)
         fetch('/runlong', {
@@ -1576,7 +1576,7 @@ function testIceMotorTask(actionname) {
 function testIceMotorTaskRepeat(actionname) {
           // 获取 select 元素
         var motorid = window.app.ice.selectedMotorid;
-        var speed = window.app.common.selectedSpeed;
+        var speed = window.app.system.selectedSpeed;
         var speedconstant = document.getElementById("circleice_speedconstant");
         var repeat = document.getElementById("circleice_valrepeat");
         var circle = document.getElementById("circleice_valabs");
@@ -1820,7 +1820,7 @@ function runIceMotor() {
        var motorid = window.app.ice.selectedMotorid;
        console.log("current motorid is:"+motorid)
 
-       var speed = window.app.common.selectedSpeed;
+       var speed = window.app.system.selectedSpeed;
 
         var circle = document.getElementById("circleice_valabs");
         console.log("选中圈数值是:", circle.value);

@@ -1,9 +1,10 @@
 import { createApp } from 'vue';
 import { RadioSelect } from './components/RadioSelect.js'
 import { FeedbackDisplay } from './components/FeedbackDisplay.js';
+import { JiaoButton } from './components/JiaoButton.js';
 
 export function createRootApp({
-    commonModule,
+    systemModule,
     commandModule,
     flavorModule,
     iceModule,
@@ -18,7 +19,7 @@ export function createRootApp({
                 flavor: flavorModule.data,
                 command: commandModule.data,
                 ice: iceModule.data,
-                common:commonModule.data
+                system:systemModule.data
             };
         },
 
@@ -37,7 +38,8 @@ export function createRootApp({
     // 注册组件
     const components = [
          RadioSelect,
-         FeedbackDisplay
+         FeedbackDisplay,
+         JiaoButton
     ];
 
     components.forEach(component => {

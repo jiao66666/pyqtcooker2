@@ -1,0 +1,13 @@
+.jiao-button{
+    background-color: #efefef;
+    color: #333;
+    display: flex;
+    flex-flow: row nowrap;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    padding: 5px;
+    font-size: 14px;
+    margin-right: 10px;
+    margin-top: 10px;
+}
