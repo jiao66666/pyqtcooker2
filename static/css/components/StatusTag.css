@@ -8,13 +8,13 @@
 }
 
 /* 默认 */
-.status-tag-default, .connect_status {
+.status-tag-default {
     background: #e5e7eb;
     color: #555;
 }
 
 /* 正常 */
-.status-tag-success, .connect_status_connected {
+.status-tag-success {
     background: #d1fae5;
     color: #047857;
 }
@@ -29,4 +29,24 @@
 .status-tag-danger {
     background: #fee2e2;
     color: #dc2626;
+}
+
+.connect_status{
+    font-size:12px;
+    font-weight: bold;
+    color:#909399;
+    margin-left:5px;
+    background-color: rgba(144,147,153,.1);
+    padding:5px;
+    border-radius:5px;
+}
+
+.connect_status_connected{
+    font-size:12px;
+    font-weight: bold;
+    color:#67c23a;
+    margin-left:5px;
+    background-color: rgba(103,194,58,.1);
+    padding:5px;
+    border-radius:5px;
 }

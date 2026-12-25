@@ -23,7 +23,7 @@
                     <div class="connect_word">
                         当前状态:
                     </div>
-                    <status-tag title="未使能" type="default" />
+                    <status-tag :title="system.connectStatus.title" :type="system.connectStatus.type" />
                 </div>
                 <div class="connectbtn_row nomb">
                     <jiao-button @click="connect">

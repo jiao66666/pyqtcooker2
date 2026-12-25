@@ -145,25 +145,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     color:#313B49;
     font-weight: bold;
 }
-.connect_status{
-    font-size:12px;
-    font-weight: bold;
-    color:#909399;
-    margin-left:5px;
-    background-color: rgba(144,147,153,.1);
-    padding:5px;
-    border-radius:5px;
-}
 
-.connect_status_connected{
-    font-size:12px;
-    font-weight: bold;
-    color:#67c23a;
-    margin-left:5px;
-    background-color: rgba(103,194,58,.1);
-    padding:5px;
-    border-radius:5px;
-}
 
 .speed_container, .potnum_containter, .ice_container, .ice_storage_container, .heaterpot_container,.fd_potnum_containter, .codiment_containter{
     display:flex;

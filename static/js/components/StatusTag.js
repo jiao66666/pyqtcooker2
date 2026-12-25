@@ -16,7 +16,7 @@ export const StatusTag = {
     template: `
         <div
             class="status-tag"
-            :class="'status-tag-' + type"
+            :class="type"
         >
             \${ title }
         </div>

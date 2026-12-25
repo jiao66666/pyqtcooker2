@@ -67,8 +67,8 @@ export const systemModule = {
         },
 
         updateConnectStatus(title, type) {
-            this.connectStatus.title = title;
-            this.connectStatus.type = type;
+            this.system.connectStatus.title = title;
+            this.system.connectStatus.type = type;
         },
 
         addMessage(message, duration = 2000, type = null) {
@@ -92,14 +92,14 @@ export const systemModule = {
                 }
             }
 
-            this.toast.message = message;
-            this.toast.type = type;
-            this.toast.visible = true;
+            this.system.toast.message = message;
+            this.system.toast.type = type;
+            this.system.toast.visible = true;
 
             clearTimeout(toastTimer);
 
             toastTimer = setTimeout(() => {
-                this.toast.visible = false;
+                this.system.toast.visible = false;
             }, duration);
         }
     }
