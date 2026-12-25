@@ -309,18 +309,7 @@ def stopall():
         return jsonify({"status": "fail","message": f"急停所有电机失败!{success5},{success6}"})
     
 
-@app.route('/initall', methods=['POST'])
-def initall():
-    print("所有电机恢复")
-    success = recovery_system(system)
-    success2,msg = system["stepmotorsmanager"].enable_all_motors()
-    if success and success2:
-        print("测试成功!")
-        runtime.set_all_enabled(True)
-        return jsonify({"status": "success","message": "初始化/恢复所有电机成功!"})
-    else:
-        print("测试失败!")
-        return jsonify({"status": "fail","message": msg})
+
         
 @app.route('/resetmotor', methods=['POST'])
 @require_enabled

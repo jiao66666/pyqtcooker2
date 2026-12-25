@@ -33,13 +33,9 @@ function addMessage(message) {
     const timestamp = new Date().toLocaleString();  // 获取当前时间戳
     messageHistory.unshift({ message, timestamp });  // 将新消息插入到历史记录的头部
     displayMessageHistory();  // 更新页面上显示的消息
-
-
        // 顶部提示
     showToast(message,3000);
 }
-
-
 
 
 let toastTimer = null;
@@ -96,15 +92,6 @@ function showToast(message, duration = 2000, type = null){
         toast.classList.remove("show");
     }, duration);
 }
-
-
-function updateConnectStatus(msg, newClass) {
-    var statusDiv = document.getElementById('connect_status');
-    statusDiv.textContent = msg;  // 更新内容为传入的 msg
-    statusDiv.className = newClass;  // 更新 class 为传入的 newClass
-}
-
-
 
 
 //打开串口
@@ -734,29 +721,6 @@ function enableall() {
 }
 
 
-
-
-function initall() {
-     // 获取 select 元素
-        fetch('/initall', {
-            method: 'POST', 
-            headers: {
-                'Content-Type': 'application/json'  
-            },
-            body: JSON.stringify({
-                boardtype: '1',  // 五轴板
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-              updateConnectStatus("已使能","connect_status_connected");
-              addMessage(``+data.message);  // 将收到的消息保存并显示
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            addMessage("Error starting motor.");
-        });
-}
 
 function testDC_command(command,pot,direction = 1) {
      var dc_speed = document.getElementById("dc_speed");
@@ -1890,7 +1854,7 @@ function clearPotCmdTop(pot){
 
 function clearStatusHistory() {
     messageHistory = [];
-    displayMessageHistory();
+    //displayMessageHistory();
 }
 
 
