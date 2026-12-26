@@ -12,6 +12,11 @@ export const JiaoButton = {
             default: 'default'
         },
 
+        classname: {
+            type: String,
+            default: ''
+        },
+
         disabled: {
             type: Boolean,
             default: false
@@ -31,6 +36,7 @@ export const JiaoButton = {
             :class="[
                 'jiao-button-' + size,
                 'jiao-button-' + type,
+                classname,
                 {
                     'is-block': block
                 }

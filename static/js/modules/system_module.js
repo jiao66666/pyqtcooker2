@@ -104,6 +104,28 @@ export const systemModule = {
                 this.addMessage('Error starting motor.');
             }
         },
+        
+        async closeWebview() {
+            try {
+                const response = await fetch('/closeWebview', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({})
+                });
+
+                const data = await response.json();
+
+                if (data.status === "success") {
+                    this.addMessage(data.message);
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("关闭窗口失败。");
+            }
+        },
 
         updateConnectStatus(title, type) {
             this.system.connectStatus.title = title;
