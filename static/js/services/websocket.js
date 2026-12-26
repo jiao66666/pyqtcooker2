@@ -36,9 +36,6 @@ function setupWebSocket(url, app) {
                     app.resetMachineTime();
                 }
 
-            } else if (item.type == "testdata") {
-                app.addReceive(item.msg);
-
             } else if (item.type == "ice_recovery_required") {
                 app.addMessage(item.info.message);
 

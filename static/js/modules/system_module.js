@@ -14,7 +14,11 @@ export const systemModule = {
         // 系统反馈消息
         messageHistory: [],
         nextMessageId: 1,
-        maxMessageHistory: 500
+        maxMessageHistory: 500,
+        // 命令历史
+        commandHistory: {
+            commandHistory: []
+        }
     },
 
     methods: {
@@ -196,6 +200,38 @@ export const systemModule = {
         // 清空消息
         clearMessageHistory() {
             this.system.messageHistory = [];
+        },
+        // 显示命令历史
+        addCommand(cmd, type) {
+            const now = new Date().toLocaleTimeString();
+
+            this.system.commandHistory.commandHistory.unshift({
+                timestamp: now,
+                message: (type == "send" ? "发送>>" : "接收<<") + cmd
+            });
+
+            if (this.system.commandHistory.commandHistory.length > 500) {
+                this.system.commandHistory.commandHistory.pop();
+            }
+        },
+        // 清空命令历史
+        clearHistory() {
+            this.system.commandHistory.commandHistory = [];
+        },
+        /**
+         * 获取当前时间
+         * 格式：09:58:21.235
+         */
+        getTimestamp() {
+
+            const now = new Date();
+
+            const h = String(now.getHours()).padStart(2, "0");
+            const m = String(now.getMinutes()).padStart(2, "0");
+            const s = String(now.getSeconds()).padStart(2, "0");
+            const ms = String(now.getMilliseconds()).padStart(3, "0");
+
+            return `${h}:${m}:${s}.${ms}`;
         },
     }
 };

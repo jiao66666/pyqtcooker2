@@ -8,7 +8,6 @@ import { JiaoInput } from './components/JiaoInput.js';
 
 export function createRootApp({
     systemModule,
-    commandModule,
     flavorModule,
     iceModule,
     potModule
@@ -20,7 +19,6 @@ export function createRootApp({
             return {
                 pot: potModule.data,
                 flavor: flavorModule.data,
-                command: commandModule.data,
                 ice: iceModule.data,
                 system:systemModule.data
             };
@@ -29,7 +27,6 @@ export function createRootApp({
         methods: {
             ...potModule.methods,
             ...flavorModule.methods,
-            ...commandModule.methods,
             ...iceModule.methods,
             ...systemModule.methods
         }

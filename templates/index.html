@@ -69,7 +69,6 @@
         <button onclick="showTab(9, this)">冰柜仓储</button>
         <button onclick="showTab(10, this)">研磨任务</button>
         <button onclick="showTab(11, this)">研磨仓储</button>
-        <button onclick="showTab(5, this)">数据测试区</button>
         <button onclick="showTab(6, this)">动作测试区</button>
     </div>
 
@@ -398,205 +397,6 @@
     </div>
 
     
-    <div id="tab5" class="tab-content">
-
-        <div id="command_debug" class="command-panel">
-
-            <!-- =========================
-                左侧：指令发送
-                ========================= -->
-            <div class="command-left">
-                <div class="companel_con">
-                  <div class="companel_top">指令发送测试</div>   
-
-                    <div class="tastmotorid_select_row">
-                        <label for="boardtype">主板类型:</label>
-                        <select id="boardtype" name="boardtype">
-                            <option value="stepmotor">步进电机板</option>
-                            <option value="spinmotor">DC锅旋转板</option>
-                            <option value="feedermotor">加料板</option>
-                            <option value="icemotor">冰柜板</option>
-                        </select>
-                    </div>
-                    <!-- 第一行：输入框 -->
-                    <div class="command-input-row">
-
-                        <input
-                            type="text"
-                            class="command-input"
-                            v-model="command.commandDebug.commandInput"
-                            placeholder="请输入所选主板指令..."
-                            @keyup.enter="sendCommand"
-                        >
-
-                    </div>
-
-
-                    <!-- 第二行：发送按钮 -->
-                    <div class="command-button-row">
-
-                        <button
-                            class="send-command-btn"
-                            @click="sendCommand"
-                        >
-                            发送指令
-                        </button>
-
-                    </div>
-                </div>
-
-                <div class="companel_con">
-                     <div class="companel_top">手动通讯测试</div>
-
-                     <div class="companel_row">
-                        <label for="comport">端口:</label>
-                        <select id="comport" name="comport">
-                            <option value="COM1">COM1</option>
-                            <option value="COM2">COM2</option>
-                            <option value="COM3">COM3</option>
-                            <option value="COM4">COM4</option>
-                            <option value="COM5">COM5</option>
-                            <option value="COM6">COM6</option>
-                            <option value="COM7">COM7</option>
-                            <option value="COM8">COM8</option>
-                            <option value="COM9">COM9</option>
-                            <option value="COM10">COM10</option>
-                            <option value="COM11">COM11</option>
-                            <option value="COM12">COM12</option>
-                        </select>
-
-                        <label for="baut">波特率:</label>
-                        <select id="baut" name="baut">
-                            <option value="9600">9600</option>
-                            <option value="19200">19200</option>
-                            <option value="115200">115200</option>
-                        </select>
-
-                        <button class="send-command-btn mt10 lightcolor" onclick="openCom()">
-                               打开
-                        </button>
-                         <button class="send-command-btn mt10 lightcolor" onclick="closeCom()">
-                               断开
-                        </button>
-                     </div>
-                     <div class="companel_input">
-                        <input class="input-classic force100" type="string" id="com_command" placeholder="请输入发送指令" />
-                     </div>
-                     <div class="companel_btn">
-                        <button class="send-command-btn mt10 lightcolor" onclick="sendCom()">
-                               发送
-                        </button>
-                     </div>
-                </div>
-
-            </div>
-
-
-            <!-- =========================
-                右侧：通信历史
-                ========================= -->
-            <div class="command-right">
-                <div class="clear_btn testdata_btn" onclick="app.clearHistory()">
-                    清空指令框
-                </div>
-
-                <div class="command-log">
-
-                    <!-- 没有记录 -->
-                    <div
-                        v-if="command.commandDebug.communicationHistory.length === 0"
-                        class="command-empty"
-                    >
-                        暂无通信记录
-                    </div>
-
-
-                    <!-- 通信记录 -->
-                    <div
-                        v-for="item in command.commandDebug.communicationHistory"
-                        :key="item.id"
-                        class="communication-item"
-                    >
-
-                        <!-- =====================
-                            发送
-                            ===================== -->
-                        <div class="communication-message send-message">
-
-                            <div class="message-header">
-
-                                <span class="message-type send-type">
-                                    ${ item.boardtype }发送 >>
-                                </span>
-
-                                <span class="message-time">
-                                    ${ item.send.timestamp }
-                                </span>
-
-                            </div>
-
-                            <div class="message-content">
-                                ${ item.send.message }
-                            </div>
-
-                        </div>
-
-
-                        <!-- =====================
-                            接收
-                            ===================== -->
-                        <div class="communication-message receive-message">
-
-                            <div class="message-header">
-
-                                <span class="message-type receive-type">
-                                    ${ item.boardtype }收到 <<
-                                </span>
-
-                                <span
-                                    v-if="item.receive"
-                                    class="message-time"
-                                >
-                                    ${ item.receive.timestamp }
-                                </span>
-
-                                <span
-                                    v-else
-                                    class="message-time waiting"
-                                >
-                                    等待返回...
-                                </span>
-
-                            </div>
-
-                            <div
-                                v-if="item.receive"
-                                class="message-content"
-                            >
-                                ${ item.receive.message }
-                            </div>
-
-                            <div
-                                v-else
-                                class="message-content waiting-content"
-                            >
-                                等待主板返回...
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-
     <div id="tab6" class="tab-content">
          <div class="actionpanel_con">
               <div class="actionpanel_title">电机动作测试区</div>
@@ -1019,7 +819,7 @@
             <div id="command_history" class="status-history">
                 <div
                     class="message"
-                    v-for="(msg, index) in command.commandHistory.commandHistory"
+                    v-for="(msg, index) in system.commandHistory.commandHistory"
                     :key="index"
                 >
                     <div class="timestamp">
@@ -1033,41 +833,6 @@
         </div>
     </div>
 
-
-
-
-    <div id="disconnectConfirm" class="confirm_mask">
-
-        <div class="confirm_box">
-
-            <div class="confirm_title">
-                关闭炒菜机
-            </div>
-
-
-            <div class="confirm_content">
-                确定要关闭炒菜机吗？<br>
-                当前运行任务可能会被终止。
-            </div>
-
-
-            <div class="confirm_buttons">
-
-                <button 
-                    class="confirm_cancel"
-                    onclick="hideDisconnectConfirm()">
-                    取消
-                </button>
-
-
-                <button 
-                    class="confirm_ok"
-                    onclick="confirmDisconnect()">
-                    确认关闭
-                </button>
-            </div>
-        </div>
-    </div>
     <div id="toastMessage" class="toast-message"></div>
     <toast
         :message="system.toast.message"
