@@ -136,7 +136,7 @@ export const iceModule = {
 
             if (storageId === null) {
                 console.warn("请先选择储位");
-                addMessage("请先选择储位");
+                this.addMessage("请先选择储位");
                 return;
             }
 
@@ -145,7 +145,7 @@ export const iceModule = {
 
             if (item.full) {
                 console.warn(`储位 ${storageId} 已被占用，不能放入`);
-                addMessage(`储位 ${storageId} 已被占用，不能放入`);
+                this.addMessage(`储位 ${storageId} 已被占用，不能放入`);
                 return;
             }
 
@@ -163,11 +163,11 @@ export const iceModule = {
             })
             .then(response => response.json())
             .then(data => {
-                addMessage(`` + data.message);
+                this.addMessage(`` + data.message);
             })
             .catch(error => {
                 console.error('Error:', error);
-                addMessage("Error starting motor.");
+                this.addMessage("Error starting motor.");
             });
         },
 
@@ -179,7 +179,7 @@ export const iceModule = {
 
             if (storageId === null) {
                 console.warn("请先选择储位");
-                addMessage("请先选择储位");
+                this.addMessage("请先选择储位");
                 return;
             }
 
@@ -188,7 +188,7 @@ export const iceModule = {
 
             if (!item.full) {
                 console.warn(`储位 ${storageId} 为空，不能取出`);
-                addMessage(`储位 ${storageId} 为空，不能取出`);
+                this.addMessage(`储位 ${storageId} 为空，不能取出`);
                 return;
             }
 
@@ -206,11 +206,11 @@ export const iceModule = {
             })
             .then(response => response.json())
             .then(data => {
-                addMessage(`` + data.message);
+                this.addMessage(`` + data.message);
             })
             .catch(error => {
                 console.error('Error:', error);
-                addMessage("Error starting motor.");
+                this.addMessage("Error starting motor.");
             });
         },
 
@@ -298,7 +298,7 @@ export const iceModule = {
 
             if (storageId === null) {
                 console.warn("请先选择研磨储位");
-                addMessage("请先选择储位");
+                this.addMessage("请先选择储位");
                 return;
             }
 
@@ -307,7 +307,7 @@ export const iceModule = {
 
             if (item.full) {
                 console.warn(`研磨储位 ${storageId} 已被占用，不能放入`);
-                addMessage(`研磨储位 ${storageId} 已被占用，不能放入`);
+                this.addMessage(`研磨储位 ${storageId} 已被占用，不能放入`);
                 return;
             }
 
@@ -325,11 +325,11 @@ export const iceModule = {
             })
             .then(response => response.json())
             .then(data => {
-                addMessage(`` + data.message);
+                this.addMessage(`` + data.message);
             })
             .catch(error => {
                 console.error('Error:', error);
-                addMessage("Error starting motor.");
+                this.addMessage("Error starting motor.");
             });
         },
 
@@ -341,7 +341,7 @@ export const iceModule = {
 
             if (storageId === null) {
                 console.warn("请先选择研磨储位");
-                addMessage("请先选择储位");
+                this.addMessage("请先选择储位");
                 return;
             }
 
@@ -350,7 +350,7 @@ export const iceModule = {
 
             if (!item.full) {
                 console.warn(`研磨储位 ${storageId} 为空，不能取出`);
-                addMessage(`研磨储位 ${storageId} 为空，不能取出`);
+                this.addMessage(`研磨储位 ${storageId} 为空，不能取出`);
                 return;
             }
 
@@ -368,11 +368,11 @@ export const iceModule = {
             })
             .then(response => response.json())
             .then(data => {
-                addMessage(`` + data.message);
+                this.addMessage(`` + data.message);
             })
             .catch(error => {
                 console.error('Error:', error);
-                addMessage("Error starting motor.");
+                this.addMessage("Error starting motor.");
             });
         }
 

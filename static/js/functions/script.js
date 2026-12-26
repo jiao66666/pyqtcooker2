@@ -1,98 +1,3 @@
-// 保存历史消息的数组
-let messageHistory = [];
-
-// 显示历史消息的函数
-function displayMessageHistory() {
-    const historyContainer = document.getElementById("status-history");
-    historyContainer.innerHTML = "";  // 清空历史消息区域
-
-    // 倒序显示消息：最新的消息在最上面
-    messageHistory.forEach(msg => {
-        const msgDiv = document.createElement("div");
-        msgDiv.classList.add("message");
-
-        const timestampDiv = document.createElement("div");
-        timestampDiv.classList.add("timestamp");
-        timestampDiv.textContent = msg.timestamp;
-
-        const messageDiv = document.createElement("div");
-        messageDiv.classList.add("message-text");
-        messageDiv.textContent = msg.message;
-
-        msgDiv.appendChild(timestampDiv);
-        msgDiv.appendChild(messageDiv);
-        historyContainer.appendChild(msgDiv);
-    });
-
-    // 确保滚动条始终位于顶部
-    historyContainer.scrollTop = 0;
-}
-
-// 记录收到的消息并显示
-function addMessage(message) {
-    const timestamp = new Date().toLocaleString();  // 获取当前时间戳
-    messageHistory.unshift({ message, timestamp });  // 将新消息插入到历史记录的头部
-    displayMessageHistory();  // 更新页面上显示的消息
-       // 顶部提示
-    showToast(message,3000);
-}
-
-
-let toastTimer = null;
-
-function showToast(message, duration = 2000, type = null){
-
-    // 如果没有手动指定type，则根据消息内容判断
-    if(type === null){
-
-        if(message.includes("错误") || message.includes("失败") || message.includes("异常")){
-            type = "error";
-        }
-        else if(message.includes("警告") || message.includes("注意")){
-            type = "warning";
-        }
-        else if(message.includes("成功") || message.includes("完成")){
-            type = "success";
-        }
-        else{
-            type = "info";
-        }
-    }
-
-    const toast = document.getElementById("toastMessage");
-
-    toast.textContent = message;
-
-    toast.className = "toast-message";
-
-    switch(type){
-        case "success":
-            toast.style.background = "#28a745";
-            break;
-
-        case "warning":
-            toast.style.background = "#ffc107";
-            toast.style.color = "#000";
-            break;
-
-        case "error":
-            toast.style.background = "#dc3545";
-            break;
-
-        default:
-            toast.style.background = "#333";
-            toast.style.color = "#fff";
-    }
-
-    clearTimeout(toastTimer);
-
-    toast.classList.add("show");
-
-    toastTimer = setTimeout(()=>{
-        toast.classList.remove("show");
-    }, duration);
-}
-
 
 function testDC_command(command,pot,direction = 1) {
      var dc_speed = document.getElementById("dc_speed");
@@ -132,11 +37,11 @@ function testDC_command(command,pot,direction = 1) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -155,11 +60,11 @@ function testaction(pot,action) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -186,11 +91,11 @@ function resetIceMotor(positive) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -217,11 +122,11 @@ function resetoldIceMotor(positive) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -264,11 +169,11 @@ function runlongIceMotor(positive) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -310,11 +215,11 @@ function goInOutIceMotor(directionstr) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -342,11 +247,11 @@ function runlongoldIceMotor(direction) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -368,11 +273,11 @@ function pauseoldIceMotor() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -392,11 +297,11 @@ function zeroIceMotor() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -414,11 +319,11 @@ function zeroIceMotorAll() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -438,11 +343,11 @@ function zeroIceMotorDC(motorid,status) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -459,11 +364,11 @@ function iceMotorParallelTest() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -537,11 +442,11 @@ function iceMotorTask(taskname) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -571,11 +476,11 @@ function iceMotorTask_SK(taskname) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -662,11 +567,11 @@ function iceMotorTaskByStep(taskname) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -683,11 +588,11 @@ function handleSetZero(motorid) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -705,11 +610,11 @@ function handleSetZero_BySelected() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -746,11 +651,11 @@ function testIceTrack() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -767,11 +672,11 @@ function testIceMotorTask(actionname) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -811,11 +716,11 @@ function testIceMotorTaskRepeat(actionname) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -840,11 +745,11 @@ function pauseIceMotor() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -862,11 +767,11 @@ function go_sk_pos() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -874,19 +779,19 @@ function go_sk_pos() {
 function runFeederTask() {
         var feederpotnum = window.app.pot.selectedPotnum;
         if(feederpotnum == "" || isNaN(feederpotnum)){
-            addMessage("请选择锅号");
+            window.app.addMessage("请选择锅号");
             return;
         }
 
         var codiment = window.app.pot.selectedCodiment;
         if(codiment == ""){
-            addMessage("请选择料瓶");
+            window.app.addMessage("请选择料瓶");
             return;
         }
 
         var pickupVol = document.getElementById("tastpickupvol");
         if(pickupVol.value == "" || isNaN(pickupVol.value) || parseInt(pickupVol.value)<=0){
-            addMessage("请输入要取的液体容量(ml)");
+            window.app.addMessage("请输入要取的液体容量(ml)");
             alert("请输入要取的液体容量!");
             return;
         }
@@ -905,11 +810,11 @@ function runFeederTask() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -930,11 +835,11 @@ function test_hotboard(cmd) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -954,11 +859,11 @@ function test_hotboard_func(cmd) {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -983,11 +888,11 @@ function repeat_sk_action() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -1008,11 +913,11 @@ function pauseIceMotorByid() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(``+data.message);  // 将收到的消息保存并显示
+             window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -1052,11 +957,11 @@ function runIceMotor() {
         })
         .then(response => response.json())
         .then(data => {
-             addMessage(`${data.message}`);  // 将收到的消息保存并显示
+             window.app.addMessage(`${data.message}`);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
@@ -1075,11 +980,11 @@ function updateSpeed(speedval) {
         })
         .then(response => response.json())
         .then(data => {
-              addMessage(``+data.message);  // 将收到的消息保存并显示
+              window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
         })
         .catch(error => {
             console.error('Error:', error);
-            addMessage("Error starting motor.");
+            window.app.addMessage("Error starting motor.");
         });
 }
 
