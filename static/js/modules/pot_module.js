@@ -304,6 +304,64 @@ export const potModule = {
             }
         },     
 
+        async testMultiTaskabs(potnum) {
+
+
+            const speed_level = this.pot.speed_level;
+            if (speed_level === "" || isNaN(speed_level) || parseInt(speed_level) <= 0) {
+                alert("请输入有效的水平移动速度值！");
+                return;
+            }
+
+            const speed_flip = this.pot.speed_flip;
+            if (speed_flip === "" || isNaN(speed_flip) || parseInt(speed_flip) <= 0) {
+                alert("请输入有效的翻转移动速度值！");
+                return;
+            }
+
+            
+            const execute_times = this.pot.exec_times;
+            if (execute_times === "" || isNaN(execute_times) || parseInt(execute_times) <= 0) {
+                alert("请输入执行次数！");
+                return;
+            }
+
+            console.log("选中水平移动速度值是:", speed_level);
+            console.log("选中翻转移动速度值是:", speed_flip);
+            console.log("执行次数是:", execute_times);
+
+            let api;
+
+            if(potnum==1){
+                api = '/testmultitaskabs'
+            }else{
+                api = '/testmultitaskabs2'
+            }
+
+            try {
+                const response = await fetch(api, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        speed_level: speed_level,
+                        speed_flip: speed_flip,
+                        repeat: execute_times
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("多任务绝对位置测试执行失败");
+            }
+        },
+
+
         //转换为具体电机和方向
         getMotorInfo(potnum, directionstr){
             if(potnum == 1){
