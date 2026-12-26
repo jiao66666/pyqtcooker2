@@ -1216,3 +1216,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
 .nopad{
     padding-top:0px!important;
 }
+
+.tagstyle{
+    min-width:0; max-width:100px;box-sizing:border-box;margin-right:5px;
+}

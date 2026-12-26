@@ -320,48 +320,49 @@
                 <label for="tastmotorovertime" class="input_tag">秒</label>
             </div>
             <div class="function_container">
-                <button class="fullwidth" onclick="runTastMotor()">限时打开</button>
-                <button onclick="longTastMotor(1); app.startFeederInfo()">持续打开</button>
-                <button onclick="longTastMotor(0); app.endFeederInfo()">持续关闭</button>
+                <jiao-button @click="runTastMotor()" :block="true">限时打开</jiao-button>
+                <jiao-button @click="longTastMotor(1)">持续打开</jiao-button>
+                <jiao-button @click="longTastMotor(0)">持续关闭</jiao-button>
             </div>
             <div class="temppanel sp10" id="feederinfo_app">
                     <div class="temptitle">运行时间:</div>
                     <div class="heatergrid feeder_txt">${ flavor.seconds }</div>
-                    <input
+                    <jiao-input
+                        label=""
+                        type="inline"
+                        classname="input-classic w60 tagstyle"
+                        placeholder="输入本次运行标签:"
                         type="text"
                         v-model="flavor.tag"
-                        placeholder="输入本次运行标签"
-                        style="min-width:0; max-width:100px;box-sizing:border-box;margin-right:5px;"
-                    >
-
-                    <button
-                        onclick="app.saveRecord()"
+                    ></jiao-input>
+                    <jiao-button
+                        @click="saveRecord()"
                         :disabled="flavor.isRunning || !flavor.pendingRecord"
                     >
                         保存
-                    </button>
-                    <button onclick="app.downloadRecords()" class="fr">
+                    </jiao-button>
+                    <jiao-button @click="downloadRecords()" class="fr">
                         下载
-                    </button>
+                    </jiao-button>
             </div>
             <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
             <div class="function_container">
-                <button onclick="longTastMotor_byid(1,'water',1); app.startFeederInfo()">1号锅水-开</button>
-                <button onclick="longTastMotor_byid(2,'water',1); app.startFeederInfo()">2号锅水-开</button>
-                <button onclick="longTastMotor_byid(1,'water',0); app.endFeederInfo()">1号锅水-关</button>
-                <button onclick="longTastMotor_byid(2,'water',0); app.endFeederInfo()">2号锅水-关</button>
-                <button onclick="longTastMotor_byid(1,'oil',1); app.startFeederInfo()">1号锅油-开</button>
-                <button onclick="longTastMotor_byid(2,'oil',1); app.startFeederInfo()">2号锅油-开</button>
-                <button onclick="longTastMotor_byid(1,'oil',0); app.endFeederInfo()">1号锅油-关</button>
-                <button onclick="longTastMotor_byid(2,'oil',0); app.endFeederInfo()">2号锅油-关</button>
-                <button onclick="longTastMotor_byid(1,'soy',1); app.startFeederInfo()">1号锅酱油-开</button>
-                <button onclick="longTastMotor_byid(2,'soy',1); app.startFeederInfo()">2号锅酱油-开</button>
-                <button onclick="longTastMotor_byid(1,'soy',0); app.endFeederInfo()">1号锅酱油-关</button>
-                <button onclick="longTastMotor_byid(2,'soy',0); app.endFeederInfo()">2号锅酱油-关</button>
-                <button onclick="longTastMotor_byid(1,'wine',1); app.startFeederInfo()">1号锅酒-开</button>
-                <button onclick="longTastMotor_byid(2,'wine',1); app.startFeederInfo()">2号锅酒-开</button>
-                <button onclick="longTastMotor_byid(1,'wine',0); app.endFeederInfo()">1号锅酒-关</button>
-                <button onclick="longTastMotor_byid(2,'wine',0); app.endFeederInfo()">2号锅酒-关</button>
+                <jiao-button @click="longTastMotor_byid(1,'water',1)">1号锅水-开</jiao-button>
+                <jiao-button @click="longTastMotor_byid(2,'water',1)">2号锅水-开</jiao-button>
+                <jiao-button @click="longTastMotor_byid(1,'water',0)">1号锅水-关</jiao-button>
+                <jiao-button @click="longTastMotor_byid(2,'water',0)">2号锅水-关</jiao-button>
+                <jiao-button @click="longTastMotor_byid(1,'oil',1)">1号锅油-开</jiao-button>
+                <jiao-button @click="longTastMotor_byid(2,'oil',1)">2号锅油-开</jiao-button>
+                <jiao-button @click="longTastMotor_byid(1,'oil',0)">1号锅油-关</jiao-button>
+                <jiao-button @click="longTastMotor_byid(2,'oil',0)">2号锅油-关</jiao-button>
+                <jiao-button @click="longTastMotor_byid(1,'soy',1)">1号锅酱油-开</jiao-button>
+                <jiao-button @click="longTastMotor_byid(2,'soy',1)">2号锅酱油-开</jiao-button>
+                <jiao-button @click="longTastMotor_byid(1,'soy',0)">1号锅酱油-关</jiao-button>
+                <jiao-button @click="longTastMotor_byid(2,'soy',0)">2号锅酱油-关</jiao-button>
+                <jiao-button @click="longTastMotor_byid(1,'wine',1)">1号锅酒-开</jiao-button>
+                <jiao-button @click="longTastMotor_byid(2,'wine',1)">2号锅酒-开</jiao-button>
+                <jiao-button @click="longTastMotor_byid(1,'wine',0)">1号锅酒-关</jiao-button>
+                <jiao-button @click="longTastMotor_byid(2,'wine',0)">2号锅酒-关</jiao-button>
             </div>
             <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
             <div class="flex_row">

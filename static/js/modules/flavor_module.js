@@ -12,6 +12,116 @@ export const flavorModule = {
     },
 
     methods: {
+        //长运行电机 开/关
+        async longTastMotor(status) {
+
+            const motorID = document.getElementById("tastmotorid").value;
+
+            if (motorID === "" || isNaN(motorID)) {
+                this.addMessage("请选择电机ID");
+                return;
+            }
+
+            try {
+                const response = await fetch('/longTastMotor', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        motorid: motorID,
+                        status: status
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+                if(status==1){
+                    this.startFeederInfo()
+                }else{
+                    this.endFeederInfo()
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("长时间电机运行操作失败");
+            }
+        },
+        //长运行电机 通过电机/开关
+        async longTastMotor_byid(potid, codiment, status) {
+
+            try {
+                const response = await fetch('/longTastMotor_byid', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        potid: potid,
+                        codiment: codiment,
+                        status: status
+                    })
+                });
+
+                const data = await response.json();
+
+                if(status==1){
+                    this.startFeederInfo()
+                }else{
+                    this.endFeederInfo()
+                }
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("指定电机运行操作失败");
+            }
+        },
+        
+        //限时运行电机
+        async runTastMotor() {
+
+            const motorID = document.getElementById("tastmotorid").value;
+
+            if (motorID === "" || isNaN(motorID)) {
+                this.addMessage("请选择电机ID");
+                return;
+            }
+
+            const overtime = document.getElementById("tastmotorovertime").value;
+
+            if (overtime === "" || isNaN(overtime) || parseInt(overtime) <= 0) {
+                this.addMessage("请输入持续时间");
+                alert("请输入持续时间!");
+                return;
+            }
+
+            console.log("motorid:", motorID, "time:", overtime);
+
+            try {
+                const response = await fetch('/runtastmotor', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        motorid: motorID,
+                        overtime: overtime
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("限时电机运行失败");
+            }
+        },
 
         // 开始计时
         startFeederInfo() {

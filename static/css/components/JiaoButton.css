@@ -8,12 +8,14 @@
     border-radius: 5px;
     padding: 5px;
     font-size: 14px;
-    margin-right: 10px;
-    margin-top: 10px;
 }
 
 .jiao-button svg{
     width: 15px;
     height: 15px;
     margin-right:3px;
+}
+
+.jiao-button.is-block {
+    flex:1 1 100%!important;
 }
