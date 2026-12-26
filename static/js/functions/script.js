@@ -278,60 +278,6 @@ function longTastMotor_byid(potid,codiment,status) {
 
 
 
-function runMotorabs(directionstr) {
-      
-        var potnum = window.app.pot.selectedPotnum;
-        if(potnum == "" || isNaN(potnum)){
-            addMessage("请选择锅号");
-            return;
-        }
-
-       var speed = window.app.system.selectedSpeed;
-       // console.log("选中速度值是:", speed);
-       // 获取 select 元素
-        var circle = document.getElementById("circlevalabs");
-        console.log("选中圈数值是:", circle.value);
-
-        if(circle.value == "" || isNaN(circle.value)){
-            alert("请输入有效的绝对位置值！");
-            return;
-        }
-
-        if(circle.value>8){
-            alert("绝对位置值不合法！");
-            return;
-        }
-
-        var motorObj = getMotorInfo(potnum,directionstr);
-        if(motorObj == null){
-            console.log("获取电机信息失败");
-            return;
-        }
-        fetch('/runabs', {
-            method: 'POST', 
-            headers: {
-                'Content-Type': 'application/json'  
-            },
-            body: JSON.stringify({
-                motorid: motorObj.motor,
-                direction: motorObj.direction,
-                circle: circle.value,
-                speed: speed,
-                potnum:potnum
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-             addMessage(`${data.message}`);  // 将收到的消息保存并显示
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            addMessage("Error starting motor.");
-        });
-}
-
-
-
 function testMultiTaskabs() {
       var speed_level = document.getElementById("speed_level");
         if(speed_level.value == "" || isNaN(speed_level.value) || parseInt(speed_level.value) <= 0){
@@ -459,41 +405,6 @@ function testMultiTaskabs2() {
             addMessage("Error starting motor.");
         });
 }
-
-function goPos(postype) {
-
-        var potnum = window.app.pot.selectedPotnum;
-        if(potnum == "" || isNaN(potnum)){
-            addMessage("请选择锅号");
-            return;
-        }
-
-        var speed = window.app.system.selectedSpeed;
-       // console.log("选中速度值是:", speed);
-     // 获取 select 元素
-        fetch('/gopos', {
-            method: 'POST', 
-            headers: {
-                'Content-Type': 'application/json'  
-            },
-            body: JSON.stringify({
-               potnum: potnum,
-               postype: postype,
-               speed: speed
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-              addMessage(``+data.message);  // 将收到的消息保存并显示
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            addMessage("Error starting motor.");
-        });
-}
-
-
-
 
 
 

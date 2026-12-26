@@ -266,6 +266,40 @@ export const potModule = {
             }
         },
 
+        // 锅移动到指定位置 
+        async goPos(postype) {
+
+            const potnum = this.pot.selectedPotnum;
+
+            if (potnum === "" || isNaN(potnum)) {
+                this.addMessage("请选择锅号");
+                return;
+            }
+
+            const speed = this.system.selectedSpeed;
+
+            try {
+                const response = await fetch('/gopos', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        potnum: potnum,
+                        postype: postype,
+                        speed: speed
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("移动到指定位置失败");
+            }
+        },     
 
         //转换为具体电机和方向
         getMotorInfo(potnum, directionstr){
