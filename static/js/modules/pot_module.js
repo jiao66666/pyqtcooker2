@@ -40,12 +40,14 @@ export const potModule = {
         selectedPotnum:1,
         selectedCodiment:'water',
         // 电机按键状态
-        motorPressed: {}
+        motorPressed: {},
+        //运行目标绝对圈数值
+        absCircle: 0
     },
 
     methods: {
 
-        // 启动电机
+        // 长运行启动电机
         async startMotor(potnum, directionstr) {
 
             const key = `${potnum}_${directionstr}`;
@@ -98,7 +100,7 @@ export const potModule = {
         },
 
 
-        // 停止电机
+        // 长运行暂停电机
         async pauseMotor(potnum, directionstr) {
 
             const key = `${potnum}_${directionstr}`;
@@ -144,7 +146,7 @@ export const potModule = {
             }
         },
 
-
+        //复位水平或者垂直电机
         async resetMotor(potnum, directionstr) {
 
             // 获取电机信息
@@ -181,6 +183,7 @@ export const potModule = {
             }
         },
 
+        //复位水平和垂直电机任务
         async resetMotorPot(potnum) {
 
             try {
@@ -203,6 +206,66 @@ export const potModule = {
                 this.addMessage("锅体电机复位失败");
             }
         },        
+
+        //绝对值移动 
+        async runMotorabs(directionstr) {
+
+            const potnum = this.pot.selectedPotnum;
+
+            if (potnum === "" || isNaN(potnum)) {
+                this.addMessage("请选择锅号");
+                return;
+            }
+
+            const speed = this.system.selectedSpeed;
+
+            const circle = this.pot.absCircle;
+
+            console.log("选中圈数值是:", circle);
+
+            if (circle === "" || isNaN(circle)) {
+                alert("请输入有效的绝对位置值！");
+                return;
+            }
+
+            if (Number(circle) > 8 || Number(circle) < 0) {
+                alert("绝对位置值不合法！");
+                return;
+            }
+
+            // 获取电机信息
+            const motorObj = this.getMotorInfo(potnum, directionstr);
+
+            if (motorObj == null) {
+                console.log("获取电机信息失败");
+                return;
+            }
+
+            try {
+                const response = await fetch('/runabs', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        motorid: motorObj.motor,
+                        direction: motorObj.direction,
+                        circle: circle,
+                        speed: speed,
+                        potnum: potnum
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("绝对位置电机运行失败");
+            }
+        },
+
 
         //转换为具体电机和方向
         getMotorInfo(potnum, directionstr){

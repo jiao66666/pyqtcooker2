@@ -176,13 +176,17 @@
                                         </div>
                                     </div>
                                     <hr style="border: 1px solid #ccc; width: 95%; margin: 2px auto;">
-                                    <div class="new_input_circle">
-                                        <label for="circles" class="input_tag">目标位置:</label>
-                                        <input class="input-classic w60" type="number" id="circlevalabs" placeholder="请输入目标的绝对位置数值" />
-                                    </div>
+                                    <jiao-input
+                                        label="目标位置:"
+                                        classname="input-classic w60"
+                                        id="circlevalabs"
+                                        placeholder="请输入目标的绝对位置数值"
+                                        type="number"
+                                        v-model="pot.absCircle"
+                                    ></jiao-input>
                                     <div class="new_function_container">
-                                        <button onclick="runMotorabs('left')">锅水平绝对移动</button>
-                                        <button onclick="runMotorabs('up')">锅绝对翻转移动</button>
+                                        <jiao-button @click="runMotorabs('left')">锅水平绝对移动</jiao-button>
+                                        <jiao-button @click="runMotorabs('up')">锅绝对翻转移动</jiao-button>
                                     </div>
                                     <hr style="border: 1px solid #ccc; width: 95%; margin: 2px auto;">
                                     <div class="new_function_container">

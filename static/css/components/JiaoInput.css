@@ -1,0 +1,13 @@
+/* 输入框组件默认两行布局 */
+.jiao-input {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding:5px;
+}
+
+/* inline 一行布局 */
+.jiao-input.layout-inline {
+    flex-direction: row;
+    align-items: center;
+}

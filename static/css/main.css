@@ -3,6 +3,7 @@
 @import './components/JiaoButton.css';
 @import './components/StatusTag.css';
 @import './components/Toast.css';
+@import './components/JiaoInput.css';
 
 @import './others/style.css';
 @import './others/tab.css';

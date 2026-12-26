@@ -4,6 +4,7 @@ import { FeedbackDisplay } from './components/FeedbackDisplay.js';
 import { JiaoButton } from './components/JiaoButton.js';
 import { StatusTag } from './components/StatusTag.js';
 import { Toast } from './components/Toast.js';
+import { JiaoInput } from './components/JiaoInput.js';
 
 export function createRootApp({
     systemModule,
@@ -44,7 +45,8 @@ export function createRootApp({
          FeedbackDisplay,
          JiaoButton,
          StatusTag,
-         Toast
+         Toast,
+         JiaoInput
     ];
 
     components.forEach(component => {

@@ -770,7 +770,6 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     width:50%;
     display: flex;
     flex-flow: column nowrap;
-    justify-content: end;
 }
 
 .new_input_container{
