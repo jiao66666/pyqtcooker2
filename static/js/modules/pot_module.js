@@ -144,6 +144,66 @@ export const potModule = {
             }
         },
 
+
+        async resetMotor(potnum, directionstr) {
+
+            // 获取电机信息
+            const motorObj = this.getMotorInfo(potnum, directionstr);
+
+            if (motorObj == null) {
+                console.log("获取电机信息失败");
+                return;
+            }
+
+            const speed = this.system.selectedSpeed;
+
+            try {
+                const response = await fetch('/resetmotor', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        motorid: motorObj.motor,
+                        direction: motorObj.direction,
+                        potnum: potnum,
+                        speed: speed
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("电机复位失败");
+            }
+        },
+
+        async resetMotorPot(potnum) {
+
+            try {
+                const response = await fetch('/resetmotorpot', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        potnum: potnum
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("锅体电机复位失败");
+            }
+        },        
+
         //转换为具体电机和方向
         getMotorInfo(potnum, directionstr){
             if(potnum == 1){
