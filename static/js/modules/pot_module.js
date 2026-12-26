@@ -42,7 +42,10 @@ export const potModule = {
         // 电机按键状态
         motorPressed: {},
         //运行目标绝对圈数值
-        absCircle: 0
+        absCircle: 0,
+        speed_level:360,
+        speed_flip:360,
+        exec_times: 1
     },
 
     methods: {

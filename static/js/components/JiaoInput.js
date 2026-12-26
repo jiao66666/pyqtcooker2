@@ -22,11 +22,6 @@ export const JiaoInput = {
             default: ''
         },
 
-        id: {
-            type: String,
-            default: ''
-        },
-
         placeholder: {
             type: String,
             default: ''
@@ -45,12 +40,11 @@ export const JiaoInput = {
             class="jiao-input"
             :class="'layout-' + layout"
         >
-            <label v-if="label" :for="id" class="input_tag">
+            <label v-if="label"  class="input_tag">
                 \${ label }
             </label>
 
             <input
-                :id="id"
                 :type="type"
                 :class="classname"
                 :value="modelValue"
