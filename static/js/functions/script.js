@@ -1649,13 +1649,6 @@ function clearPotCmdTop(pot){
 }
 
 
-
-function clearStatusHistory() {
-    messageHistory = [];
-    //displayMessageHistory();
-}
-
-
 function clearTrajectory(){
 
     if(window.trajectory){

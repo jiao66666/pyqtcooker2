@@ -468,6 +468,7 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     margin-left: auto;
     padding: 3px 10px;
     font-size: 10px;
+    border:none;
  }
 
  .trajectory_panel{

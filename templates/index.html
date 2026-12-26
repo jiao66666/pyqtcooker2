@@ -987,12 +987,12 @@
     <div class="prompt">控制台消息</div>
     <div class="history_con">
         <div class="clear_row">
-             <div class="clear_btn" onclick="clearStatusHistory()">
+             <jiao-button classname="clear_btn" @click="clearMessageHistory()">
                   清空
-             </div>
-             <div class="clear_btn" onclick="app.clearHistory()">
+             </jiao-button>
+             <jiao-button classname="clear_btn" @click="clearHistory()">
                   清空
-             </div>
+             </jiao-button>
         </div>
         <div class="history_row">
             <div id="status-history" class="status-history">
