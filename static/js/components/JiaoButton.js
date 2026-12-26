@@ -1,6 +1,6 @@
 export const JiaoButton = {
     name: 'jiao-button',
-
+    inheritAttrs: false,
     props: {
         size: {
             type: String,
@@ -42,6 +42,7 @@ export const JiaoButton = {
                 }
             ]"
             :disabled="disabled"
+            v-bind="$attrs"
             @click="$emit('click', $event)"
         >
             <slot></slot>

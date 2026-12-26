@@ -10,7 +10,11 @@ export const systemModule = {
             message: '',
             type: 'info',
             visible: false
-        }
+        },
+        // 系统反馈消息
+        messageHistory: [],
+        nextMessageId: 1,
+        maxMessageHistory: 500
     },
 
     methods: {
@@ -157,11 +161,41 @@ export const systemModule = {
             this.system.toast.type = type;
             this.system.toast.visible = true;
 
+            this.displayMessageHistory(message)
+
             clearTimeout(toastTimer);
 
             toastTimer = setTimeout(() => {
                 this.system.toast.visible = false;
             }, duration);
-        }
+        },
+        // ==============================
+        // 系统反馈消息
+        // ==============================
+        // 添加消息
+        displayMessageHistory(message) {
+
+            if (message === undefined || message === null) {
+                return;
+            }
+
+            this.system.messageHistory.unshift({
+                id: this.system.nextMessageId++,
+                timestamp: this.getTimestamp(),
+                message: String(message)
+            });
+
+            // 限制历史消息数量
+            if (this.system.messageHistory.length >
+                this.system.maxMessageHistory) {
+
+                this.system.messageHistory.pop();
+            }
+        },
+
+        // 清空消息
+        clearMessageHistory() {
+            this.system.messageHistory = [];
+        },
     }
 };

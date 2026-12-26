@@ -38,11 +38,137 @@ export const potModule = {
         },
 
         selectedPotnum:1,
-        selectedCodiment:'water'
+        selectedCodiment:'water',
+        // 电机按键状态
+        motorPressed: {}
     },
 
     methods: {
 
+        // 启动电机
+        async startMotor(potnum, directionstr) {
+
+            const key = `${potnum}_${directionstr}`;
+
+            console.log("start current key:" + key);
+
+            // 已经按下了，不重复启动
+            if (this.pot.motorPressed[key]) {
+                console.log("不用重复触发");
+                return;
+            }
+
+            this.pot.motorPressed[key] = true;
+
+            try {
+                // 获取选中速度
+                const speed = this.system.selectedSpeed;
+
+                // 获取电机信息
+                const motorObj = this.getMotorInfo(potnum, directionstr);
+
+                if (motorObj == null) {
+                    console.log("获取电机信息失败");
+                    this.pot.motorPressed[key] = false;
+                    return;
+                }
+
+                const response = await fetch('/runlong', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        motorid: motorObj.motor,
+                        direction: motorObj.direction,
+                        speed: speed
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("启动电机失败。");
+
+                this.pot.motorPressed[key] = false;
+            }
+        },
+
+
+        // 停止电机
+        async pauseMotor(potnum, directionstr) {
+
+            const key = `${potnum}_${directionstr}`;
+
+            console.log("【pause current key】:" + key);
+
+            // 没有按下，不重复停止
+            if (!this.pot.motorPressed[key]) {
+                console.log("不用重复触发");
+                return;
+            }
+
+            this.pot.motorPressed[key] = false;
+
+            try {
+
+                const motorObj = this.getMotorInfo(potnum, directionstr);
+
+                if (motorObj == null) {
+                    console.log("获取电机信息失败");
+                    return;
+                }
+
+                const response = await fetch('/pause', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        motorid: motorObj.motor
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.status === "success") {
+                    this.addMessage(data.message);
+                }
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("停止电机失败。");
+            }
+        },
+
+        //转换为具体电机和方向
+        getMotorInfo(potnum, directionstr){
+            if(potnum == 1){
+                if(directionstr == "up"){
+                    return { motor: 1, direction: 1 };
+                }else if(directionstr == "down"){
+                    return { motor: 1, direction: -1 };
+                }else if(directionstr == "left"){
+                    return { motor: 2, direction: 1 };
+                }else if(directionstr == "right"){
+                    return { motor: 2, direction: -1 };
+                }
+            }else if(potnum == 2){
+                if(directionstr == "up"){
+                    return { motor: 3, direction: -1 };
+                }else if(directionstr == "down"){
+                    return { motor: 3, direction: 1 };
+                }else if(directionstr == "left"){
+                    return { motor: 4, direction: 1 };
+                }else if(directionstr == "right"){
+                    return { motor: 4, direction: -1 };
+                }
+            }
+            return null
+        },
         // =================================================
         // 更新加热板数据
         // =================================================

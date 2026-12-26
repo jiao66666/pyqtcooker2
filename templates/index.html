@@ -78,52 +78,52 @@
     <div class="motor_container">
         <div class="motor">
             <div class="motor_row fcenter">
-                <button 
-                    onpointerdown="startMotor(1,'up')"
-                    onpointerup="pauseMotor(1,'up')"
-                >向内翻转</button>
+                <jiao-button 
+                    @pointerdown="startMotor(1,'up')"
+                    @pointerup="pauseMotor(1,'up')"
+                >向内翻转</jiao-button>
             </div>
             <div class="motor_row">
-                <button
-                    onpointerdown="startMotor(1,'left')"
-                    onpointerup="pauseMotor(1,'left')"
-                >向左移动</button>
+                <jiao-button
+                    @pointerdown="startMotor(1,'left')"
+                    @pointerup="pauseMotor(1,'left')"
+                >向左移动</jiao-button>
                 <div class="motor_tag">1号锅</div>
-                <button
-                    onpointerdown="startMotor(1,'right')"
-                    onpointerup="pauseMotor(1,'right')"
-                >向右移动</button>
+                <jiao-button
+                    @pointerdown="startMotor(1,'right')"
+                    @pointerup="pauseMotor(1,'right')"
+                >向右移动</jiao-button>
             </div>
             <div class="motor_row fcenter nomt10">
-                <button
-                    onpointerdown="startMotor(1,'down')"
-                    onpointerup="pauseMotor(1,'down')"
-                >向外翻转</button>
+                <jiao-button
+                    @pointerdown="startMotor(1,'down')"
+                    @pointerup="pauseMotor(1,'down')"
+                >向外翻转</jiao-button>
             </div>
         </div>
         <div class="motor bl">
             <div class="motor_row fcenter">
-                <button
-                    onpointerdown="startMotor(2,'up')"
-                    onpointerup="pauseMotor(2,'up')"
-                >向内翻转</button>
+                <jiao-button
+                    @pointerdown="startMotor(2,'up')"
+                    @pointerup="pauseMotor(2,'up')"
+                >向内翻转</jiao-button>
             </div>
             <div class="motor_row">
-                <button
-                    onpointerdown="startMotor(2,'left')"
-                    onpointerup="pauseMotor(2,'left')"
-                >向左移动</button>
+                <jiao-button
+                    @pointerdown="startMotor(2,'left')"
+                    @pointerup="pauseMotor(2,'left')"
+                >向左移动</jiao-button>
                 <div class="motor_tag">2号锅</div>
-                <button
-                    onpointerdown="startMotor(2,'right')"
-                    onpointerup="pauseMotor(2,'right')"
-                >向右移动</button>
+                <jiao-button
+                    @pointerdown="startMotor(2,'right')"
+                    @pointerup="pauseMotor(2,'right')"
+                >向右移动</jiao-button>
             </div>
             <div class="motor_row fcenter nomt10">
-                <button
-                    onpointerdown="startMotor(2,'down')"
-                    onpointerup="pauseMotor(2,'down')"
-                >向外翻转</button>
+                <jiao-button
+                    @pointerdown="startMotor(2,'down')"
+                    @pointerup="pauseMotor(2,'down')"
+                >向外翻转</jiao-button>
             </div>
         </div>
     </div>
@@ -995,7 +995,23 @@
              </div>
         </div>
         <div class="history_row">
-            <div id="status-history" class="status-history"></div> <!-- 用于显示历史消息 -->
+            <div id="status-history" class="status-history">
+
+                <div
+                    v-for="msg in system.messageHistory"
+                    :key="msg.id"
+                    class="message"
+                >
+                    <div class="timestamp">
+                        ${ msg.timestamp }
+                    </div>
+
+                    <div class="message-text">
+                        ${ msg.message }
+                    </div>
+                </div>
+
+            </div>
             <div id="command_history" class="status-history">
                 <div
                     class="message"

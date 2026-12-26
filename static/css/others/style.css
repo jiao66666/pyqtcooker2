@@ -22,6 +22,8 @@ html::-webkit-scrollbar, body::-webkit-scrollbar {
     border: 1px solid #ccc;
     padding: 10px;
     box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
 }
 
 .message {
