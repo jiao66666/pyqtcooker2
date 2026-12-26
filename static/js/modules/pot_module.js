@@ -45,7 +45,9 @@ export const potModule = {
         absCircle: 0,
         speed_level:360,
         speed_flip:360,
-        exec_times: 1
+        exec_times: 1,
+        //加热功率
+        heaterPower: 20,
     },
 
     methods: {
@@ -303,7 +305,7 @@ export const potModule = {
                 this.addMessage("移动到指定位置失败");
             }
         },     
-
+        //执行锅任务
         async testMultiTaskabs(potnum) {
 
 
@@ -358,6 +360,63 @@ export const potModule = {
             } catch (error) {
                 console.error('Error:', error);
                 this.addMessage("多任务绝对位置测试执行失败");
+            }
+        },
+
+        //执行加热板指令
+        async test_hotboard(cmd) {
+            const potnum = this.pot.selectedPotnum;
+            const power = this.pot.heaterPower;
+
+            console.log("heaterpotnum is :" + potnum+"power is:"+power);
+
+            try {
+                const response = await fetch('/test_hotboard', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        cmd: cmd,
+                        power: power,
+                        potnum: potnum
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("加热板操作失败");
+            }
+        },
+        //执行加热板附带功能 
+        async test_hotboard_func(cmd) {
+            const potnum = this.pot.selectedPotnum;
+
+            console.log("heaterpotnum is :" + potnum);
+
+            try {
+                const response = await fetch('/test_hotboard_func', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        cmd: cmd,
+                        potnum: potnum
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("加热板操作失败");
             }
         },
 

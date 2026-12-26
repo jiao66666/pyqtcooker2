@@ -1,0 +1,19 @@
+
+.jiao-select {
+    display: flex;
+    gap: 8px;
+}
+
+.jiao-select.layout-inline {
+    flex-direction: row;
+    align-items: center;
+}
+
+.jiao-select.layout-column {
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.jiao-select .select_tag {
+    white-space: nowrap;
+}
