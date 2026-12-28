@@ -294,30 +294,23 @@
     <div id="tab4" class="tab-content" >
         <div class="input_container">
             <div class="tastmotorid_select_row">
-                <label for="tastmotorid">加料电机号:</label>
-                <select id="tastmotorid" name="tastmotorid">
-                    <option value="1">1</option>
-                    <option value="2">2</option>
-                    <option value="3">3</option>
-                    <option value="4">4</option>
-                    <option value="5">5</option>
-                    <option value="6">6</option>
-                    <option value="7">7</option>
-                    <option value="8">8</option>
-                    <option value="9">9</option>
-                    <option value="10">10</option>
-                    <option value="11">11</option>
-                    <option value="12">12</option>
-                    <option value="13">13</option>
-                    <option value="14">14</option>
-                    <option value="15">15</option>
-                    <option value="16">16</option>
-                </select>
+                <jiao-select
+                    label="加料电机号:"
+                    classname="w100"
+                    :data="['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16']"
+                    :values="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]"
+                    v-model="flavor.selectedMotorid"
+                ></jiao-select>
             </div>
             <div class="input_circle">
-                <label for="tastmotorovertime" class="input_tag">持续时间:</label>
-                <input class="input-classic" type="number" id="tastmotorovertime" placeholder="请输入电机打开时间(秒)" value="10" />
-                <label for="tastmotorovertime" class="input_tag">秒</label>
+                <jiao-input
+                    label="持续时间"
+                    layout="inline"
+                    classname="input-classic w60 tagstyle"
+                    placeholder="请输入电机打开时间(秒):"
+                    type="number"
+                    v-model="flavor.runtime"
+                ></jiao-input>
             </div>
             <div class="function_container">
                 <jiao-button @click="runTastMotor()" :block="true">限时打开</jiao-button>

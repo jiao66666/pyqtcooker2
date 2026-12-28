@@ -8,14 +8,16 @@ export const flavorModule = {
         timer: null,
         startTime: 0,
         isRunning: false,
-        pendingRecord: false
+        pendingRecord: false,
+        selectedMotorid: 1,
+        runtime:10
     },
 
     methods: {
         //长运行电机 开/关
         async longTastMotor(status) {
 
-            const motorID = document.getElementById("tastmotorid").value;
+            const motorID = this.flavor.selectedMotorid;
 
             if (motorID === "" || isNaN(motorID)) {
                 this.addMessage("请选择电机ID");
@@ -84,14 +86,14 @@ export const flavorModule = {
         //限时运行电机
         async runTastMotor() {
 
-            const motorID = document.getElementById("tastmotorid").value;
+            const motorID = this.flavor.selectedMotorid;
 
             if (motorID === "" || isNaN(motorID)) {
                 this.addMessage("请选择电机ID");
                 return;
             }
 
-            const overtime = document.getElementById("tastmotorovertime").value;
+            const overtime = this.flavor.runtime;
 
             if (overtime === "" || isNaN(overtime) || parseInt(overtime) <= 0) {
                 this.addMessage("请输入持续时间");
