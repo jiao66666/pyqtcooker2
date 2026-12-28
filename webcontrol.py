@@ -1223,7 +1223,7 @@ def resetzeroPotmotor():
     success = False
 
     action_param = 'pot_resetboth'
-    success,msg = system["cookservice"].run_potmotor_cmd(int(motorid),action_param,{"direction":int(positive),'speed':int(int(speed)*90)})
+    success,msg = system["cookservice"].run_potmotor_cmd(int(motorid),action_param,{"direction":int(positive),'speed':int(speed)})
     
     if success :
         print("测试成功!")
