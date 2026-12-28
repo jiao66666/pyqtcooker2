@@ -302,40 +302,40 @@ def buildboards():
 def buildmotors(bus,boards):
     return {
         "stepmotor":{
-            POT_BACKUP_MOTOR: StepMotor("pot_backup_motor", 0, bus, boards["stepmotor"]),
-            POT1_FLIP_MOTOR: StepMotor("pot1_flip_motor", 1, bus, boards["stepmotor"]),
-            POT1_MOVE_MOTOR: StepMotor("pot1_move_motor", 2, bus, boards["stepmotor"]),
-            POT2_FLIP_MOTOR: StepMotor("pot2_flip_motor", 3, bus, boards["stepmotor"]),
-            POT2_MOVE_MOTOR: StepMotor("pot2_move_motor", 4, bus, boards["stepmotor"])
+            0: StepMotor("pot_backup_motor", 0, bus, boards["stepmotor"]),
+            1: StepMotor("pot1_flip_motor", 1, bus, boards["stepmotor"]),
+            2: StepMotor("pot1_move_motor", 2, bus, boards["stepmotor"]),
+            3: StepMotor("pot2_flip_motor", 3, bus, boards["stepmotor"]),
+            4: StepMotor("pot2_move_motor", 4, bus, boards["stepmotor"])
         },
         "feedermotor":{
-            FLAVORMOTOR1: FeederMotor("flavor_motor1", 1, bus, boards["feedermotor"]),
-            FLAVORMOTOR2: FeederMotor("flavor_motor2", 2, bus, boards["feedermotor"]),
-            FLAVORMOTOR3: FeederMotor("flavor_motor3", 3, bus, boards["feedermotor"]),
-            FLAVORMOTOR4: FeederMotor("flavor_motor4", 4, bus, boards["feedermotor"]),
-            FLAVORMOTOR5: FeederMotor("flavor_motor5", 5, bus, boards["feedermotor"]),
-            FLAVORMOTOR6: FeederMotor("flavor_motor6", 6, bus, boards["feedermotor"]),
-            FLAVORMOTOR7: FeederMotor("flavor_motor7", 7, bus, boards["feedermotor"]),
-            FLAVORMOTOR8: FeederMotor("flavor_motor8", 8, bus, boards["feedermotor"]),
-            FLAVORMOTOR9: FeederMotor("flavor_motor9", 9, bus, boards["feedermotor"]),
-            FLAVORMOTOR10: FeederMotor("flavor_motor10", 10, bus, boards["feedermotor"]),
-            FLAVORMOTOR11: FeederMotor("flavor_motor11", 11, bus, boards["feedermotor"]),
-            FLAVORMOTOR12: FeederMotor("flavor_motor12", 12, bus, boards["feedermotor"]),
-            FLAVORMOTOR13: FeederMotor("flavor_motor13", 13, bus, boards["feedermotor"]),
-            FLAVORMOTOR14: FeederMotor("flavor_motor14", 14, bus, boards["feedermotor"]),
-            FLAVORMOTOR15: FeederMotor("flavor_motor15", 15, bus, boards["feedermotor"]),
-            FLAVORMOTOR16: FeederMotor("flavor_motor16", 16, bus, boards["feedermotor"])
+            1: FeederMotor("flavor_motor1", 1, bus, boards["feedermotor"]),
+            2: FeederMotor("flavor_motor2", 2, bus, boards["feedermotor"]),
+            3: FeederMotor("flavor_motor3", 3, bus, boards["feedermotor"]),
+            4: FeederMotor("flavor_motor4", 4, bus, boards["feedermotor"]),
+            5: FeederMotor("flavor_motor5", 5, bus, boards["feedermotor"]),
+            6: FeederMotor("flavor_motor6", 6, bus, boards["feedermotor"]),
+            7: FeederMotor("flavor_motor7", 7, bus, boards["feedermotor"]),
+            8: FeederMotor("flavor_motor8", 8, bus, boards["feedermotor"]),
+            9: FeederMotor("flavor_motor9", 9, bus, boards["feedermotor"]),
+            10: FeederMotor("flavor_motor10", 10, bus, boards["feedermotor"]),
+            11: FeederMotor("flavor_motor11", 11, bus, boards["feedermotor"]),
+            12: FeederMotor("flavor_motor12", 12, bus, boards["feedermotor"]),
+            13: FeederMotor("flavor_motor13", 13, bus, boards["feedermotor"]),
+            14: FeederMotor("flavor_motor14", 14, bus, boards["feedermotor"]),
+            15: FeederMotor("flavor_motor15", 15, bus, boards["feedermotor"]),
+            16: FeederMotor("flavor_motor16", 16, bus, boards["feedermotor"])
         },
         "spinmotor":{
-            POT1_SPIN_MOTOR:SpinMotor("pot1_spin_motor", 0, bus, boards["spinmotor"]),
-            POT2_SPIN_MOTOR:SpinMotor("pot2_spin_motor", 1, bus, boards["spinmotor"])
+            0:SpinMotor("pot1_spin_motor", 0, bus, boards["spinmotor"]),
+            1:SpinMotor("pot2_spin_motor", 1, bus, boards["spinmotor"])
         },
         "icemotor":{
-            ICE_MOTOR_X: StepMotor("ice_motor_x", 0, bus, boards["icemotor"]),
-            ICE_MOTOR_DOOR: StepMotor("ice_motor_door", 1, bus, boards["icemotor"]),
-            ICE_MOTOR_Y: StepMotor("ice_motor_y", 2, bus, boards["icemotor"]),
-            ICE_MOTOR_Z: StepMotor("ice_motor_z", 3, bus, boards["icemotor"]),
-            ICE_MOTOR_SPIN: StepMotor("ice_motor_spin", 4, bus, boards["icemotor"])
+            0: StepMotor("ice_motor_0", 0, bus, boards["icemotor"]),
+            1: StepMotor("ice_motor_1", 1, bus, boards["icemotor"]),
+            2: StepMotor("ice_motor_2", 2, bus, boards["icemotor"]),
+            3: StepMotor("ice_motor_3", 3, bus, boards["icemotor"]),
+            4: StepMotor("ice_motor_4", 4, bus, boards["icemotor"])
         }
     }
 
