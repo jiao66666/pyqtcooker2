@@ -88,10 +88,10 @@ ICE_TESTED_SK_POS = 0    #当前开放的研磨测试位置
 
 
 ICE_MOTOR_X = 0          #冰柜x   正转向右
-ICE_MOTOR_DOOR = 1       #冰柜门  
+ICE_MOTOR_DOOR = 4       #冰柜门  
 ICE_MOTOR_Y = 2          #冰柜y   正转向左
-ICE_MOTOR_Z = 3          #冰柜z   正转向右
-ICE_MOTOR_SPIN = 4       #磁铁旋转器
+ICE_MOTOR_Z = 1          #冰柜z   正转向右
+ICE_MOTOR_SPIN = 3       #磁铁旋转器
 
 ICE_MOTOR_LIST = [ICE_MOTOR_X,ICE_MOTOR_DOOR,ICE_MOTOR_Y,ICE_MOTOR_Z,ICE_MOTOR_SPIN]
 
