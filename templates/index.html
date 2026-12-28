@@ -431,58 +431,75 @@
         </div>
         <div class="ice_container outlined pad5 mt5">   
             <div class="ice_container_col br">
-                <div class="new_input_circle">
-                    <label for="circle_speeconstant" class="input_tag">速度值:</label>
-                    <input class="input-classic w60" type="number" id="circleice_speedconstant" placeholder="请输入速度值" value="90"/>
-                </div>
-                <div class="new_input_circle">
-                    <label for="circleice_valabs" class="input_tag">目标位置:</label>
-                    <input class="input-classic w60" type="number" id="circleice_valabs" placeholder="请输入目标的绝对位置数值" />
-                </div>
+                <jiao-input
+                    label="速度值:"
+                    classname="input-classic w60"
+                    placeholder="请输入运行速度"
+                    type="number"
+                    v-model="ice.inputedSpeed"
+                ></jiao-input>
+                <jiao-input
+                    label="目标位置:"
+                    classname="input-classic w60"
+                    placeholder="请输入目标绝对值位置"
+                    type="number"
+                    v-model="ice.targetPos"
+                ></jiao-input>
             </div>  
             <div class="ice_container_col">
-                <div class="ice_btn" onclick="runIceMotor()">绝对值运行</div>
-                <div class="ice_btn mt10" onclick="zeroIceMotor()">冰柜电机限位运行</div>
+                <jiao-button classname="ice_btn" @click="runIceMotor()">绝对值运行</jiao-button>
+                <jiao-button classname="ice_btn mt10" @click="zeroIceMotor()">冰柜电机限位运行</jiao-button>
             </div>
         </div>   
 
         <div class="ice_btncon">
-            <div class="ice_btn" onpointerdown="goInOutIceMotor('in')"  onpointerup="pauseIceMotorByid()">冰柜电机回</div>
-            <div class="ice_btn" onpointerdown="goInOutIceMotor('out')" onpointerup="pauseIceMotorByid()">冰柜电机出</div>
-            <div class="ice_btn" onclick="zeroIceMotorDC(7,1)">冰柜旋转左吸开</div>
-            <div class="ice_btn" onclick="zeroIceMotorDC(7,0)">冰柜旋转左吸关</div>
-            <div class="ice_btn" onclick="zeroIceMotorDC(8,1)">冰柜旋转右吸开</div>
-            <div class="ice_btn" onclick="zeroIceMotorDC(8,0)">冰柜旋转右吸关</div>
-            <div class="ice_btn" onclick="zeroIceMotorDC(9,1)">冰柜研磨开</div>
-            <div class="ice_btn" onclick="zeroIceMotorDC(9,0)">冰柜研磨关</div>
+            <jiao-button classname="ice_btn" @pointerdown="goInOutIceMotor('in')"  @pointerup="pauseIceMotorByid">冰柜电机回</jiao-button>
+            <jiao-button classname="ice_btn" @pointerdown="goInOutIceMotor('out')" @pointerup="pauseIceMotorByid">冰柜电机出</jiao-button>
+            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(7,1)">冰柜旋转左吸开</jiao-button>
+            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(7,0)">冰柜旋转左吸关</jiao-button>
+            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(8,1)">冰柜旋转右吸开</jiao-button>
+            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(8,0)">冰柜旋转右吸关</jiao-button>
+            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(9,1)">冰柜研磨开</jiao-button>
+            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(9,0)">冰柜研磨关</jiao-button>
         </div>   
 
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
 
-       
         <div class="new_input_circle">
-            <label for="circleice_valrepeat" class="input_tag">执行次数:</label>
-            <input class="input-classic w60" type="number" id="circleice_valrepeat" placeholder="请输入想要执行次数" value= "1"/>
+            <jiao-input
+                label="执行次数:"
+                classname="input-classic w60"
+                placeholder="请输入想要执行次数"
+                type="number"
+                v-model="ice.repeat_times"
+            ></jiao-input>
         </div>
 
         <div class="ice_btncon">
-            <div class="ice_btn" onclick="resetIceMotor(1)">正转限位启动</div>
-            <div class="ice_btn" onclick="resetIceMotor(-1)">反转限位启动</div>
-            <div class="ice_btn" onpointerdown="runlongIceMotor(-1)"  onpointerup="pauseIceMotor()" >正转长运行</div>
-            <div class="ice_btn" onpointerdown="runlongIceMotor(1)" onpointerup="pauseIceMotor()" >反转长运行</div>
-            <div class="ice_btn fullwidth" onclick="pauseIceMotor()">暂停运行</div>
-            <div class="ice_btn" onclick="testIceMotorTask('test_ice_hello')">测试冰柜连续动作1</div>
-            <div class="ice_btn" onclick="testIceMotorTask('test_ice_moveall')">测试冰柜连续动作2</div>
-            <div class="ice_btn" onclick="testIceMotorTaskRepeat('icemotor_repeat_cycle')">执行重复动作</div>
-            <div class="ice_btn" onclick="handleSetZero(4)">磁铁旋转手动归零</div>
+            <jiao-button classname="ice_btn" @click="resetIceMotor(1)">正转限位启动</jiao-button>
+            <jiao-button classname="ice_btn" @click="resetIceMotor(-1)">反转限位启动</jiao-button>
+            <jiao-button classname="ice_btn" @pointerdown="runlongIceMotor(-1)"  @pointerup="pauseIceMotor" >正转长运行</jiao-button>
+            <jiao-button classname="ice_btn" @pointerdown="runlongIceMotor(1)" @pointerup="pauseIceMotor" >反转长运行</jiao-button>
+            <jiao-button classname="ice_btn fullwidth" @click="pauseIceMotor()">暂停运行</jiao-button>
+            <jiao-button classname="ice_btn" @click="testIceMotorTask('test_ice_hello')">测试冰柜连续动作1</jiao-button>
+            <jiao-button classname="ice_btn" @click="testIceMotorTask('test_ice_moveall')">测试冰柜连续动作2</jiao-button>
+            <jiao-button classname="ice_btn" @click="testIceMotorTaskRepeat('icemotor_repeat_cycle')">执行重复动作</jiao-button>
+            <jiao-button classname="ice_btn" @click="handleSetZero(4)">磁铁旋转手动归零</jiao-button>
         </div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
         <div class="new_input_circle">
-            <label for="testrepeat_target" class="input_tag">目标值:</label>
-            <input class="input-classic w60" type="number" id="testrepeat_target" placeholder="请输入重复目标" value= "1"/>
+            <jiao-input
+                label="目标值:"
+                classname="input-classic w60"
+                placeholder="请输入重复目标"
+                type="number"
+                v-model="ice.repeat_target"
+            ></jiao-input>
         </div>
-        <div class="ice_btn" onclick="handleSetZero_BySelected()">手动设零</div>
-        <div class="ice_btn" onclick="testIceTrack()">重复运行</div>
+        <div class="ice_btncon">
+            <jiao-button classname="ice_btn" @click="handleSetZero_BySelected">手动设零</jiao-button>
+            <jiao-button classname="ice_btn" @click="testIceTrack">重复运行</jiao-button>
+        </div>
     </div> 
 
 
