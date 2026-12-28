@@ -20,8 +20,10 @@ ICE_STORAGE_SK_TYPE = "ice_storage_sk" #冰柜研磨存取类型
 BOARDTYPE_FEEDER = 11     # 加料板 
 BOARDTYPE_STEP = 22       # 锅步进板
 BOARDTYPE_SPIN = 33       # 旋转板
-BOARDTYPE_ICE  = 4        # 冰柜步进板
-BOARDTYPE_HEAT = 1        # 加热板1 江信
+
+BOARDTYPE_ICE_DC  = 3        # 冰柜DC板(主要是左磁吸，右磁吸)
+BOARDTYPE_ICE     = 4        # 冰柜步进板
+BOARDTYPE_HEAT    = 1        # 加热板1 江信
 
 
 POT1_FAN  = 9
