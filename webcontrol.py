@@ -623,7 +623,7 @@ def resetIceMotor():
     success = False
 
     action_param ="resetboth"
-    success,msg = system["iceservice"].run_icmotor_cmd(int(motorid),action_param,{"speed": int(int(speed)*90),"direction":int(positive)})
+    success,msg = system["iceservice"].run_icmotor_cmd(int(motorid),action_param,{"speed": int(speed),"direction":int(positive)})
     
     if success :
         print("测试成功!")
