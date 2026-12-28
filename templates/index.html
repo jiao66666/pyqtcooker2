@@ -268,27 +268,39 @@
 
     <div id="tab3" class="tab-content" >
         <div class="input_circle">
-            <label for="circles" class="input_tag fixwidth_label120">旋转速度(转/秒):</label>
-            <input class="input-classic" type="number" id="dc_speed" placeholder="请输入旋转速度" value="1000"/>
+            <jiao-input
+                    label="旋转速度(转/秒):"
+                    layout="inline"
+                    classname="input-classic w60 tagstyle"
+                    placeholder="请输入旋转速度"
+                    type="number"
+                    v-model="pot.dcSpeed"
+            ></jiao-input>
         </div>
         <div class="input_circle">
-            <label for="circles" class="input_tag fixwidth_label120">旋转持续时长(毫秒):</label>
-            <input class="input-classic" type="number" id="dc_time" placeholder="请输入持续时长" value="5000"/>
+            <jiao-input
+                    label="旋转持续时长(毫秒):"
+                    layout="inline"
+                    classname="input-classic w60 tagstyle"
+                    placeholder="请输入持续时长"
+                    type="number"
+                    v-model="pot.dcTime"
+            ></jiao-input>
         </div>        
         <div class="function_container">
-            <button onclick="testDC_command('longrun',1,1)">1号锅长转测试正向</button>
-            <button onclick="testDC_command('longrun',2,1)">2号锅长转测试正向</button>
-            <button onclick="testDC_command('longrun',1,-1)">1号锅长转测试反向</button>
-            <button onclick="testDC_command('longrun',2,-1)">2号锅长转测试反向</button>
-            <button onclick="testDC_command('run',1,1)">1号锅正常转测试正向</button>
-            <button onclick="testDC_command('run',2,1)">2号锅正常转测试正向</button>
-            <button onclick="testDC_command('run',1,-1)">1号锅正常转测试反向</button>
-            <button onclick="testDC_command('run',2,-1)">2号锅正常转测试反向</button>
-            <button onclick="testDC_command('stop',1)">1号锅停止测试</button>
-            <button onclick="testDC_command('stop',2)">2号锅停止测试</button>
-            <button onclick="testDC_command('speed',1)">1号锅速度设置</button>
-            <button onclick="testDC_command('speed',2)">2号锅速度设置</button>
-            <button onclick="testDC_command('speedall',2)">1-2号锅速度批量设置</button>
+            <jiao-button @click="testDC_command('longrun',1,1)">1号锅长转测试正向</jiao-button>
+            <jiao-button @click="testDC_command('longrun',2,1)">2号锅长转测试正向</jiao-button>
+            <jiao-button @click="testDC_command('longrun',1,-1)">1号锅长转测试反向</jiao-button>
+            <jiao-button @click="testDC_command('longrun',2,-1)">2号锅长转测试反向</jiao-button>
+            <jiao-button @click="testDC_command('run',1,1)">1号锅正常转测试正向</jiao-button>
+            <jiao-button @click="testDC_command('run',2,1)">2号锅正常转测试正向</jiao-button>
+            <jiao-button @click="testDC_command('run',1,-1)">1号锅正常转测试反向</jiao-button>
+            <jiao-button @click="testDC_command('run',2,-1)">2号锅正常转测试反向</jiao-button>
+            <jiao-button @click="testDC_command('stop',1)">1号锅停止测试</jiao-button>
+            <jiao-button @click="testDC_command('stop',2)">2号锅停止测试</jiao-button>
+            <jiao-button @click="testDC_command('speed',1)">1号锅速度设置</jiao-button>
+            <jiao-button @click="testDC_command('speed',2)">2号锅速度设置</jiao-button>
+            <jiao-button @click="testDC_command('speedall',2)">1-2号锅速度批量设置</jiao-button>
         </div>
     </div>    
     <div id="tab4" class="tab-content" >

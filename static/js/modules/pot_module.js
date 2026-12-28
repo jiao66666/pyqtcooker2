@@ -50,9 +50,61 @@ export const potModule = {
         exec_times: 1,
         //加热功率
         heaterPower: 20,
+        //旋转速度和时长
+        dcSpeed:1000,
+        dcTime:5000
     },
 
     methods: {
+
+        // 直流电机测试控制
+        async testDC_command(command, pot, direction = 1) {
+
+            const dc_speed = this.pot.dcSpeed;
+            const dc_time = this.pot.dcTime;
+
+            if (dc_speed === "" || isNaN(dc_speed) || Number(dc_speed) <= 0) {
+                alert("请输入有效的速度！");
+                return;
+            }
+
+            if (dc_time === "" || isNaN(dc_time) || Number(dc_time) <= 0) {
+                alert("请输入有效的持续时间！");
+                return;
+            }
+
+            if (Number(dc_speed) > 3000) {
+                alert("超出最大有效速度！");
+                return;
+            }
+
+            console.log("选中速度值是:", dc_speed);
+            console.log("选中持续时间是:", dc_time);
+
+            try {
+                const response = await fetch('/testdc_command', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        dc_speed: dc_speed,
+                        dc_time: dc_time,
+                        command: command,
+                        pot: pot,
+                        direction: direction
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("Error starting motor.");
+            }
+        },        
 
         // 长运行启动电机
         async startMotor(potnum, directionstr) {
