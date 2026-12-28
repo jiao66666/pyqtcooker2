@@ -322,7 +322,7 @@
                     <div class="heatergrid feeder_txt">${ flavor.seconds }</div>
                     <jiao-input
                         label=""
-                        type="inline"
+                        layout="inline"
                         classname="input-classic w60 tagstyle"
                         placeholder="输入本次运行标签:"
                         type="text"
@@ -380,12 +380,17 @@
             </div>
 
             <div class="input_circle">
-                <label for="tastpickupvol" class="input_tag">取出:</label>
-                <input class="input-classic" type="number" id="tastpickupvol" placeholder="请输入要取的量" value="10" />
-                <label for="tastpickupvol" class="input_tag">ml</label>
+                <jiao-input
+                    label="取出"
+                    layout="inline"
+                    classname="input-classic w60 tagstyle"
+                    placeholder="请输入要取的量(ml):"
+                    type="number"
+                    v-model="pot.pickupVol"
+                ></jiao-input>
             </div>
             <div class="function_container">
-                <button class="fullwidth" onclick="runFeederTask()">执行</button>
+                <jiao-button classname="fullwidth" @click="runFeederTask()">执行</jiao-button>
             </div>
         </div>
     </div>

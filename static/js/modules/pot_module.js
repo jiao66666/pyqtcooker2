@@ -39,6 +39,8 @@ export const potModule = {
 
         selectedPotnum:1,
         selectedCodiment:'water',
+        pickupVol:10,
+
         // 电机按键状态
         motorPressed: {},
         //运行目标绝对圈数值

@@ -14,6 +14,55 @@ export const flavorModule = {
     },
 
     methods: {
+        // 执行液体投料任务
+        async runFeederTask() {
+
+            const feederpotnum = this.pot.selectedPotnum;
+
+            if (feederpotnum === "" || isNaN(feederpotnum)) {
+                this.addMessage("请选择锅号");
+                return;
+            }
+
+            const codiment = this.pot.selectedCodiment;
+
+            if (codiment === "") {
+                this.addMessage("请选择料瓶");
+                return;
+            }
+
+            const pickupVol = this.pot.pickupVol;
+
+            if (pickupVol === "" || isNaN(pickupVol) || parseInt(pickupVol) <= 0) {
+                this.addMessage("请输入要取的液体容量(ml)");
+                alert("请输入要取的液体容量!");
+                return;
+            }
+
+            console.log('current params is :', pickupVol, feederpotnum, codiment);
+
+            try {
+                const response = await fetch('/runFeederTask', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        pickupvol: pickupVol,
+                        potnum: feederpotnum,
+                        codiment: codiment
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(data.message);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("Error starting motor.");
+            }
+        },
         //长运行电机 开/关
         async longTastMotor(status) {
 
