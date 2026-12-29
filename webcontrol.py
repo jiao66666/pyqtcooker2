@@ -316,6 +316,7 @@ def stopall():
     success4 = system["icemotorsmanager"].stop_all_motors()
     success5 = system["icemotorsmanager"].reset_home_all()
     success6 = system["feedermotorsmanager"].stop_all_motors()
+    success7 = system["icedcmanager"].stop_all_motors()
     set_system_dirty(system,True)
     set_system_state(system,"EMERGENCY")
     runtime.set_all_enabled(False)
@@ -325,7 +326,7 @@ def stopall():
         "ESTOP_TRIGGERED",
         {}
     )
-    if success1 and success2 and success3 and success4 and success5 and success6 :
+    if success1 and success2 and success3 and success4 and success5 and success6 and success7:
         print("测试成功!")
         return jsonify({"status": "success","message": "急停所有电机成功!"})
     else:

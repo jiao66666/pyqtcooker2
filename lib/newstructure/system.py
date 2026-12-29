@@ -104,6 +104,7 @@ def build_system():
         "feedermotorsmanager":motors_manager["feeder"],
         "spinmotorsmanager":motors_manager["spin"],
         "icemotorsmanager":motors_manager["ice"],
+        "icedcmanager":motors_manager["icedc"],
         "heatermotorsmanager":motors_manager["heater"],
         "potmockmotor":potmockmotor,
         "icemockmotor":icemockmotor,
@@ -164,6 +165,7 @@ def shutdown_device(system):
     system["icemotorsmanager"].stop_all_motors()
     system["spinmotorsmanager"].stop_all_motors()
     system["feedermotorsmanager"].stop_all_motors()
+    system["icedcmanager"].stop_all_motors()
     system["heatermotorsmanager"].switch("off")
 
     system["pots"][1].reset()
@@ -210,7 +212,10 @@ def shutdown_system(system):
         if "feedermotorsmanager" in system:   
             system["feedermotorsmanager"].stop_all_motors()
         if "heatermotorsmanager" in system:
-            system["heatermotorsmanager"].switch("off")    
+            system["heatermotorsmanager"].switch("off")   
+        if "icedcmanager" in system:
+            system["icedcmanager"].stop_all_motors() 
+                
     except Exception as e:
         print(f"停止电机失败: {e}")
 
