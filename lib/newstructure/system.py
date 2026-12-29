@@ -302,11 +302,11 @@ def buildboards():
 def buildmotors(bus,boards):
     return {
         "stepmotor":{
-            0: StepMotor("pot_backup_motor", 0, bus, boards["stepmotor"]),
-            1: StepMotor("pot1_flip_motor", 1, bus, boards["stepmotor"]),
-            2: StepMotor("pot1_move_motor", 2, bus, boards["stepmotor"]),
-            3: StepMotor("pot2_flip_motor", 3, bus, boards["stepmotor"]),
-            4: StepMotor("pot2_move_motor", 4, bus, boards["stepmotor"])
+            0: StepMotor("pot_motor_0", 0, bus, boards["stepmotor"]),
+            1: StepMotor("pot_motor_1", 1, bus, boards["stepmotor"]),
+            2: StepMotor("pot_motor_2", 2, bus, boards["stepmotor"]),
+            3: StepMotor("pot_motor_3", 3, bus, boards["stepmotor"]),
+            4: StepMotor("pot_motor_4", 4, bus, boards["stepmotor"])
         },
         "feedermotor":{
             1: FeederMotor("flavor_motor1", 1, bus, boards["feedermotor"]),
@@ -327,8 +327,8 @@ def buildmotors(bus,boards):
             16: FeederMotor("flavor_motor16", 16, bus, boards["feedermotor"])
         },
         "spinmotor":{
-            0:SpinMotor("pot1_spin_motor", 0, bus, boards["spinmotor"]),
-            1:SpinMotor("pot2_spin_motor", 1, bus, boards["spinmotor"])
+            0:SpinMotor("pot_spin_motor_0", 0, bus, boards["spinmotor"]),
+            1:SpinMotor("pot_spin_motor_1", 1, bus, boards["spinmotor"])
         },
         "icemotor":{
             0: StepMotor("ice_motor_0", 0, bus, boards["icemotor"]),
