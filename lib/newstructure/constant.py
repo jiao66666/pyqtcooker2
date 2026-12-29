@@ -21,7 +21,7 @@ BOARDTYPE_FEEDER = 11     # 加料板
 BOARDTYPE_STEP = 22       # 锅步进板
 BOARDTYPE_SPIN = 33       # 旋转板
 
-BOARDTYPE_ICE_DC  = 3        # 冰柜DC板(主要是左磁吸，右磁吸)
+BOARDTYPE_ICE_DC  = 3        # 冰柜DC板(主要是左磁吸，右磁吸,研磨电机)
 BOARDTYPE_ICE     = 4        # 冰柜步进板
 BOARDTYPE_HEAT    = 1        # 加热板1 江信
 
@@ -95,7 +95,12 @@ ICE_MOTOR_Y = 2          #冰柜y   正转向左
 ICE_MOTOR_Z = 1          #冰柜z   正转向右
 ICE_MOTOR_SPIN = 3       #磁铁旋转器
 
+ICE_DC_MAGL = 7     #磁吸左
+ICE_DC_MAGR = 8     #磁吸右
+ICE_DC_SK   = 12    #研磨电机
+
 ICE_MOTOR_LIST = [ICE_MOTOR_X,ICE_MOTOR_DOOR,ICE_MOTOR_Y,ICE_MOTOR_Z,ICE_MOTOR_SPIN]
+ICE_DC_LIST = [1,2,3,4,5,6,7,8,9,10,11,12]
 
 ICE_MOTOR_DOOR_TARGET_SPEED = 360    #冰柜门关门转速
 ICE_MOTOR_DOOR_TARGET_POS   = 3.28   #冰柜门关门绝对值坐标
@@ -1178,9 +1183,9 @@ ICE_MOTOR_RESOURCE_MAP = {
     "z": (BOARDTYPE_ICE, ICE_MOTOR_Z),
     "d": (BOARDTYPE_ICE, ICE_MOTOR_DOOR),
     "s": (BOARDTYPE_ICE, ICE_MOTOR_SPIN),
-    "ml":(BOARDTYPE_FEEDER, FLAVORMOTOR7),    #磁吸左侧
-    "mr":(BOARDTYPE_FEEDER, FLAVORMOTOR8),    #磁吸右侧
-    "sk":(BOARDTYPE_FEEDER, FLAVORMOTOR9)     #研磨摇动
+    "ml":(BOARDTYPE_ICE_DC, ICE_DC_MAGL),    
+    "mr":(BOARDTYPE_ICE_DC, ICE_DC_MAGR),    
+    "sk":(BOARDTYPE_ICE_DC, ICE_DC_SK)     
 }
 
 
@@ -1207,17 +1212,20 @@ DEV_FEED_PORT = "COM3"
 DEV_SPIN_PORT = "COM4"
 DEV_ICE_PORT  = "COM5"
 DEV_HEATER_PORT = "COM100"
+DEV_ICEDC_PORT = "COM101"
 
 
 #生产环境端口波动率设置
 STEP_BAUT_RATE = 115200
 FEED_BAUT_RATE = 9600
 HEATER_BAUT_RATE = 9600
+ICEDC_BAUT_RATE = 9600
 
 STEP_PORT   = "COM6"
 FEED_PORT   = "COM7"
 SPIN_PORT   = "COM8"
 ICE_PORT    = "COM11"
+ICEDC_PORT  = "COM12"
 THERMAL_PORT = "COM19"
 HEATER_PORT = "COM10"
 

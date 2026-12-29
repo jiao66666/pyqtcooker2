@@ -179,10 +179,10 @@ export const iceModule = {
         },
 
         // 冰柜直流电机控制
-        async zeroIceMotorDC(motorid, status) {
+        async CtrIceMotorDC(motorid, status) {
 
             try {
-                const response = await fetch('/longTastMotor', {
+                const response = await fetch('/longIceDCMotor', {
                     method: 'POST',
                     headers: {
                         'Content-Type': 'application/json'

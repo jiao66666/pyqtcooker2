@@ -17,7 +17,9 @@ class IceService:
             "resetboth":self._resetzeroboth_action,
             "runlong":self._runlong_action,
             "goinout":self._goinout_action,
-            "handzero":self._handzero_action
+            "handzero":self._handzero_action,
+            "icedc_longon":self._icedc_longon,
+            "icedc_longoff":self._icedc_longoff
         }
 
         
@@ -127,6 +129,17 @@ class IceService:
             action,
             params
         )
+
+    def run_icedcmotor_cmd(self, motor_id, action, params):
+        motor = self.system["motors"]["icedc"][motor_id]
+
+        return self._run_motor_action(
+            motor,
+            BOARDTYPE_ICE_DC,
+            motor_id,
+            action,
+            params
+        )    
     
     def _pause_action(self,motor,params):
         motor.pause()
@@ -160,13 +173,19 @@ class IceService:
             params["direction"]
         )     
 
+    def _icedc_longon(self,motor,params):
+        motor.output_on()
+
+    def _icedc_longoff(self,motor,params):
+        motor.output_off()        
+
     def _run_motor_action(self, motor, board_id, motor_id, action, params):
         handler = self.action_map.get(action)
         if not handler:
             return False, f"unknown action: {action}"
 
         # 1. 判断动作是否需要申请资源
-        need_resource = action not in ("pause", "stop","runlong","goinout")
+        need_resource = action not in ("pause", "stop","runlong","goinout","icedc_longon","icedc_longoff")
 
         resource_id = (board_id, motor_id)
         action_id = f"action:ice:{uuid.uuid4().hex}"

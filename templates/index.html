@@ -466,12 +466,12 @@
         <div class="ice_btncon">
             <jiao-button classname="ice_btn" @pointerdown="goInOutIceMotor('in')"  @pointerup="pauseIceMotorByid">冰柜电机回</jiao-button>
             <jiao-button classname="ice_btn" @pointerdown="goInOutIceMotor('out')" @pointerup="pauseIceMotorByid">冰柜电机出</jiao-button>
-            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(7,1)">冰柜旋转左吸开</jiao-button>
-            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(7,0)">冰柜旋转左吸关</jiao-button>
-            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(8,1)">冰柜旋转右吸开</jiao-button>
-            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(8,0)">冰柜旋转右吸关</jiao-button>
-            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(9,1)">冰柜研磨开</jiao-button>
-            <jiao-button classname="ice_btn" @click="zeroIceMotorDC(9,0)">冰柜研磨关</jiao-button>
+            <jiao-button classname="ice_btn" @click="CtrIceMotorDC(7,1)">冰柜旋转左吸开</jiao-button>
+            <jiao-button classname="ice_btn" @click="CtrIceMotorDC(7,0)">冰柜旋转左吸关</jiao-button>
+            <jiao-button classname="ice_btn" @click="CtrIceMotorDC(8,1)">冰柜旋转右吸开</jiao-button>
+            <jiao-button classname="ice_btn" @click="CtrIceMotorDC(8,0)">冰柜旋转右吸关</jiao-button>
+            <jiao-button classname="ice_btn" @click="CtrIceMotorDC(12,1)">冰柜研磨开</jiao-button>
+            <jiao-button classname="ice_btn" @click="CtrIceMotorDC(12,0)">冰柜研磨关</jiao-button>
         </div>   
 
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">

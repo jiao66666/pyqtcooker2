@@ -336,6 +336,20 @@ def buildmotors(bus,boards):
             2: StepMotor("ice_motor_2", 2, bus, boards["icemotor"]),
             3: StepMotor("ice_motor_3", 3, bus, boards["icemotor"]),
             4: StepMotor("ice_motor_4", 4, bus, boards["icemotor"])
+        },
+        "icedc":{
+            1: FeederMotor("icedc_motor1", 1, bus, boards["icedc"]),
+            2: FeederMotor("icedc_motor2", 2, bus, boards["icedc"]),
+            3: FeederMotor("icedc_motor3", 3, bus, boards["icedc"]),
+            4: FeederMotor("icedc_motor4", 4, bus, boards["icedc"]),
+            5: FeederMotor("icedc_motor5", 5, bus, boards["icedc"]),
+            6: FeederMotor("icedc_motor6", 6, bus, boards["icedc"]),
+            7: FeederMotor("icedc_motor7", 7, bus, boards["icedc"]),
+            8: FeederMotor("icedc_motor8", 8, bus, boards["icedc"]),
+            9: FeederMotor("icedc_motor9", 9, bus, boards["icedc"]),
+            10: FeederMotor("icedc_motor10", 10, bus, boards["icedc"]),
+            11: FeederMotor("icedc_motor11", 11, bus, boards["icedc"]),
+            12: FeederMotor("icedc_motor12", 12, bus, boards["icedc"])
         }
     }
 
@@ -346,6 +360,7 @@ def build_motors_manager(bus,boards,motors):
         "feeder":FeederMotorManager(boards["feedermotor"].board_id,motors["feedermotor"],boards["feedermotor"]),
         "spin":SpinMotorManager(boards["spinmotor"].board_id,motors["spinmotor"],boards["spinmotor"]),
         "ice":StepMotorManager(boards["icemotor"].board_id,motors["icemotor"],boards["icemotor"]),
+        "icedc":FeederMotorManager(boards["icedc"].board_id,motors["icedc"],boards["icedc"]),
         "heater":HeaterMotorManager(boards["heatermotor"].board_id,{},boards["heatermotor"])
         }
 
@@ -359,7 +374,8 @@ def init_system():
         runtime.init_motor(BOARDTYPE_FEEDER,motor_id,"feeder_pot")
     for motor_id in ICE_MOTOR_LIST:
         runtime.init_motor(BOARDTYPE_ICE,motor_id,"step_ice")            
-
+    for motor_id in ICE_DC_LIST:
+        runtime.init_motor(BOARDTYPE_ICE_DC,motor_id,"ice_dc")       
 
 
 def start_thermal_sensor(system):

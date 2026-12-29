@@ -36,9 +36,9 @@ class IceStepBuilder:
             "z": self.motors["icemotor"][ICE_MOTOR_Z],
             "d": self.motors["icemotor"][ICE_MOTOR_DOOR],
             "s": self.motors["icemotor"][ICE_MOTOR_SPIN],
-            "ml": None,
-            "mr": None,
-            "sk": None
+            "ml": self.motors["icedc"][ICE_DC_MAGL],
+            "mr": self.motors["icedc"][ICE_DC_MAGR],
+            "sk": self.motors["icedc"][ICE_DC_SK]
         }
 
     def _build_steps(self, template, motor_map):

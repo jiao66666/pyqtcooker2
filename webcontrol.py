@@ -175,6 +175,30 @@ def longTastMotor():
         return jsonify({"status": "fail","message": f"运转失败!错误:{msg}"})
 
 
+@app.route('/longIceDCMotor', methods=['POST'])
+@require_enabled
+def longIceDCMotor():
+    print("测试加料板运行")
+    data = request.get_json()
+    motorid = data.get('motorid')
+    status = data.get('status')
+    success = False
+    print("收到参数 :", motorid)
+    if int(status) == 1:
+       hint = "打开"
+       success,msg =  system["iceservice"].run_icedcmotor_cmd(int(motorid),"icedc_longon",{})
+    else:
+       hint = "关闭"
+       success,msg =  system["iceservice"].run_icedcmotor_cmd(int(motorid),"icedc_longoff",{})
+
+    if success :
+        print(f"测试icedc{hint}成功!")
+        return jsonify({"status": "success","message": f"持续长运行打开{motorid}号电机{hint}成功"})
+    else:
+        print("测试icedc打开失败!")
+        return jsonify({"status": "fail","message": f"运转失败!错误:{msg}"})
+
+
 
 @app.route('/longTastMotor_byid', methods=['POST'])
 @require_enabled
