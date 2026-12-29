@@ -254,7 +254,7 @@ class IceStateMachine:
 
                 self.current_action_type = "single"
                 runtime.set_running(
-                    board_id=BOARDTYPE_FEEDER,
+                    board_id=BOARDTYPE_ICE_DC,
                     motor_id=step["motor"].motor_id,
                     action=step["action"],
                     params=step["params"],
@@ -279,7 +279,7 @@ class IceStateMachine:
                 # 当前磁吸动作完成，更新 RuntimeContext
                 runtime.set_done(
                     motor_id=step["motor"].motor_id,
-                    board_id=BOARDTYPE_FEEDER
+                    board_id=BOARDTYPE_ICE_DC
                 )
 
                 # 当前磁吸动作完成，推进下一步
