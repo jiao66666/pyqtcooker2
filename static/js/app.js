@@ -11,7 +11,8 @@ export function createRootApp({
     systemModule,
     flavorModule,
     iceModule,
-    potModule
+    potModule,
+    testModule
 }) {
 
     const vueApp = createApp({
@@ -29,7 +30,8 @@ export function createRootApp({
             ...potModule.methods,
             ...flavorModule.methods,
             ...iceModule.methods,
-            ...systemModule.methods
+            ...systemModule.methods,
+            ...testModule.methods
         }
 
     });

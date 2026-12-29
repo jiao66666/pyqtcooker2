@@ -294,30 +294,6 @@ export const iceModule = {
             }
         },       
         
-        
-        // 冰柜电机任务测试
-        async testIceMotorTask(actionname) {
-
-            try {
-                const response = await fetch('/testIceMotorTask', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        action: actionname
-                    })
-                });
-
-                const data = await response.json();
-
-                this.addMessage(data.message);
-
-            } catch (error) {
-                console.error('Error:', error);
-                this.addMessage("Error starting motor.");
-            }
-        },
 
         // 冰柜电机重复任务测试
         async testIceMotorTaskRepeat(actionname) {
