@@ -53,7 +53,10 @@ export const iceModule = {
         taskSpeedX:360,
         taskSpeedY:360,
         taskSpeedZ:360,
-        taskRepeat:1 
+        taskRepeat:1,
+        stepIndexSk:0,
+        stepIndexGet:0,
+        stepIndexPut:0
     },
 
 

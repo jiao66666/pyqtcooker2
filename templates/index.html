@@ -704,10 +704,10 @@
                 v-model="ice.skTaskRepeat"
             ></jiao-input>
         </div>
-
-        <jiao-button classname="ice_btn" @click="go_sk_pos">移动到位</jiao-button>
-        <jiao-button classname="ice_btn" @click="repeat_sk_action">研磨取-摇-放</jiao-button>
-
+        <div class="ice_btncon">
+            <jiao-button classname="ice_btn" @click="go_sk_pos">移动到位</jiao-button>
+            <jiao-button classname="ice_btn" @click="repeat_sk_action">研磨取-摇-放</jiao-button>
+        </div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
         <div class="tastmotorid_select_row">
             <jiao-select
@@ -716,11 +716,13 @@
                 :data="['[0]XYZ轴同步入研磨轨', '[1]Z轴快速下落', '[2]Z轴到最终位', '[3]XYZ轴触发移动到位','[4]研磨-开','[5]研磨-关','[6]XYZ轴同步入研磨轨',
                 '[7]Z轴快速下落','[8]Z轴到最终位','[9]XYZ轴同步快速安全位','[10]XYZ轴同步回零']"
                 :values="[0,1,2,3,4,5,6,7,8,9,10]"
-                v-model="ice.skStorageId"
+                v-model="ice.stepIndexSk"
             ></jiao-select>
         </div>
-        <jiao-button classname="ice_btn" @click="iceMotorTaskByStep('ice_sk_task')">冰柜【研磨】分步测试</jiao-button>
-        <jiao-button classname="ice_btn mt10" @click="iceMotorTask_SK('ice_sk_task')">冰柜【研磨】整体测试</jiao-button>
+        <div class="ice_btncon">
+            <jiao-button classname="ice_btn" @click="iceMotorTaskByStep('ice_sk_task')">冰柜【研磨】分步测试</jiao-button>
+            <jiao-button classname="ice_btn mt10" @click="iceMotorTask_SK('ice_sk_task')">冰柜【研磨】整体测试</jiao-button>
+         </div>
     </div>
 
     <div id="tab11" class="tab-content">
