@@ -16,9 +16,9 @@ export const systemModule = {
         nextMessageId: 1,
         maxMessageHistory: 500,
         // 命令历史
-        commandHistory: {
-            commandHistory: []
-        }
+        
+        commandHistory: []
+        
     },
 
     methods: {
@@ -205,18 +205,18 @@ export const systemModule = {
         addCommand(cmd, type) {
             const now = new Date().toLocaleTimeString();
 
-            this.system.commandHistory.commandHistory.unshift({
+            this.system.commandHistory.unshift({
                 timestamp: now,
                 message: (type == "send" ? "发送>>" : "接收<<") + cmd
             });
 
-            if (this.system.commandHistory.commandHistory.length > 500) {
-                this.system.commandHistory.commandHistory.pop();
+            if (this.system.commandHistory.length > 500) {
+                this.system.commandHistory.pop();
             }
         },
         // 清空命令历史
         clearHistory() {
-            this.system.commandHistory.commandHistory = [];
+            this.system.commandHistory = [];
         },
         /**
          * 获取当前时间
