@@ -101,55 +101,6 @@ function iceMotorTask(taskname) {
 }
 
 
-function updateSpeed(speedval) {
-     // 获取 select 元素
-        fetch('/dynamicSpeed', {
-            method: 'POST', 
-            headers: {
-                'Content-Type': 'application/json'  
-            },
-            body: JSON.stringify({
-               speed:speedval
-            })
-        })
-        .then(response => response.json())
-        .then(data => {
-              window.app.addMessage(``+data.message);  // 将收到的消息保存并显示
-        })
-        .catch(error => {
-            console.error('Error:', error);
-            window.app.addMessage("Error starting motor.");
-        });
-}
-
-
-//转换为具体电机和方向
-function getMotorInfo(potnum, directionstr){
-     if(potnum == 1){
-        if(directionstr == "up"){
-            return { motor: 1, direction: 1 };
-        }else if(directionstr == "down"){
-            return { motor: 1, direction: -1 };
-        }else if(directionstr == "left"){
-            return { motor: 2, direction: 1 };
-        }else if(directionstr == "right"){
-            return { motor: 2, direction: -1 };
-        }
-    }else if(potnum == 2){
-        if(directionstr == "up"){
-            return { motor: 3, direction: -1 };
-        }else if(directionstr == "down"){
-            return { motor: 3, direction: 1 };
-        }else if(directionstr == "left"){
-            return { motor: 4, direction: 1 };
-        }else if(directionstr == "right"){
-            return { motor: 4, direction: -1 };
-        }
-    }
-    return null
-}
-
-
 function showTab(tabNumber, buttonElement) {
   // 隐藏所有内容
   document.querySelectorAll('.tab-content').forEach(c => c.style.display = 'none');
@@ -164,19 +115,11 @@ function showTab(tabNumber, buttonElement) {
     // 轨迹页面特殊处理
     // ============================
     if(tabNumber === 2){
-
         if(window.trajectory){
-
             trajectory.resize();
-
         }
-
     }
-
-
-
 }
-
 
 
 const potCommands = {

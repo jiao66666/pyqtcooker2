@@ -534,23 +534,6 @@ def gopos():
         return jsonify({"status": "fail","message": f"提交{potnum}号锅{pos_info['msg']}任务失败!错误:{msg}"})    
 
 
-
-# API 路由
-@app.route('/dynamicSpeed', methods=['POST'])
-def dynamicSpeed():
-    print("dynamic speed")
-    data = request.get_json()
-    speed = data.get('speed')
-    success=system["stepmotorsmanager"].speed_all(speed)
-    if success:
-        print("动态修改速度成功!")
-        return jsonify({"status": "success","message": "动态修改速度成功!"})
-    else:
-        print("动态修改速度失败!")
-        return jsonify({"status": "fail","message": f"动态修改速度失败!"})
-
-
-
 @app.route('/testdata', methods=['POST'])
 @require_enabled
 def testdata():
