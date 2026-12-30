@@ -519,22 +519,42 @@
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
         <div class="ice_row_container">
             <div class="new_input_circle">
-                <label for="ice_taskspeed_x" class="input_tag">X速度:</label>
-                <input class="input-classic w60" type="number" id="ice_taskspeed_x" placeholder="请输入速度" value="700"/>
+                <jiao-input
+                label="X速度:"
+                classname="input-classic w60"
+                placeholder="请输入速度"
+                type="number"
+                v-model="ice.taskSpeedX"
+            ></jiao-input>
             </div>
             <div class="new_input_circle">
-                <label for="ice_taskspeed_y" class="input_tag">Y速度:</label>
-                <input class="input-classic w60" type="number" id="ice_taskspeed_y" placeholder="请输入速度" value="87"/>
+                <jiao-input
+                label="Y速度:"
+                classname="input-classic w60"
+                placeholder="请输入速度"
+                type="number"
+                v-model="ice.taskSpeedY"
+            ></jiao-input>
             </div>
             <div class="new_input_circle">
-                <label for="ice_taskspeed_z" class="input_tag">Z速度:</label>
-                <input class="input-classic w60" type="number" id="ice_taskspeed_z" placeholder="请输入速度" value="6000"/>
+                <jiao-input
+                label="Z速度:"
+                classname="input-classic w60"
+                placeholder="请输入速度"
+                type="number"
+                v-model="ice.taskSpeedZ"
+                ></jiao-input>
             </div>
         </div>
 
         <div class="new_input_circle">
-            <label for="ice_taskrepeat" class="input_tag">执行次数:</label>
-            <input class="input-classic w60" type="number" id="ice_taskrepeat" placeholder="请输入想要执行次数" value= "1"/>
+            <jiao-input
+            label="执行次数:"
+            classname="input-classic w60"
+            placeholder="请输入想要执行次数"
+            type="number"
+            v-model="ice.taskRepeat"
+            ></jiao-input>
         </div>
         <div class="tastmotorid_select_row">
             <label for="icestorageid">位置号:</label>
@@ -665,44 +685,42 @@
 
     <div id="tab10" class="tab-content">
         <div class="tastmotorid_select_row">
-            <label for="icestorage_sk_id">位置号:</label>
-            <select id="icestorage_sk_id" name="icestorage_sk_id">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-            </select>
+            <jiao-select
+                label="位置号:"
+                classname="w100"
+                :data="['1', '2', '3', '4']"
+                :values="[1, 2, 3, 4]"
+                v-model="ice.skStorageId"
+            ></jiao-select>
         </div>
 
         <div class="new_input_circle">
-            <label for="ice_sk_taskrepeat" class="input_tag">执行次数:</label>
-            <input class="input-classic w60" type="number" id="ice_sk_taskrepeat" placeholder="请输入想要执行次数" value= "1"/>
+            <jiao-input
+                label="执行次数:"
+                layout="inline"
+                classname="input-classic w60"
+                placeholder="请输入想要执行次数"
+                type="number"
+                v-model="ice.skTaskRepeat"
+            ></jiao-input>
         </div>
 
-        <div class="ice_btn" onclick="go_sk_pos()">移动到位</div>
-        <div class="ice_btn" onclick="repeat_sk_action()">研磨取-摇-放</div>
+        <jiao-button classname="ice_btn" @click="go_sk_pos">移动到位</jiao-button>
+        <jiao-button classname="ice_btn" @click="repeat_sk_action">研磨取-摇-放</jiao-button>
 
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
         <div class="tastmotorid_select_row">
-            <label for="icestepindex_sk">研磨动作列表:</label>
-            <select id="icestepindex_sk" name="icestepindex_sk">
-                <option value="0">[0]XYZ轴同步入研磨轨</option>
-                <option value="1">[1]Z轴快速下落</option>
-                <option value="2">[2]Z轴到最终位</option>
-                <option value="3">[3]XYZ轴触发移动到位</option>
-                <option value="4">[4]研磨-开</option>
-                <option value="5">[5]研磨-关</option>
-                <option value="6">[6]XYZ轴同步入研磨轨</option>
-                <option value="7">[7]Z轴快速下落</option>
-                <option value="8">[8]Z轴到最终位</option>
-                <option value="9">[9]XYZ轴同步快速安全位</option>
-                <option value="10">[10]XYZ轴同步回零</option>
-            </select>
+            <jiao-select
+                label="研磨动作列表:"
+                classname="w100"
+                :data="['[0]XYZ轴同步入研磨轨', '[1]Z轴快速下落', '[2]Z轴到最终位', '[3]XYZ轴触发移动到位','[4]研磨-开','[5]研磨-关','[6]XYZ轴同步入研磨轨',
+                '[7]Z轴快速下落','[8]Z轴到最终位','[9]XYZ轴同步快速安全位','[10]XYZ轴同步回零']"
+                :values="[0,1,2,3,4,5,6,7,8,9,10]"
+                v-model="ice.skStorageId"
+            ></jiao-select>
         </div>
-        <div class="ice_btn" onclick="iceMotorTaskByStep('ice_sk_task')">冰柜【研磨】分步测试</div>
-        <div class="ice_btn mt10" onclick="iceMotorTask_SK('ice_sk_task')">冰柜【研磨】整体测试</div>
-
-
+        <jiao-button classname="ice_btn" @click="iceMotorTaskByStep('ice_sk_task')">冰柜【研磨】分步测试</jiao-button>
+        <jiao-button classname="ice_btn mt10" @click="iceMotorTask_SK('ice_sk_task')">冰柜【研磨】整体测试</jiao-button>
     </div>
 
     <div id="tab11" class="tab-content">

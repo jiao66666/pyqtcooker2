@@ -46,7 +46,14 @@ export const iceModule = {
         inputedSpeed:360,
         targetPos:0,
         repeat_times:1,
-        repeat_target:0
+        repeat_target:0,
+
+        skTaskRepeat:1,
+        skStorageId:1,
+        taskSpeedX:360,
+        taskSpeedY:360,
+        taskSpeedZ:360,
+        taskRepeat:1 
     },
 
 
@@ -440,6 +447,194 @@ export const iceModule = {
                 this.addMessage("Error starting motor.");
             }
         },        
+        //移动到指定研磨位
+        async go_sk_pos() {
+            try {
+                const response = await fetch('/test_sk_action', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        action: "test_sk_gopos",
+                        repeat: 1
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(`${data.message}`);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("Error starting motor.");
+            }
+        },
+        //重复研磨动作
+        async repeat_sk_action() {
+            const repeat = this.ice.skTaskRepeat;
+
+            if (isNaN(repeat) || Number(repeat) <= 0) {
+                alert("请输入有效的重复值！");
+                return;
+            }
+
+            console.log("repeatnums:" + repeat);
+
+            try {
+                const response = await fetch('/test_sk_action', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        repeat: repeat,
+                        action: "test_sk_repeat"
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(`${data.message}`);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("Error starting motor.");
+            }
+        },        
+
+        async iceMotorTaskByStep(taskname) {
+
+            const speed_x = this.ice.taskSpeedX;
+            console.log("speed:", speed_x);
+
+            if (speed_x === "" || isNaN(speed_x)) {
+                alert("请输入有效的速度值！");
+                return;
+            }
+
+            if (Number(speed_x) > 3600 || Number(speed_x) <= 0) {
+                alert("速度值不合法！");
+                return;
+            }
+
+            const speed_y = this.ice.taskSpeedY;
+            console.log("speed:", speed_y);
+
+            if (speed_y === "" || isNaN(speed_y)) {
+                alert("请输入有效的速度值！");
+                return;
+            }
+
+            if (Number(speed_y) > 3600 || Number(speed_y) <= 0) {
+                alert("速度值不合法！");
+                return;
+            }
+
+            const speed_z = this.ice.taskSpeedZ;
+            console.log("speed:", speed_z);
+
+            if (speed_z === "" || isNaN(speed_z)) {
+                alert("请输入有效的速度值！");
+                return;
+            }
+
+            if (Number(speed_z) > 10800 || Number(speed_z) <= 0) {
+                alert("速度值不合法！");
+                return;
+            }
+
+            const repeat = this.ice.taskRepeat;
+
+            if (repeat === "" || isNaN(repeat) || Number(repeat) <= 0) {
+                alert("请输入有效的重复值！");
+                return;
+            }
+
+            console.log("repeatnums:" + repeat);
+
+            const pos = this.ice.skStorageId;
+            console.log("position", pos);
+
+            let index;
+
+            if (taskname === "ice_put_task") {
+                index = this.ice.stepIndexPut;
+            } else if (taskname === "ice_get_task") {
+                index = this.ice.stepIndexGet;
+            } else if (taskname === "ice_sk_task") {
+                index = this.ice.stepIndexSk;
+            } else {
+                alert("序号值非法！");
+                return;
+            }
+
+            console.log("index", index);
+
+            try {
+                const response = await fetch('/iceMotorTaskByStep', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        speed_x: speed_x,
+                        speed_y: speed_y,
+                        speed_z: speed_z,
+                        pos: pos,
+                        index: index,
+                        taskname: taskname
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(`${data.message}`);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("Error starting motor.");
+            }
+        },
+
+        async iceMotorTask_SK(taskname) {
+
+            const repeat = this.ice.skTaskRepeat;
+
+            if (repeat === "" || isNaN(repeat) || Number(repeat) <= 0) {
+                alert("请输入有效的重复值！");
+                return;
+            }
+
+            console.log("repeatnums:" + repeat);
+
+            const pos = this.ice.skStorageId;
+
+            console.log("position", pos);
+
+            try {
+                const response = await fetch('/iceMotorTask_SK', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        taskname: taskname,
+                        repeat: repeat,
+                        pos: pos
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(`${data.message}`);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("Error starting motor.");
+            }
+        },        
+
         // ==================================================
         // 普通冰柜仓储
         // ==================================================
