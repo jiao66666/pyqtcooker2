@@ -56,7 +56,8 @@ export const iceModule = {
         taskRepeat:1,
         stepIndexSk:0,
         stepIndexGet:0,
-        stepIndexPut:0
+        stepIndexPut:0,
+        storageId:1
     },
 
 
@@ -637,7 +638,103 @@ export const iceModule = {
                 this.addMessage("Error starting motor.");
             }
         },        
+        async zeroIceMotorAll() {
+            try {
+                const response = await fetch('/zeroIceMotorAll', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({})
+                });
 
+                const data = await response.json();
+
+                this.addMessage(`${data.message}`);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("Error starting motor.");
+            }
+        },
+        async iceMotorTask(taskname) {
+
+            const speed_x = this.ice.taskSpeedX;
+            console.log("speed:", speed_x);
+
+            if (speed_x === "" || isNaN(speed_x)) {
+                alert("请输入有效的速度值！");
+                return;
+            }
+
+            if (Number(speed_x) > 3600 || Number(speed_x) <= 0) {
+                alert("速度值不合法！");
+                return;
+            }
+
+            const speed_y = this.ice.taskSpeedY;
+            console.log("speed:", speed_y);
+
+            if (speed_y === "" || isNaN(speed_y)) {
+                alert("请输入有效的速度值！");
+                return;
+            }
+
+            if (Number(speed_y) > 3600 || Number(speed_y) <= 0) {
+                alert("速度值不合法！");
+                return;
+            }
+
+            const speed_z = this.ice.taskSpeedZ;
+            console.log("speed:", speed_z);
+
+            if (speed_z === "" || isNaN(speed_z)) {
+                alert("请输入有效的速度值！");
+                return;
+            }
+
+            if (Number(speed_z) > 10800 || Number(speed_z) <= 0) {
+                alert("速度值不合法！");
+                return;
+            }
+
+            const repeat = this.ice.taskRepeat;
+
+            if (repeat === "" || isNaN(repeat) || Number(repeat) <= 0) {
+                alert("请输入有效的重复值！");
+                return;
+            }
+
+            console.log("repeatnums:" + repeat);
+
+            const pos = this.ice.storageId;
+            console.log("position", pos);
+
+            try {
+                const response = await fetch('/iceMotorTask', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        speed_x: speed_x,
+                        speed_y: speed_y,
+                        speed_z: speed_z,
+                        repeat: repeat,
+                        pos: pos,
+                        taskname: taskname
+                    })
+                });
+
+                const data = await response.json();
+
+                this.addMessage(`${data.message}`);
+
+            } catch (error) {
+                console.error('Error:', error);
+                this.addMessage("Error starting motor.");
+            }
+        },
         // ==================================================
         // 普通冰柜仓储
         // ==================================================

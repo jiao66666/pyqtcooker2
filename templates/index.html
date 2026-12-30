@@ -515,7 +515,7 @@
 
 
     <div id="tab8" class="tab-content">
-        <div class="ice_btn" onclick="zeroIceMotorAll()">冰柜整机复位</div>
+        <jiao-button classname="ice_btn" @click="zeroIceMotorAll">冰柜整机复位</jiao-button>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 5px auto;">
         <div class="ice_row_container">
             <div class="new_input_circle">
@@ -557,69 +557,39 @@
             ></jiao-input>
         </div>
         <div class="tastmotorid_select_row">
-            <label for="icestorageid">位置号:</label>
-            <select id="icestorageid" name="icestorageid">
-                <option value="1">1</option>
-                <option value="2">2</option>
-                <option value="3">3</option>
-                <option value="4">4</option>
-                <option value="5">5</option>
-                <option value="6">6</option>
-                <option value="7">7</option>
-                <option value="8">8</option>
-                <option value="9">9</option>
-                <option value="10">10</option>
-                <option value="11">11</option>
-                <option value="12">12</option>
-                <option value="13">13</option>
-                <option value="14">14</option>
-                <option value="15">15</option>
-                <option value="16">16</option>
-                <option value="18">17</option>
-                <option value="18">18</option>
-                <option value="19">19</option>
-                <option value="20">20</option>
-                <option value="21">21</option>
-                <option value="22">22</option>
-                <option value="23">23</option>
-                <option value="24">24</option>
-            </select>
+            <jiao-select
+                    label="位置号:"
+                    classname="w100"
+                    :data="['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12', '13', '14', '15', '16','17','18','19','20','21','22','23','24']"
+                    :values="[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16,17,18,19,20,21,22,23,24]"
+                    v-model="ice.storageId"
+            ></jiao-select>
         </div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
         <div class="tastmotorid_select_row">
-            <label for="icestepindex_put">放盒分步动作列表:</label>
-            <select id="icestepindex_put" name="icestepindex_put">
-                <option value="0">[0]XYZ轴同步入取盒轨</option>
-                <option value="1">[1]X轴触碰盒子</option>
-                <option value="2">[2]左侧磁力开</option>
-                <option value="3">[3]XYZ轴同步入放盒轨</option>
-                <option value="4">[4]左侧磁力关</option>
-                <option value="5">[5]XYZ轴同步快速安全位</option>
-                <option value="6">[6]XYZ轴同步回零</option>
-            </select>
+            <jiao-select
+                    label="放盒分步动作列表:"
+                    classname="w100"
+                    :data="['[0]XYZ轴同步入取盒轨', '[1]X轴触碰盒子', '[2]左侧磁力开', '[3]XYZ轴同步入放盒轨', '[4]左侧磁力关', '[5]XYZ轴同步快速安全位', '[6]XYZ轴同步回零']"
+                    :values="[0,1, 2, 3, 4, 5, 6]"
+                    v-model="ice.stepIndexPut"
+            ></jiao-select>
         </div>
         <div class="ice_btn mt10" onclick="iceMotorTaskByStep('ice_put_task')">冰柜【放】盒子分步测试</div>
         <div class="ice_btn mt10" onclick="iceMotorTask('ice_put_task')">冰柜【放】盒子整体测试</div>
         <hr style="border: 1px dotted #ccc; width: 100%; margin: 15px auto;">
         <div class="tastmotorid_select_row">
-            <label for="icestepindex_get">取盒分步动作列表:</label>
-            <select id="icestepindex_get" name="icestepindex_get">
-                <option value="0">[0]XYZ轴同步入取盒轨</option>
-                <option value="1">[1]X轴触碰盒子</option>
-                <option value="2">[2]左侧磁力开</option>
-                <option value="3">[3]XYZ轴同步入扔盒轨</option>
-                <option value="4">[4]旋转180度倒菜</option>
-                <option value="5">[5]旋转轴复位</option>
-                <option value="6">[6]XYZ移动到放盒位上空</option>
-                <option value="7">[7]Z快速移动到准备放盒位</option>
-                <option value="8">[8]Z慢移动到最终放盒位</option>
-                <option value="9">[9]左侧磁力关</option>
-                <option value="10">[10]XYZ轴同步快速安全位</option>
-                <option value="11">[11]XYZ轴同步回零</option>
-            </select>
+            <jiao-select
+                    label="取盒分步动作列表:"
+                    classname="w100"
+                    :data="['[0]XYZ轴同步入取盒轨', '[1]X轴触碰盒子', '[2]左侧磁力开', '[3]XYZ轴同步入放盒轨', '[4]旋转180度倒菜', '[5]旋转轴复位', '[6]XYZ移动到放盒位上空','[7]Z快速移动到准备放盒位',
+                    '[8]Z慢移动到最终放盒位','[9]左侧磁力关','[10]XYZ轴同步快速安全位','[11]XYZ轴同步回零']"
+                    :values="[0,1, 2, 3, 4, 5, 6,7,8,9,10,11]"
+                    v-model="ice.stepIndexGet"
+            ></jiao-select>
         </div>
-        <div class="ice_btn" onclick="iceMotorTaskByStep('ice_get_task')">冰柜【取】盒子分步测试</div>
-        <div class="ice_btn mt10" onclick="iceMotorTask('ice_get_task')">冰柜【取】盒子整体测试</div>
+        <jiao-button classname="ice_btn" @click="iceMotorTaskByStep('ice_get_task')">冰柜【取】盒子分步测试</jiao-button>
+        <jiao-button classname="ice_btn mt10" @click="iceMotorTask('ice_get_task')">冰柜【取】盒子整体测试</jiao-button>
     </div>
 
     <div id="tab9" class="tab-content">
