@@ -154,15 +154,10 @@ class MotionPlanner:
                     direction = -1 
         elif motor.board_id == BOARDTYPE_ICE:
             if directionstr == "out":
-                    if motor.motor_id in [0]:
-                        direction = 1
-                    else:    
-                        direction = -1 
+                direction = -1          
             else:
-                    if motor.motor_id in [0]:
-                        direction = -1
-                    else:    
-                        direction = 1 
+                direction = 1  
+                        
                         
         else:
             print("方向异常")
