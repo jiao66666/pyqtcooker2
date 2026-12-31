@@ -159,11 +159,18 @@ class StepMotor:
         # 计算脉冲
         pulses = circles_to_pulses(circles)
 
+        params = MotionPlanner.plan_orgset_move(
+            motor=self
+        )
 
-        #if direction >= 0:
-        #    pulses = abs(pulses)
-        #else:
-        #    pulses = -abs(pulses)
+        if params is None:
+            print("no movement needed")
+            return False,["没有参数"]   
+
+        if params["direction"] >=0:
+            pulses = abs(pulses)
+        else:
+            pulses = -abs(pulses)   
 
         # 提交到通信队列（不再开线程）
         self.com.execute_command_async(
