@@ -540,7 +540,7 @@ ACTION_PARAMS_KEYLIST = {
         ("y","icemotor_y_rebounce","reset_run"),
         ("y","icemotor_resetzero_finally","reset"),
        
-        ("s","icemotor_s_rebounce","reset_run"),
+        ("s","icemotor_s_rebounce","go"),
         ("s","icemotor_s_gozero","go")
     ],
     "ice_reset_task_x":[
@@ -562,7 +562,7 @@ ACTION_PARAMS_KEYLIST = {
         ("z","icemotor_resetzero_finally","reset")
     ],
     "ice_reset_task_s":[
-        ("s","icemotor_s_rebounce","reset_run"),
+        ("s","icemotor_s_rebounce","go"),
         ("s","icemotor_s_gozero","go")
     ],
     "ice_reset_task_d":[
