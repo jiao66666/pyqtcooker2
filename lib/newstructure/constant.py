@@ -95,8 +95,8 @@ ICE_MOTOR_Y = 2          #冰柜y   正转向左
 ICE_MOTOR_Z = 0          #冰柜z   正转向右
 ICE_MOTOR_SPIN = 4       #磁铁旋转器
 
-ICE_DC_MAGL = 7     #磁吸左
-ICE_DC_MAGR = 8     #磁吸右
+ICE_DC_MAGL = 8     #磁吸左
+ICE_DC_MAGR = 7     #磁吸右
 ICE_DC_SK   = 12    #研磨电机
 
 ICE_MOTOR_LIST = [ICE_MOTOR_X,ICE_MOTOR_DOOR,ICE_MOTOR_Y,ICE_MOTOR_Z,ICE_MOTOR_SPIN]
