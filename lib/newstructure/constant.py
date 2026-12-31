@@ -1,4 +1,4 @@
-#debug输出开关
+#调试日志输出开关 True 默认输出到logs  / False 默认不输出
 DEBUG_STATUS = False
 
 #原点回弹脉冲值 2560 = 0.1圈  1圈=25600
