@@ -83,7 +83,7 @@ STEP_MOTORID_NAME_MAP ={
 }
 
 # 垂直轴有两个方向 限位 ，使用neg_reset先移动到顶部，再使用reset复位到零点
-ICE_STEP_ALLOWED_ACTIONS  = ["go", "reset","go_delay","go_optional","neg_reset"]
+ICE_STEP_ALLOWED_ACTIONS  = ["go", "reset","go_delay","go_optional","neg_reset","run","run_optional"]
 ICE_DC_ALLOWED_ACTIONS    = ["on", "off","off_fast"]
 ICE_TESTED_POS = 4       #当前开放的测试冰柜位置
 ICE_TESTED_SK_POS = 0    #当前开放的研磨测试位置
@@ -350,7 +350,7 @@ FLIP_EXITPOS2 = 4.0 #洗锅翻转退出位置
 # [1]:动作名，关联参数表映射 
 # [2]:"go","reset"关联具体电机动作 
 # [3]:阻塞时的动作
-# 关于回零动作备注: 同时考虑当前位置 在零位情况与 快速回零，慢速回零。（如果限位能正常读取则不必走go_optional这一步)
+# 关于回零动作备注: 同时考虑当前位置 在零位情况与 快速回零，慢速回零，使用run和run_optional替换依赖于target的go更健全。（如果限位能正常读取则不必走run_optional这一步)
 ACTION_PARAMS_KEYLIST = {
     "takefood_fire": [
         ("v", "flip_out_togetfood","go"),

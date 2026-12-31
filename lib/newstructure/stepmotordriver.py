@@ -185,6 +185,34 @@ class StepMotor:
         )
 
         return True
+
+    def run_optional(self, circles: float, anglespeed: int, direction: int):
+        """异步运行电机（基于通信队列，无线程）"""
+        print("####运行电机####")
+        print(f"[{self.name}] ID:{self.motor_id} 运行 {circles} 圈, 角速度 {anglespeed}")
+
+        # 计算脉冲
+        pulses = circles_to_pulses(circles)
+        if direction >= 0:
+            pulses = abs(pulses)
+        else:
+            pulses = -abs(pulses)
+
+        # 提交到通信队列（不再开线程）
+        self.com.execute_command_async(
+            "RUN",
+            [
+                str(self.board_id),
+                str(self.motor_id),
+                str(pulses),
+                str(anglespeed)
+            ],
+            callback=self._on_run_done,
+            priority=PRIORITY_CONTROL
+        )
+
+        return True
+    
     
     # dir = in or out
     def go_InOut(self, anglespeed: int, dir: str):
