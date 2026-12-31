@@ -4,6 +4,8 @@ import os
 import queue
 import threading
 from datetime import datetime
+from lib.newstructure.constant import DEBUG_STATUS
+
 
 
 class AsyncTeeLogger:
@@ -120,7 +122,7 @@ def init_logger():
     logger = AsyncTeeLogger(
         sys.__stdout__,
         log_path,
-        capture_all_print=False
+        capture_all_print=DEBUG_STATUS
     )
 
     sys.stdout = logger
