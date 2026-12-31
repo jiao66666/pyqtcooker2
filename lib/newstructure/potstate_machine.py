@@ -133,6 +133,9 @@ class PotStateMachine:
                                 f"Pot {self.pot_id}: "
                                 f"动作 {step['action']} 无需运动"
                             )
+                elif step["dotype"] == "reset_run":   
+                    print("exectuing<<<<<[reset_run]>>>>>>do type")
+                    step["motor"].reset_run(step["params"]["target"],step["params"]["speed"])                      
                 else:
                     self.state = "ERROR"
                     print(
