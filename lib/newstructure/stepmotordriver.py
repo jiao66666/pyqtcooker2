@@ -348,6 +348,38 @@ class StepMotor:
 
 
     #   水平垂直复位
+    def neg_reset_zero_byspeed(self,anglespeed)-> Tuple[bool, List[str]]:
+        """复位单个电机"""
+        print("####复位电机####")
+        print(f"[{self.name}] ID:{self.motor_id} 运行 复位电机【{self.name}】, 主板类型:{self.board_id}")
+        # 计算脉冲数
+        params = MotionPlanner.plan_orgset_move(
+            motor=self
+        )
+
+        if params is None:
+            print("no movement needed")
+            return False,["NO_MOVE","没有参数"]   
+
+        #确定是反转复位,针对Z轴两个方向限位情况特殊处理
+        pulses = -abs(params["pulses"])   
+
+        # 发送运行命令
+        success = self.com.execute_command_async(
+            "ORGRST", 
+            [str(self.board_id), str(self.motor_id), str(pulses), str(ORGSET_REBOUNCE),str(anglespeed)],
+            callback=self._on_run_done,
+            priority = PRIORITY_CONTROL
+        )
+
+        if not success:
+            print(f"错误: 运行命令失败")
+            return False,["RETRY","命令执行失败"]
+ 
+        self.reset_home()
+        return True,[f"电机{self.name}复位成功"]
+
+    #   水平垂直复位
     def reset_zero_both(self,positive: int = 1,speed:int = 90)-> Tuple[bool, List[str]]:
         """复位单个电机"""
 

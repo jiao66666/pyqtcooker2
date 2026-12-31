@@ -82,8 +82,8 @@ STEP_MOTORID_NAME_MAP ={
     POT2_FLIP_MOTOR:"y2"  
 }
 
-
-ICE_STEP_ALLOWED_ACTIONS  = ["go", "reset","go_delay","go_optional"]
+# 垂直轴有两个方向 限位 ，使用neg_reset先移动到顶部，再使用reset复位到零点
+ICE_STEP_ALLOWED_ACTIONS  = ["go", "reset","go_delay","go_optional","neg_reset"]
 ICE_DC_ALLOWED_ACTIONS    = ["on", "off","off_fast"]
 ICE_TESTED_POS = 4       #当前开放的测试冰柜位置
 ICE_TESTED_SK_POS = 0    #当前开放的研磨测试位置
@@ -522,17 +522,25 @@ ACTION_PARAMS_KEYLIST = {
     ],
     "ice_reset_task":[
         ("z","icemotor_z_rebounce","go_optional"),
-        ("z","icemotor_resetzero_fast","reset"),
+        ("z","icemotor_resetzero_fast","neg_reset"),
         ("z","icemotor_z_rebounce","go"),
-        ("z","icemotor_resetzero_finally","reset"),
-        ("y","icemotor_y_rebounce","go_optional"),
-        ("y","icemotor_resetzero","reset"),
-        ("y","icemotor_y_rebounce","go"),
-        ("y","icemotor_resetzero_finally","reset"),
+        ("z","icemotor_resetzero_finally","neg_reset"),
+
         ("x","icemotor_x_rebounce","go_optional"),
         ("x","icemotor_resetzero","reset"),
         ("x","icemotor_x_rebounce","go"),
         ("x","icemotor_resetzero_finally","reset"),
+
+        ("z","icemotor_z_rebounce","go_optional"),
+        ("z","icemotor_resetzero_fast","reset"),
+        ("z","icemotor_z_rebounce","go"),
+        ("z","icemotor_resetzero_finally","reset"),
+
+        ("y","icemotor_y_rebounce","go_optional"),
+        ("y","icemotor_resetzero","reset"),
+        ("y","icemotor_y_rebounce","go"),
+        ("y","icemotor_resetzero_finally","reset"),
+       
         ("s","icemotor_s_rebounce","go_optional"),
         ("s","icemotor_s_gozero","go")
     ],
