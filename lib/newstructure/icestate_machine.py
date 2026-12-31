@@ -219,6 +219,16 @@ class IceStateMachine:
                 elif step["dotype"] == "neg_reset":
                     print("exectuing<<<<<[neg_reset]>>>>>>do type")
                     step["motor"].neg_reset_zero_byspeed(step["params"]["speed"])    
+                elif step["dotype"] == "run":
+                    print("exectuing<<<<<[run]>>>>>>do type")
+                    step["motor"].run(step["params"]["circle"],step["params"]["speed"],step["params"]["direction"])  
+                elif step["dotype"] == "run_optional":
+                    print("exectuing<<<<<[run_optional]>>>>>>do type")
+                    success, msg, result = step["motor"].run_optional(step["params"]["circle"],step["params"]["speed"],step["params"]["direction"])  
+                    if success and result == "SKIP":
+                        print("无需运动，直接结束动作")
+                        print("处理电机完成》》》》》》》》》")
+                        self.handle_direct_done(step["motor"].motor_id,BOARDTYPE_ICE,self.running_task_id)
                 elif step["dotype"] == "go":
                     print("exectuing<<<<<[go]>>>>>>do type")
                     step["motor"].go(step["params"]["target"],step["params"]["speed"]) 
