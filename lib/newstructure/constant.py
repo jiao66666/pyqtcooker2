@@ -1,5 +1,5 @@
 #debug输出开关
-DEBUG_STATUS = True
+DEBUG_STATUS = False
 
 #原点回弹脉冲值 2560 = 0.1圈  1圈=25600
 ORGSET_REBOUNCE = 0
