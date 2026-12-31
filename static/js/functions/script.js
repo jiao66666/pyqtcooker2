@@ -164,7 +164,7 @@ window.addEventListener("resize", updateHeaderSpace);
 function updateHeaderSpace() {
     const header = document.querySelector(".connect_outframe");
     document.body.style.paddingTop = header.offsetHeight + "px";
-}*/
+}
 
 function updateHeaderSpace() {
     const header = document.querySelector(".topfixed_con");
@@ -183,7 +183,7 @@ const header = document.querySelector(".topfixed_con");
 if (header) {
     new ResizeObserver(updateHeaderSpace).observe(header);
 }
-
+*/
 
 window.addEventListener('pywebviewready', function () {
     document.querySelectorAll('.webview-only').forEach(function (el) {
