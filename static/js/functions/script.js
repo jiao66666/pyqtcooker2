@@ -157,13 +157,31 @@ function initCommandPanel(){
 
 }
 
-
+/*
 window.addEventListener("load", updateHeaderSpace);
 window.addEventListener("resize", updateHeaderSpace);
 
 function updateHeaderSpace() {
     const header = document.querySelector(".connect_outframe");
     document.body.style.paddingTop = header.offsetHeight + "px";
+}*/
+
+function updateHeaderSpace() {
+    const header = document.querySelector(".topfixed_con");
+
+    if (!header) return;
+
+    document.body.style.paddingTop =
+        header.getBoundingClientRect().height + "px";
+}
+
+window.addEventListener("load", updateHeaderSpace);
+window.addEventListener("resize", updateHeaderSpace);
+
+const header = document.querySelector(".topfixed_con");
+
+if (header) {
+    new ResizeObserver(updateHeaderSpace).observe(header);
 }
 
 
