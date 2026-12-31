@@ -133,13 +133,6 @@ class PotStateMachine:
                                 f"Pot {self.pot_id}: "
                                 f"动作 {step['action']} 无需运动"
                             )
-                elif step["dotype"] == "go_optional":   
-                    print("exectuing<<<<<[go_optional]>>>>>>do type")
-                    success, msg, result = step["motor"].go_optional(step["params"]["target"],step["params"]["speed"]) 
-                    if success and result == "SKIP":
-                        print("无需运动，直接结束动作")
-                        print("处理电机完成》》》》》》》》》")
-                        self.handle_direct_done(step["motor"].motor_id,BOARDTYPE_STEP,self.running_task_id)
                 else:
                     self.state = "ERROR"
                     print(

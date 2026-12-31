@@ -83,7 +83,7 @@ STEP_MOTORID_NAME_MAP ={
 }
 
 # 垂直轴有两个方向 限位 ，使用neg_reset先移动到顶部，再使用reset复位到零点
-ICE_STEP_ALLOWED_ACTIONS  = ["go", "reset","go_delay","go_optional","neg_reset","run","run_optional"]
+ICE_STEP_ALLOWED_ACTIONS  = ["go", "reset","go_delay","neg_reset","run"]
 ICE_DC_ALLOWED_ACTIONS    = ["on", "off","off_fast"]
 ICE_TESTED_POS = 4       #当前开放的测试冰柜位置
 ICE_TESTED_SK_POS = 0    #当前开放的研磨测试位置
@@ -362,25 +362,25 @@ ACTION_PARAMS_KEYLIST = {
         ("v", "flip_in_tofirefood","go"),
     ],
     "resetzero":[ 
-       ("h","potmotor_reset_rebounce","go_optional"),
+       ("h","potmotor_reset_rebounce","run"),
        ("h","potmotor_reset_move","reset"),
-       ("h","potmotor_reset_rebounce","go"),
+       ("h","potmotor_reset_rebounce","run"),
        ("h","potmotor_reset_move_finally","reset"),
-       ("v","potmotor_reset_rebounce","go_optional"),
+       ("v","potmotor_reset_rebounce","run"),
        ("v","potmotor_reset_flip","reset"),
-       ("v","potmotor_reset_rebounce","go"),
+       ("v","potmotor_reset_rebounce","run"),
        ("v","potmotor_reset_flip_finally","reset")
     ],
     "resetzero_h":[
-       ("h","potmotor_reset_rebounce","go_optional"),
+       ("h","potmotor_reset_rebounce","run"),
        ("h","potmotor_reset_move","reset"),
-       ("h","potmotor_reset_rebounce","go"),
+       ("h","potmotor_reset_rebounce","run"),
        ("h","potmotor_reset_move_finally","reset"),
     ],
     "resetzero_v":[
-       ("v","potmotor_reset_rebounce","go_optional"),
+       ("v","potmotor_reset_rebounce","run"),
        ("v","potmotor_reset_flip","reset"),
-       ("v","potmotor_reset_rebounce","go"),
+       ("v","potmotor_reset_rebounce","run"),
        ("v","potmotor_reset_flip_finally","reset")
     ],
     "take_fire_pour":[
@@ -521,55 +521,54 @@ ACTION_PARAMS_KEYLIST = {
         ("s","go_track_start","go")
     ],
     "ice_reset_task":[
-        ("z","icemotor_z_rebounce","go_optional"),
         ("z","icemotor_resetzero_fast","neg_reset"),
-        ("z","icemotor_z_rebounce","go"),
+        ("z","icemotor_z_rebounce","run"),
         ("z","icemotor_resetzero_finally","neg_reset"),
 
-        ("x","icemotor_x_rebounce","go_optional"),
+        ("x","icemotor_x_rebounce","run"),
         ("x","icemotor_resetzero","reset"),
-        ("x","icemotor_x_rebounce","go"),
+        ("x","icemotor_x_rebounce","run"),
         ("x","icemotor_resetzero_finally","reset"),
 
-        ("z","icemotor_z_rebounce","go_optional"),
+        ("z","icemotor_z_rebounce","run"),
         ("z","icemotor_resetzero_fast","reset"),
-        ("z","icemotor_z_rebounce","go"),
+        ("z","icemotor_z_rebounce","run"),
         ("z","icemotor_resetzero_finally","reset"),
 
-        ("y","icemotor_y_rebounce","go_optional"),
+        ("y","icemotor_y_rebounce","run"),
         ("y","icemotor_resetzero","reset"),
-        ("y","icemotor_y_rebounce","go"),
+        ("y","icemotor_y_rebounce","run"),
         ("y","icemotor_resetzero_finally","reset"),
        
-        ("s","icemotor_s_rebounce","go_optional"),
+        ("s","icemotor_s_rebounce","run"),
         ("s","icemotor_s_gozero","go")
     ],
     "ice_reset_task_x":[
-        ("x","icemotor_x_rebounce","go_optional"),
+        ("x","icemotor_x_rebounce","run"),
         ("x","icemotor_resetzero","reset"),
-        ("x","icemotor_x_rebounce","go"),
+        ("x","icemotor_x_rebounce","run"),
         ("x","icemotor_resetzero_finally","reset")
     ],
     "ice_reset_task_y":[
-        ("y","icemotor_y_rebounce","go_optional"),
+        ("y","icemotor_y_rebounce","run"),
         ("y","icemotor_resetzero","reset"),
-        ("y","icemotor_y_rebounce","go"),
+        ("y","icemotor_y_rebounce","run"),
         ("y","icemotor_resetzero_finally","reset")
     ],
     "ice_reset_task_z":[
-        ("z","icemotor_z_rebounce","go_optional"),
+        ("z","icemotor_z_rebounce","run"),
         ("z","icemotor_resetzero","reset"),
-        ("z","icemotor_z_rebounce","go"),
+        ("z","icemotor_z_rebounce","run"),
         ("z","icemotor_resetzero_finally","reset")
     ],
     "ice_reset_task_s":[
-        ("s","icemotor_s_rebounce","go_optional"),
+        ("s","icemotor_s_rebounce","run"),
         ("s","icemotor_s_gozero","go")
     ],
     "ice_reset_task_d":[
-        ("d","icemotor_d_rebounce","go_optional"),
+        ("d","icemotor_d_rebounce","run"),
         ("d","icemotor_resetzero","reset"),
-        ("d","icemotor_d_rebounce","go"),
+        ("d","icemotor_d_rebounce","run"),
         ("d","icemotor_resetzero_finally","reset")
     ],
     "ice_put_task":[
