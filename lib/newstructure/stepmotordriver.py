@@ -187,7 +187,7 @@ class StepMotor:
 
         return True    
 
-    def neg_reset_run(self, circles: float, anglespeed: int, direction: int):
+    def negreset_run(self, circles: float, anglespeed: int):
         """异步运行电机（基于通信队列，无线程）"""
         print("####运行电机####")
         print(f"[{self.name}] ID:{self.motor_id} 运行 {circles} 圈, 角速度 {anglespeed}")

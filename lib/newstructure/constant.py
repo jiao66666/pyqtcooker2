@@ -522,7 +522,7 @@ ACTION_PARAMS_KEYLIST = {
     ],
     "ice_reset_task":[
         ("z","icemotor_resetzero_fast","neg_reset"),
-        ("z","icemotor_z_rebounce","neg_reset_run"),
+        ("z","icemotor_z_rebounce","negreset_run"),
         ("z","icemotor_resetzero_finally","neg_reset"),
 
         ("x","icemotor_x_rebounce","reset_run"),

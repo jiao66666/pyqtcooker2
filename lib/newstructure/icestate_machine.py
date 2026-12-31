@@ -222,9 +222,9 @@ class IceStateMachine:
                 elif step["dotype"] == "reset_run":
                     print("exectuing<<<<<[run]>>>>>>do type")
                     step["motor"].reset_run(step["params"]["target"],step["params"]["speed"]) 
-                elif step["dotype"] == "neg_run":
+                elif step["dotype"] == "negreset_run":
                     print("exectuing<<<<<[neg_run]>>>>>>do type")
-                    step["motor"].neg_run(step["params"]["target"],step["params"]["speed"])                      
+                    step["motor"].negreset_run(step["params"]["target"],step["params"]["speed"])                      
                 elif step["dotype"] == "go":
                     print("exectuing<<<<<[go]>>>>>>do type")
                     step["motor"].go(step["params"]["target"],step["params"]["speed"]) 
