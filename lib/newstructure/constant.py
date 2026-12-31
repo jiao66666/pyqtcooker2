@@ -1155,7 +1155,7 @@ ACTION_PARAMS_CONFIG = {
         "target":0
     },
     "icemotor_resetzero_fast":{
-        "speed":1080,
+        "speed":720,
         "target":0
     },
     "go_track_end":{
