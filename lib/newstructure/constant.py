@@ -566,9 +566,9 @@ ACTION_PARAMS_KEYLIST = {
         ("s","icemotor_s_gozero","go")
     ],
     "ice_reset_task_d":[
-        ("d","icemotor_d_rebounce","run"),
+        ("d","icemotor_d_rebounce","reset_run"),
         ("d","icemotor_resetzero","reset"),
-        ("d","icemotor_d_rebounce","run"),
+        ("d","icemotor_d_rebounce","reset_run"),
         ("d","icemotor_resetzero_finally","reset")
     ],
     "ice_put_task":[

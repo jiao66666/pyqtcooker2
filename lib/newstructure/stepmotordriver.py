@@ -167,12 +167,12 @@ class StepMotor:
             print("no movement needed")
             return False,["没有参数"]   
 
+        # 与限位运行方向相反 
         if params["direction"] >=0:
-            pulses = abs(pulses)
+            pulses = -abs(pulses)
         else:
-            pulses = -abs(pulses)   
+            pulses = abs(pulses)   
 
-        # 提交到通信队列（不再开线程）
         self.com.execute_command_async(
             "RUN",
             [
