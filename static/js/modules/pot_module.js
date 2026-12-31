@@ -546,9 +546,9 @@ export const potModule = {
             } else if (motortype === "icecordinate") {
 
                 const motorMap = {
-                    0: "icemotor_x",
+                    3: "icemotor_x",
                     2: "icemotor_y",
-                    3: "icemotor_z",
+                    0: "icemotor_z",
                     1: "icemotor_door",
                     4: "icemotor_spin"
                 };
